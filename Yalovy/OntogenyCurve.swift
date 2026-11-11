@@ -5,7 +5,6 @@ final class OntogenyCurve: UIView {
     private let colorSaturation = CAShapeLayer()
     private let puppyPlayfulness = [UILabel(), UILabel(), UILabel(), UILabel()]
 
-    
     override init(frame: CGRect) {
         super.init(frame: frame)
         isUserInteractionEnabled = false

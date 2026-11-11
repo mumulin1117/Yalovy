@@ -6,7 +6,6 @@ final class GrowthYearbook: UIViewController {
     private let ontogenyCurve = OntogenyCurve()
     private let cranialConformationchment = UIButton(type: .system)
     private let caudalFlexibility = UIImageView()
-    
     private let cervicalMobility = UISegmentedControl(items: ["Month", "Season", "Age"])
     private let skeletalMilestone = SkeletalMilestone(lengthMeasure: "3", circumferenceGauge: "", colorSaturation: .aquariumClarity)
     private let muscleMassTrend = SkeletalMilestone(lengthMeasure: "6", circumferenceGauge: "", colorSaturation: .springRoutine)
