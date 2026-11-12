@@ -1,0 +1,251 @@
+Social Replica 专用项目人脸认证接入文档
+
+项目名称：yalovy
+App ID：39400055
+项目类型：人脸认证专用项目
+当前启用版本：1.0.0
+人脸服务域名：https://yalovymuse.online
+混淆 Revision：1
+生成范围：宠物日常分享与社区交流平台，围绕陪伴、成长和趣味瞬间
+导出时间：2026-11-12 11:41:33
+
+
+接入说明
+本项目共 5 个接口，原始与混淆 URL 是同一个接口的两种入口。正式接入使用混淆 URL。
+接入顺序：登录入口路由 → 未认证时进入引导页 → 同意认证并创建会话 → 上传照片 → 使用 AWS SDK 完成视频活体 → 查询认证结果。取消时调用拒绝或取消认证。
+AWS SDK 操作在客户端完成，不是新增的后端接口。全流程保持同一 appId、appVersion、deviceNo。
+
+公共 Header 对照（原名称 | 混淆名称 | 要求与说明）
+appId | whiskerCollarOwner | 必填；值=39400055
+appVersion | warmthRoutineMoment | 必填；使用当前启用版本，不带 v
+deviceNo | napOwnerTraining | 必填；同一设备使用固定设备号
+pushToken | ownerTailGrooming | 可选；JSON 同字段优先，仅转发本次值，未传不补历史值
+公共 Header 示例：
+whiskerCollarOwner: 39400055
+warmthRoutineMoment: <当前启用版本>
+napOwnerTraining: <设备号>
+图片上传额外的 reportId Header 见接口 3。Content-Type、Origin、Accept 等 HTTP 标准 Header 不变。
+混淆路径使用任意已配置别名 Header 或字段即返回别名字段；全原 Header + 原字段保持旧响应。原始 /client/ 路径使用原 Header 和字段。
+Header 名称大小写不敏感。同一字段或 Header 不能同时提交原名和别名；项目身份必须匹配。映射全部版本共用，再次生成保留现有路径和映射。
+
+============================================================
+1. 登录入口路由
+============================================================
+方法：POST
+原始完整 URL：https://yalovymuse.online/client/face-verification/open
+混淆完整 URL：https://yalovymuse.online/snuggle8/sweet/playtime
+Content-Type：application/json
+Header：使用公共 Header
+用途：根据项目和设备的认证状态，返回 H5 入口与连接凭据；不校验邮箱/密码，不作为独立账号登录认证。
+请求字段（JSON）（原字段 | 混淆字段 | 类型 | 注释 | 要求）
+pushToken | cornerBuddyTraining | string | 请求可选；有值才转发第三方 | 可选
+email | treatWalkOwner | string | 可选，最多254字符；Open匹配测试账号，result保存注册邮箱；不转发第三方 | 可选，匹配该项目配置的Apple测试账号邮箱
+Open email 仅用于测试账号路由，不保存或覆盖设备注册邮箱；忽略首尾空白和大小写，精确匹配本项目配置。命中时返回 code=0、message=ok、isNewUser=false、h5Url=第二个欢迎页；longtoken 优先当前项目/版本/设备/pushToken/第三方配置对应的有效缓存，缺失或过期才请求第三方并缓存有效token。第三方URL不用于测试账号的H5返回。请求失败后仅使用仍有效的缓存，无缓存才为null。不会触发AWS、写VERIFIED或因邮箱命中额外提升token权限。未命中或未传则继续原设备认证逻辑。测试邮箱不是身份认证，演示页应明确标识演示模式并使用隔离数据。result 的 email 仍用于保存注册邮箱，两者用途不同。
+混淆请求示例（公共 Header 已携带身份，可直接传空 JSON）：
+{}
+返回字段（原字段 | 混淆字段 | 类型 | 注释 | 要求）
+code | momentMemoryNotes | integer | 返回；0表示处理成功，非认证结论 | 总是返回
+message | moodGallerySnuggle | string | 返回；提示文本，不可代替认证判定 | 总是返回
+isNewUser | buddyPlaytimeTraining | boolean | 返回；普通设备是否尚无VERIFIED记录；命中测试邮箱时固定false，不代表认证通过 | 总是返回
+h5Url | smileFurryMemory | string | 终态/Open返回；加载页、欢迎页或第三方URL | 总是返回
+longtoken | sweetCompanionsMood | object 或 null | 返回；无有效token时为null；外层混淆，第三方对象内部保持原样 | 总是返回
+未认证设备：isNewUser=true，h5Url 为配置的加载/注册认证引导页，longtoken 取设备隔离缓存；缓存未命中时请求第三方。
+已认证设备：isNewUser=false，每次请求第三方，h5Url 取第三方 url；第三方未返回 url（缺失/null/空白）时使用第一个配置的加载页。正常成功时 longtoken 取本次第三方有效 token；异常时使用有效缓存，无有效缓存才为 null，不改变设备认证状态。
+混淆响应示例（未认证设备）：
+{
+  "momentMemoryNotes" : 0,
+  "moodGallerySnuggle" : "Please register and complete face verification.",
+  "buddyPlaytimeTraining" : true,
+  "smileFurryMemory" : "<配置的加载页>",
+  "sweetCompanionsMood" : {
+    "clientId" : "<第三方原值>",
+    "capability" : "<第三方原值>"
+  }
+}
+
+============================================================
+2. 创建活体会话
+============================================================
+方法：POST
+原始完整 URL：https://yalovymuse.online/client/face-verification/session
+混淆完整 URL：https://yalovymuse.online/paw8/curious/buddy
+Content-Type：application/json
+Header：使用公共 Header
+用途：用户明确同意后创建 AWS 活体会话。
+请求字段（JSON）（原字段 | 混淆字段 | 类型 | 注释 | 要求）
+consent | petOwnerMeetup | boolean | 请求；明确同意生物识别，必须true | 必填，必须 true
+pushToken | cornerBuddyTraining | string | 请求可选；有值才转发第三方 | 可选
+混淆请求示例：
+{
+  "petOwnerMeetup" : true
+}
+返回字段（原字段 | 混淆字段 | 类型 | 注释 | 要求）
+code | momentMemoryNotes | integer | 返回；0表示处理成功，非认证结论 | 总是返回
+message | moodGallerySnuggle | string | 返回；提示文本，不可代替认证判定 | 总是返回
+verificationId | circleCornerFurry | string | 会话返回/结果请求；认证记录ID | 认证流水
+status | naptimeTailMood | string | 非终态/上传返回；PENDING、ACTION_REQUIRED等，枚举值不混淆 | ACTION_REQUIRED 或 ALREADY_VERIFIED
+accessMode | playtimeWhiskerDiscover | string | 状态返回；NONE/FULL/LIMITED，专用终态不对外返回 | NONE 或 FULL
+sessionId | pawPlaytimeCorner | string | 会话返回；交给AWS SDK的会话ID | 新会话时返回
+region | feedFriendshipMemory | string | 会话返回；交给AWS SDK，值不改写 | 新会话时返回
+identityPoolId | cozySharingCircle | string | 会话返回；交给AWS SDK，值不改写 | 新会话时返回
+expiresInSeconds | trainingTrainingPlaytime | integer | 返回；会话有效秒数 | 新会话时返回
+混淆响应示例（新会话）：
+{
+  "momentMemoryNotes" : 0,
+  "moodGallerySnuggle" : "ok",
+  "circleCornerFurry" : "<认证ID>",
+  "naptimeTailMood" : "ACTION_REQUIRED",
+  "playtimeWhiskerDiscover" : "NONE",
+  "pawPlaytimeCorner" : "<AWS会话ID>",
+  "feedFriendshipMemory" : "ap-northeast-1",
+  "cozySharingCircle" : "<身份池ID>",
+  "trainingTrainingPlaytime" : 180
+}
+同项目设备已有 VERIFIED 时返回 ALREADY_VERIFIED，不再创建 AWS 会话；直接调用登录入口路由。sessionId/region/identityPoolId 的值解出后原样交给 AWS SDK。
+
+============================================================
+3. 上传照片
+============================================================
+方法：POST
+原始完整 URL：https://yalovymuse.online/client/app-environment/report/image
+混淆完整 URL：https://yalovymuse.online/warmth7/snuggle/memory/corner/corner
+Content-Type：multipart/form-data
+Header：使用公共 Header
+用途：上传用于人脸比对的已授权照片；允许分批追加，不覆盖已有图片。
+额外 Header 对照（原名称 | 混淆名称 | 要求）：
+reportId | galleryMeetupGentle | 必填，值=创建会话返回的 verificationId
+请求字段（文件表单）（原字段 | 混淆字段 | 类型 | 注释 | 要求）
+appId | cornerTreatTreat | string | 项目ID；JSON/表单可混淆，Header名称见Header对照表 | 必填，与公共 Header 同项目
+version | snuggleFetchSharing | string | 启用版本；不带展示用v，上传表单用version | 必填，当前启用版本
+files | cuddleRoutineDiscover | file[] | 上传表单；最多100张，每张200KB以内 | 必填，可重复表示多张图片
+混淆表单示例：
+cornerTreatTreat=39400055
+snuggleFetchSharing=<当前启用版本>
+cuddleRoutineDiscover=@<图片文件>（可重复）
+每批最多 100 张，每张不超过 200KB；支持后端可解码的图片格式。浏览器自动设置 multipart boundary。
+返回字段（原字段 | 混淆字段 | 类型 | 注释 | 要求）
+code | momentMemoryNotes | integer | 返回；0表示处理成功，非认证结论 | 总是返回
+message | moodGallerySnuggle | string | 返回；提示文本，不可代替认证判定 | 总是返回
+reportId | whiskerCompanionsCozy | string | 上传响应；Header reportId=verificationId，Header名称见Header对照表 | 认证ID
+acceptedCount | walkFriendshipTreat | integer | 返回；接收的图片数量 | 本批接收数
+status | naptimeTailMood | string | 非终态/上传返回；PENDING、ACTION_REQUIRED等，枚举值不混淆 | PENDING
+images | friendshipCollarGentle | array<object> | 上传响应；每项imageId/status也按本表混淆 | 图片数组
+imageId | playtimeCompanionsSeasonal | string | 上传返回；留存照片ID | images 每项的图片ID
+混淆响应示例：
+{
+  "momentMemoryNotes" : 0,
+  "moodGallerySnuggle" : "accepted",
+  "whiskerCompanionsCozy" : "<认证ID>",
+  "walkFriendshipTreat" : 1,
+  "naptimeTailMood" : "PENDING",
+  "friendshipCollarGentle" : [ {
+    "playtimeCompanionsSeasonal" : "<图片ID>",
+    "naptimeTailMood" : "PENDING"
+  } ]
+}
+校验并持久化本地暂存成功即返回 HTTP 200，OSS 异步处理。保留 imageId，用于下一步 referenceImageId。
+
+============================================================
+4. 查询认证结果
+============================================================
+方法：POST
+原始完整 URL：https://yalovymuse.online/client/face-verification/result
+混淆完整 URL：https://yalovymuse.online/naptime2/owner/snuggle/pet
+Content-Type：application/json
+Header：使用公共 Header
+用途：绑定留存照片、查询 AWS 活体及照片比对结果，并返回对应 H5。
+请求字段（JSON）（原字段 | 混淆字段 | 类型 | 注释 | 要求）
+verificationId | circleCornerFurry | string | 会话返回/结果请求；认证记录ID | 必填
+referenceImageId | circleCuriousPlayful | string | 结果请求；上传返回的imageId，首次绑定时必填 | 首次绑定照片必填，已绑定后可省略
+email | treatWalkOwner | string | 可选，最多254字符；Open匹配测试账号，result保存注册邮箱；不转发第三方 | 可选
+password | cuddleDiscoverPlayful | string | 结果请求，可选；仅保存哈希，不回显 | 可选
+nickname | charmTinyMoment | string | 结果请求，可选注册昵称 | 可选
+birthday | companionsCharmFeed | string | 结果请求，可选YYYY-MM-DD | 可选
+pushToken | cornerBuddyTraining | string | 请求可选；有值才转发第三方 | 可选
+混淆请求示例：
+{
+  "circleCornerFurry" : "<认证ID>",
+  "circleCuriousPlayful" : "<图片ID>",
+  "treatWalkOwner" : "demo@example.com"
+}
+返回字段（原字段 | 混淆字段 | 类型 | 注释 | 要求）
+code | momentMemoryNotes | integer | 返回；0表示处理成功，非认证结论 | 总是返回
+message | moodGallerySnuggle | string | 返回；提示文本，不可代替认证判定 | 总是返回
+verificationId | circleCornerFurry | string | 会话返回/结果请求；认证记录ID | PENDING 时返回
+status | naptimeTailMood | string | 非终态/上传返回；PENDING、ACTION_REQUIRED等，枚举值不混淆 | PENDING 时返回
+accessMode | playtimeWhiskerDiscover | string | 状态返回；NONE/FULL/LIMITED，专用终态不对外返回 | PENDING 时返回 NONE
+isNewUser | buddyPlaytimeTraining | boolean | 返回；普通设备是否尚无VERIFIED记录；命中测试邮箱时固定false，不代表认证通过 | 终态返回
+h5Url | smileFurryMemory | string | 终态/Open返回；加载页、欢迎页或第三方URL | 终态返回
+longtoken | sweetCompanionsMood | object 或 null | 返回；无有效token时为null；外层混淆，第三方对象内部保持原样 | 终态返回
+处理中：PENDING，稍后继续查询。混淆响应示例：
+{
+  "momentMemoryNotes" : 0,
+  "moodGallerySnuggle" : "ok",
+  "circleCornerFurry" : "<认证ID>",
+  "naptimeTailMood" : "PENDING",
+  "playtimeWhiskerDiscover" : "NONE"
+}
+认证成功：记录 VERIFIED，调用第三方，isNewUser=false，h5Url/longtoken 取第三方 url/token；未返回 url（缺失/null/空白）时 h5Url 使用第二个配置的欢迎页，仍保持 VERIFIED 和 isNewUser=false。混淆响应示例：
+{
+  "momentMemoryNotes" : 0,
+  "moodGallerySnuggle" : "ok",
+  "buddyPlaytimeTraining" : false,
+  "smileFurryMemory" : "<第三方H5地址>",
+  "sweetCompanionsMood" : {
+    "clientId" : "<第三方原值>",
+    "capability" : "<第三方原值>"
+  }
+}
+认证失败返回统一结构：h5Url 为配置的欢迎页，longtoken 取缓存；isNewUser 按设备是否曾认证成功判断。失败仍记录 LIMITED，不代表通过。
+已认证终态重查会重新请求第三方 Open，不回填之前保存的 URL；不重复执行已完成的 AWS 认证。第三方失败返回 503，失败重试沿用本轮请求标识。
+注册资料：email <=254字符，需合法格式；同项目设备的新邮箱覆盖当前邮箱及本次记录，不改其他历史。password <=72 UTF-8字节，仅存 BCrypt 哈希，不回显；nickname <=128 UTF-16单元；birthday 为合法 YYYY-MM-DD，不接受未来日期或小于1000年份。
+资料各项独立可选，未传/null/空白不清空；邮箱不代表已验证身份，资料不用于登录校验，也不转发第三方。
+
+============================================================
+5. 拒绝或取消认证
+============================================================
+方法：POST
+原始完整 URL：https://yalovymuse.online/client/face-verification/decline
+混淆完整 URL：https://yalovymuse.online/playful7/feed/charm/training
+Content-Type：application/json
+Header：使用公共 Header
+用途：用户拒绝授权或中途取消时调用。
+请求字段（JSON）（原字段 | 混淆字段 | 类型 | 注释 | 要求）
+reason | fetchMeetupMemory | string | 取消请求必填；关联项目失败响应的原因 | 必填：PRIVACY_CONCERN / CAMERA_UNAVAILABLE / USER_CANCELLED
+verificationId | circleCornerFurry | string | 会话返回/结果请求；认证记录ID | 已有会话时传入；未创建会话可省略
+pushToken | cornerBuddyTraining | string | 请求可选；有值才转发第三方 | 可选
+混淆请求示例：
+{
+  "fetchMeetupMemory" : "USER_CANCELLED",
+  "circleCornerFurry" : "<认证ID>"
+}
+返回字段（原字段 | 混淆字段 | 类型 | 注释 | 要求）
+code | momentMemoryNotes | integer | 返回；0表示处理成功，非认证结论 | 总是返回
+message | moodGallerySnuggle | string | 返回；提示文本，不可代替认证判定 | 总是返回
+isNewUser | buddyPlaytimeTraining | boolean | 返回；普通设备是否尚无VERIFIED记录；命中测试邮箱时固定false，不代表认证通过 | 按设备是否曾认证成功判断
+h5Url | smileFurryMemory | string | 终态/Open返回；加载页、欢迎页或第三方URL | 配置的欢迎页
+longtoken | sweetCompanionsMood | object 或 null | 返回；无有效token时为null；外层混淆，第三方对象内部保持原样 | 设备隔离缓存对象
+混淆响应示例：
+{
+  "momentMemoryNotes" : 0,
+  "moodGallerySnuggle" : "Please register and complete face verification.",
+  "buddyPlaytimeTraining" : true,
+  "smileFurryMemory" : "<配置的欢迎页>",
+  "sweetCompanionsMood" : {
+    "clientId" : "<第三方原值>",
+    "capability" : "<第三方原值>"
+  }
+}
+取消不算认证通过。
+
+公共错误与接入注意
+HTTP 400 参数错误；404 记录/项目不匹配；429 频率限制；503 AWS、认证结果交付或缓存暂不可用；普通Open下游异常适用下述HTTP200兜底，测试邮箱命中固定欢迎页。HTTP 状态码不混淆；识别到别名时，code/message 也使用别名。
+错误示例（HTTP 400）：
+{
+  "momentMemoryNotes" : 400,
+  "moodGallerySnuggle" : "invalid email"
+}
+code=0 仅表示接口处理成功，不等于认证通过；AWS 活体与照片比对均通过才记录 VERIFIED。
+普通设备 Open 下游异常兜底（不覆盖测试账号固定欢迎页规则）：超时、HTTP错误、无效/过期 token、非法响应或缓存暂不可用时，HTTP200/code=0，h5Url 使用第一个 loadingH5Url。longtoken 优先使用同项目/版本/设备/本次pushToken/第三方配置对应的未过期缓存，仅无有效缓存时为 null；成功的实时 Open 会更新缓存，但缓存写入失败不丢弃有效实时响应。兜底只读缓存、不再次请求第三方、不延长有效期。保留实际 isNewUser，不清除认证成功状态。token 有效但缺 URL 时仍保留 token，只补本地页面。客户端遇到 null token 只打开 H5，不初始化连接凭据。认证结果/取消接口未改变；本地所需页面未配置或请求参数/项目不合法仍报错。
+longtoken 只混淆外层名称，内部第三方 token 的 keyName、nonce、ttl、mac、capability、timestamp 等名称和取值保持原样。
+pushToken <=512字符；未传不补历史值，有值才转发第三方。项目或版本停用后禁止创建新会话。

@@ -1,0 +1,217 @@
+/*
+ * Yalovy registration theme.
+ * Palette follows yalovy-pet-journal.css in the Yalovy app.
+ * This file changes presentation only; API and liveness challenge code stay in
+ * the supplied bundles. Keep this stylesheet after the inline application CSS.
+ */
+:root {
+  --yalovy-background: #141414;
+  --yalovy-surface: #26282b;
+  --yalovy-surface-elevated: #33363a;
+  --yalovy-border: #3d4044;
+  --yalovy-primary: #c6f53c;
+  --yalovy-primary-pressed: #b0e02a;
+  --yalovy-on-primary: #151515;
+  --yalovy-text: #ffffff;
+  --yalovy-text-secondary: #9aa694;
+  --yalovy-error: #ff8b70;
+
+  --color-bg: var(--yalovy-background);
+  --color-nav-button: var(--yalovy-surface);
+  --color-text: var(--yalovy-text);
+  --color-muted: var(--yalovy-text-secondary);
+  --color-surface: var(--yalovy-surface);
+  --color-border: var(--yalovy-border);
+  --color-accent: var(--yalovy-primary);
+  --color-action-bg: var(--yalovy-primary);
+  --color-on-accent: var(--yalovy-on-primary);
+  --color-accent-soft: #263320;
+  --color-error: var(--yalovy-error);
+  --color-scrim: rgba(0, 0, 0, 0.72);
+  --color-scene-shade: linear-gradient(90deg, rgba(0, 0, 0, 0.14), transparent);
+
+  --color-notice-surface: var(--yalovy-surface);
+  --color-notice-detail: #b3bcae;
+  --color-notice-shadow: rgba(0, 0, 0, 0.36);
+  --color-login-notice-surface: #1a1b1d;
+  --color-login-notice-border: var(--yalovy-border);
+  --color-login-notice-muted: #aab4a4;
+  --color-login-notice-action: var(--yalovy-primary);
+
+  --color-face-surface: var(--yalovy-surface);
+  --color-face-border: var(--yalovy-border);
+  --color-face-muted: #aab4a4;
+  --color-face-paper: #1a1b1d;
+  --color-face-ink: #f7f8f3;
+  --color-face-placeholder: var(--yalovy-surface-elevated);
+  --color-face-secondary: #aab4a4;
+  --color-face-alert: #f2c94c;
+  --color-face-overlay: rgba(0, 0, 0, 0.62);
+
+  --van-success-color: #7fd08a;
+  --van-danger-color: var(--yalovy-error);
+  --van-warning-color: #f2c94c;
+}
+
+body {
+  font-family:
+    Nunito,
+    ui-rounded,
+    "SF Pro Rounded",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+.app-button.app-button {
+  border-radius: 16px;
+  font-weight: 800;
+}
+
+.app-button.app-button:not(:disabled):not(.app-button--secondary):active {
+  background: var(--yalovy-primary-pressed);
+}
+
+.app-button.app-button:disabled {
+  border-color: transparent;
+  background: #3a3d40;
+  color: #a3aba0;
+  opacity: 1;
+}
+
+.app-button.app-button--secondary {
+  border-color: var(--yalovy-border);
+  background: var(--yalovy-surface);
+  color: var(--yalovy-text);
+}
+
+.back-button.back-button {
+  border-radius: 14px;
+}
+
+.auth-field .auth-field__surface {
+  border-radius: 16px;
+}
+
+.auth-field:not(.auth-field--invalid) .auth-field__surface:focus-within {
+  border-color: var(--yalovy-primary);
+}
+
+.auth-field .auth-field__input::placeholder {
+  color: #a2ad9b;
+}
+
+.auth-field .auth-field__input {
+  caret-color: var(--yalovy-primary);
+}
+
+.app-page .legal-links button {
+  color: var(--yalovy-primary);
+  text-decoration-color: rgba(198, 245, 60, 0.4);
+}
+
+.legal-document .legal-intro {
+  white-space: pre-line;
+}
+
+.legal-document .legal-list {
+  display: grid;
+  gap: min(2.133vw, 12.8px);
+  margin: 0;
+  padding-left: 1.35em;
+  list-style: disc outside;
+  color: var(--color-muted);
+  font-size: min(3.733vw, 22.4px);
+  line-height: 1.8;
+}
+
+.legal-document .legal-list li::marker {
+  color: var(--yalovy-primary);
+}
+
+.legal-document .legal-contact:empty {
+  display: none;
+}
+
+.member-label {
+  color: var(--yalovy-text-secondary);
+}
+
+.login-notice.login-notice {
+  border-radius: 24px;
+}
+
+.login-notice::before {
+  display: block;
+  width: min(19.2vw, 115.2px);
+  height: min(19.2vw, 115.2px);
+  margin-inline: auto;
+  border-radius: 22%;
+  background: var(--color-accent-soft)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72' fill='none' stroke='%23c6f53c' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M20 28v-4a5 5 0 0 1 5-5h4m14 0h4a5 5 0 0 1 5 5v4M20 44v4a5 5 0 0 0 5 5h4m14 0h4a5 5 0 0 0 5-5v-4M29 32v4m14-4v4m-14 7q7 8 14 0'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  content: "";
+}
+
+.login-notice .login-notice__icon {
+  display: none;
+}
+
+.photo-picker .photo-target {
+  border-color: #687361;
+  border-radius: 24px;
+}
+
+.photo-picker .photo-target.has-photo {
+  border-color: var(--yalovy-primary);
+}
+
+.crop-page .crop-frame {
+  border-radius: 24px;
+}
+
+.app-page.face-capture {
+  color-scheme: dark;
+}
+
+.face-tips .app-button.face-tips__confirm {
+  background: var(--yalovy-primary);
+  color: var(--yalovy-on-primary);
+}
+
+.face-tips .face-tips__list svg {
+  color: var(--yalovy-primary);
+}
+
+/* Higher specificity keeps these shell styles when the SDK CSS loads later.
+ * Do not style the video/canvas or alter SDK freshness/challenge colors.
+ */
+.face-runtime .liveness-detector .amplify-button.amplify-button--primary {
+  border-radius: 16px;
+  background: var(--yalovy-primary);
+  color: var(--yalovy-on-primary);
+}
+
+.face-runtime .liveness-detector .amplify-button.amplify-button--primary:hover {
+  background: var(--yalovy-primary-pressed);
+}
+
+.face-runtime
+  .liveness-detector
+  .amplify-button.amplify-button--primary:disabled {
+  background: #3a3d40;
+  color: #a3aba0;
+  opacity: 1;
+}
+
+.face-runtime .amplify-liveness-toast--primary .amplify-liveness-toast__message,
+.face-runtime .amplify-liveness-toast--error .amplify-liveness-toast__message {
+  color: var(--yalovy-on-primary);
+}
+
+.face-runtime .amplify-liveness-start-screen-camera-select .amplify-select {
+  color-scheme: dark;
+  background: var(--yalovy-surface);
+  color: var(--yalovy-text);
+}
