@@ -12,13 +12,16 @@ private final class YalovyBScriptMessageProxy: NSObject, WKScriptMessageHandler 
 }
 
 final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
+    var onWelcome: (() -> Void)?
+    var onCommunityRules: (() -> Void)?
+    var onLogout: (() -> Void)?
+    var onPresentationReady: (() -> Void)?
     private typealias B = AnniversaryMemoir.Bridge
     private typealias C = AnniversaryMemoir.Callback
     private enum Phase { case loading, ready, closed }
     private let configuration: YalovyBConnection
     private let session: MonthlyPlanner
     private let manual: Bool
-    private let fallback: () -> Void
     private let reconnect: () -> Void
     private var webView: WKWebView
     private let loading = SunshineOuting()
@@ -35,6 +38,8 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
     private var toastID: String?
     private var documentLoadStarted: TimeInterval?
     private let reusedWebView: Bool
+    private var retryCount = 0
+    private let welcomeHandlers = ["yalovyWelcome", "yalovyCommunityRules"]
 
     static func gentleWonderSignalPath() -> WKWebView {
         let started = ProcessInfo.processInfo.systemUptime
@@ -45,12 +50,11 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         return WKWebView(frame: .zero, configuration: configuration)
     }
     init(configuration: YalovyBConnection, manual: Bool, webView: WKWebView?,
-         fallback: @escaping () -> Void, reconnect: @escaping () -> Void) {
+         reconnect: @escaping () -> Void) {
         self.configuration = configuration
         self.manual = manual
         self.webView = webView ?? Self.gentleWonderSignalPath()
         reusedWebView = webView != nil
-        self.fallback = fallback
         self.reconnect = reconnect
         session = MonthlyPlanner(configuration: configuration)
         super.init(nibName: nil, bundle: nil)
@@ -67,7 +71,7 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         view.backgroundColor = UIColor(red: 4 / 255, green: 3 / 255, blue: 19 / 255, alpha: 1)
         let handler = YalovyBScriptMessageProxy()
         handler.owner = self
-        [GardenForaging.close, B.directCloseHandler].forEach { webView.configuration.userContentController.add(handler, name: $0) }
+        ([GardenForaging.close, B.directCloseHandler] + welcomeHandlers).forEach { webView.configuration.userContentController.add(handler, name: $0) }
         webView.navigationDelegate = self
         webView.uiDelegate = self
         webView.isOpaque = false
@@ -88,12 +92,14 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
                                      spinner.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor)])
         session.onMessage = { [weak self] in self?.route($0, timestamp: $1) }
         session.onUnavailable = { [weak self] in
-            self?.gentleExpressionBeacon()
-            self?.fallback()
+            guard let self, self.phase != .closed else { return }
+            // Missing refresh credentials do not replace the server's visible H5.
+            self.session.stop()
         }
         session.onChanged = { [weak self] in
-            self?.gentleExpressionBeacon()
-            self?.reconnect()
+            guard let self, self.phase != .closed else { return }
+            self.gentleExpressionBeacon()
+            self.reconnect()
         }
         SeasonalKeepsake.crystalDreamCanvas.crystalExpressionCanvas = { [weak self] channel, payload in
             guard let self, self.phase != .closed, channel == self.configuration.channel else { return false }
@@ -138,8 +144,22 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         try? AVAudioSession.sharedInstance().setActive(false, options: [.notifyOthersOnDeactivation])
         messages.removeAll()
     }
-    @objc private func load() { connect(retrying: false) }
-    private func retry() { connect(retrying: true) }
+    @objc private func load() { retryCount = 0; connect(retrying: false) }
+    private func retry() {
+        guard retryCount < 2 else {
+            loadTask?.cancel()
+            navigation = nil
+            loading.alpha = 1
+            loading.isHidden = false
+            loading.stellarInspirationTrail(stellarReflectionTrail: true, stellarThoughtTrail: true)
+            loading.stellarWonderTrail(false, velvetCuriosityTrail: "This page could not load. Tap Retry to try again.")
+            onPresentationReady?()
+            onPresentationReady = nil
+            return
+        }
+        retryCount += 1
+        connect(retrying: true)
+    }
     private func connect(retrying: Bool) {
         guard phase != .closed else { return }
         loadTask?.cancel()
@@ -149,7 +169,7 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         [loading, webView].forEach { $0.layer.removeAllAnimations() }
         loading.alpha = 1
         loading.isHidden = false
-        loading.sereneImaginationTrail.setTitle("Quick Login", for: .normal)
+        loading.sereneImaginationTrail.setTitle("Retry", for: .normal)
         loading.stellarWonderTrail(true, velvetCuriosityTrail: retrying ? "Reconnecting…" : nil)
         webView.isHidden = true
         webView.alpha = 0
@@ -184,6 +204,7 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         CoatPortrait.tranquilCuriosityTrail = true
         loadTask?.cancel()
         phase = .ready
+        retryCount = 0
         viewSafeAreaInsetsDidChange()
         flush()
         if !registered {
@@ -198,7 +219,9 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         }
         guard !loading.isHidden else { return }
         webView.isHidden = false
-        UIView.animate(withDuration: UIAccessibility.isReduceMotionEnabled ? 0 : 0.3, delay: 0, options: [.beginFromCurrentState, .curveEaseInOut]) {
+        let ready = onPresentationReady
+        onPresentationReady = nil
+        UIView.animate(withDuration: UIAccessibility.isReduceMotionEnabled || ready != nil ? 0 : 0.22, delay: 0, options: [.beginFromCurrentState, .curveEaseInOut]) {
             webView.alpha = 1
             self.loading.alpha = 0
         } completion: { [weak self] _ in
@@ -206,6 +229,7 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
             self.loading.isHidden = true
             self.loading.stellarWonderTrail(false)
             webView.isUserInteractionEnabled = true
+            ready?()
         }
     }
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
@@ -216,8 +240,18 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
     }
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { retry() }
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
-        guard message.frameInfo.isMainFrame, let url = message.frameInfo.request.url,
-              GardenForaging.sameOrigin(url, configuration.pageURL), [GardenForaging.close, B.directCloseHandler].contains(message.name) else { return }
+        guard phase != .closed, message.webView === webView, message.frameInfo.isMainFrame, let url = message.frameInfo.request.url,
+              GardenForaging.sameOrigin(url, configuration.pageURL) else { return }
+        if welcomeHandlers.contains(message.name) {
+            guard let action = YalovyEntryPageAction(handler: message.name, body: message.body) else { return }
+            gentleExpressionBeacon()
+            switch action {
+            case .welcome: onWelcome?()
+            case .communityRules: onCommunityRules?()
+            }
+            return
+        }
+        guard [GardenForaging.close, B.directCloseHandler].contains(message.name) else { return }
         route([B.closeSelector: GardenForaging.close])
     }
     private func route(_ payload: [String: Any], timestamp: TimeInterval? = nil) {
@@ -226,6 +260,7 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         switch action {
         case B.purchaseAction:
             guard visible, timestamp.map({ Date().timeIntervalSince1970 * 1000 - $0 <= 120_000 }) ?? true else { return }
+            print("[Yalovy IAP] h5_purchase field=\(B.productID) productID=\(String(reflecting: data[B.productID] as? String)) bundleID=\(Bundle.main.bundleIdentifier ?? "<missing>")")
             let product = GardenForaging.text(data[B.productID])
             guard let product, let order = GardenForaging.text(data[B.orderID]) else {
                 let result = GardenForaging.purchaseResult(order: "", product: product ?? "", status: "failed",
@@ -253,7 +288,7 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
                     return host == name || host.hasSuffix("." + name) || name.hasSuffix("." + host)
                 }
                 await store.removeData(ofTypes: types, for: records)
-                reconnect()
+                onLogout?()
             }
         case B.openAction:
             guard visible, let url = GardenForaging.externalURL(data[B.externalURL]) else { return }

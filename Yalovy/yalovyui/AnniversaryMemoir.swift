@@ -68,7 +68,7 @@ private struct YalovyBEnvironmentConfiguration {
 enum AnniversaryMemoir {
     enum Environment {
         // 当前协议模式为 test，独立于 Xcode Debug / Release 构建类型。
-        static let isDebug = true
+        static let isDebug = false
         static var apiBaseURL: URL { AnniversaryMemoir.current.baseURL }
     }
 
@@ -95,10 +95,10 @@ enum AnniversaryMemoir {
         ),
         incomingMessages: YalovyBIncomingMessageMapping(
             data: "data",
-            purchaseSelector: "event",
-            closeSelector: "event",
-            openSelector: "event",
-            forwardSelector: "event",
+            purchaseSelector: "growthAlmanac",
+            closeSelector: "growthAlmanac",
+            openSelector: "growthAlmanac",
+            forwardSelector: "growthAlmanac",
             productID: "batchNo",
             orderID: "orderCode",
             externalURL: "openUrl",
@@ -127,9 +127,9 @@ enum AnniversaryMemoir {
     )
     // 用户选定的参考测试环境：请求、返回、消息和支付回调使用同一套字段。
     private static let normal = YalovyBEnvironmentConfiguration(
-        baseURL: URL(string: "https://api.zwwtesttop.top")!,
-        openPath: "/app/open",
-        receiptVerificationPath: "/app/p",
+        baseURL: URL(string: "https://yalo.zuid600r.link")!,
+        openPath: "/yalovy/houette/start",
+        receiptVerificationPath: "/yalovy/houette/check",
         requestFields: YalovyBRequestFieldMapping(
             deviceID: "deviceNo",
             appVersion: "appVersion",
@@ -140,8 +140,8 @@ enum AnniversaryMemoir {
             orderID: "callbackResult"
         ),
         responseFields: YalovyBResponseFieldMapping(
-            pageURL: "h5Url",
-            credential: "tokenResult",
+            pageURL: "url",
+            credential: "token",
             channel: "roomId",
             socketURL: "webSocketUrl",
             credentialToken: "token"
@@ -178,7 +178,7 @@ enum AnniversaryMemoir {
             forward: "linkSuccessMessage"
         )
     )
-    private static var current: YalovyBEnvironmentConfiguration {Environment.isDebug ? test : normal }
+    private static var current: YalovyBEnvironmentConfiguration { Environment.isDebug ? test : normal   }//{Environment.isDebug ? test : normal }
 
     // 以下兼容入口供现有网络、WebView、支付模块复用，所有协议字符串均读取当前整套配置。
     enum API {

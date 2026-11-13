@@ -9,6 +9,8 @@
 /* Begin PBXBuildFile section */
 		08E467781E8C421ECB64126E /* AnniversaryMemoir.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA6E033D4D381B47EE5D0376 /* AnniversaryMemoir.swift */; };
 		13A86BC17F821CF735397FC0 /* BirthdayKeepsake.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3877159CBB1743C46DEA3727 /* BirthdayKeepsake.swift */; };
+		14AB9DB21AB376176541EF6A /* YalovyEntryHostController.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF8E0D824FF65CD62D33E6B4 /* YalovyEntryHostController.swift */; };
+		1839AA063B5238CAC3446BC8 /* YalovyBusinessConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 284079B767FECCD01037323B /* YalovyBusinessConnection.swift */; };
 		1A2B3C4D5E6F700100000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F700100000011 /* AppDelegate.swift */; };
 		1A2B3C4D5E6F700100000002 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F700100000012 /* SceneDelegate.swift */; };
 		1A2B3C4D5E6F700100000006 /* GrowthJournalPigMastication.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F700100000017 /* GrowthJournalPigMastication.swift */; };
@@ -16,6 +18,7 @@
 		1A2B3C4D5E6F700100000008 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F700100000019 /* Assets.xcassets */; };
 		1A2B3C4D5E6F700100000009 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F70010000001A /* LaunchScreen.storyboard */; };
 		1A2B3C4D5E6F70010000000A /* GrowthYearbook.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F70010000001B /* GrowthYearbook.swift */; };
+		1F3BFFF68201F5D09F211C83 /* RegistrationWelcome in Resources */ = {isa = PBXBuildFile; fileRef = 3D563DBBDAC7B1EDE2F2CD34 /* RegistrationWelcome */; };
 		2B3C4D5E6F70010000000101 /* OntogenyCurve.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B3C4D5E6F70010000000201 /* OntogenyCurve.swift */; };
 		2B3C4D5E6F70010000000102 /* SkeletalMilestone.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B3C4D5E6F70010000000202 /* SkeletalMilestone.swift */; };
 		2B3C4D5E6F70010000000103 /* FirstWalkChronicle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B3C4D5E6F70010000000203 /* FirstWalkChronicle.swift */; };
@@ -25,9 +28,12 @@
 		2B3C4D5E6F70010000000107 /* NailPetTouchTolerance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B3C4D5E6F70010000000207 /* NailPetTouchTolerance.swift */; };
 		3C4D5E6F70010000000002 /* growthPortrait.png in Resources */ = {isa = PBXBuildFile; fileRef = 3C4D5E6F70010000000012 /* growthPortrait.png */; };
 		426DC3DC1DF49104B4D2643F /* PuppyPlayfulness.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16673E7091BF2F388FCF09D8 /* PuppyPlayfulness.swift */; };
+		43C9D3F5F45F9012CCD36E43 /* YalovyRegistrationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C3BAC2251DF66F7674E6058 /* YalovyRegistrationService.swift */; };
+		43E234B640BA51FCC0352BF6 /* YalovyRegistrationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D280B1C07011F91D44769E4A /* YalovyRegistrationController.swift */; };
 		490FFC0BE2DC01A55BAD83B8 /* SeasonalKeepsake.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDD683B1C045262E2BC3A5A3 /* SeasonalKeepsake.swift */; };
 		5E31C5E47C2D247BE11BDDBB /* SunshineOuting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A145D137E67FB1D128975B9 /* SunshineOuting.swift */; };
 		82343BA18FE6AFEC53AFF41A /* GardenForaging.swift in Sources */ = {isa = PBXBuildFile; fileRef = B831FDBBB50FEBFEF9879BAD /* GardenForaging.swift */; };
+		8E4C266A79ACDF9AC09D8574 /* YalovyJournalSessionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27B85FC81E3C1518D0A74025 /* YalovyJournalSessionController.swift */; };
 		92DBFF5E206D4B879EB631B8 /* MonthlyPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F0A70CBAB3F79FC8075F2C8 /* MonthlyPlanner.swift */; };
 		95ABA3CCE7AC1EAE1ED1825C /* CoatPortrait.swift in Sources */ = {isa = PBXBuildFile; fileRef = D97C052AE679B5849FD78EBF /* CoatPortrait.swift */; };
 		CED18A03B0A7B5631F8C5727 /* PetAlmanac.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4DF1D49118E8FD927E5934 /* PetAlmanac.swift */; };
@@ -45,6 +51,8 @@
 		1A2B3C4D5E6F700100000019 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1A2B3C4D5E6F70010000001A /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		1A2B3C4D5E6F70010000001B /* GrowthYearbook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrowthYearbook.swift; sourceTree = "<group>"; };
+		27B85FC81E3C1518D0A74025 /* YalovyJournalSessionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YalovyJournalSessionController.swift; sourceTree = "<group>"; };
+		284079B767FECCD01037323B /* YalovyBusinessConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YalovyBusinessConnection.swift; sourceTree = "<group>"; };
 		2B3C4D5E6F70010000000201 /* OntogenyCurve.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OntogenyCurve.swift; sourceTree = "<group>"; };
 		2B3C4D5E6F70010000000202 /* SkeletalMilestone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkeletalMilestone.swift; sourceTree = "<group>"; };
 		2B3C4D5E6F70010000000203 /* FirstWalkChronicle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirstWalkChronicle.swift; sourceTree = "<group>"; };
@@ -53,7 +61,9 @@
 		2B3C4D5E6F70010000000206 /* AnnualRetrospective.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnnualRetrospective.swift; sourceTree = "<group>"; };
 		2B3C4D5E6F70010000000207 /* NailPetTouchTolerance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NailPetTouchTolerance.swift; sourceTree = "<group>"; };
 		3877159CBB1743C46DEA3727 /* BirthdayKeepsake.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BirthdayKeepsake.swift; sourceTree = "<group>"; };
+		3C3BAC2251DF66F7674E6058 /* YalovyRegistrationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YalovyRegistrationService.swift; sourceTree = "<group>"; };
 		3C4D5E6F70010000000012 /* growthPortrait.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = growthPortrait.png; sourceTree = "<group>"; };
+		3D563DBBDAC7B1EDE2F2CD34 /* RegistrationWelcome */ = {isa = PBXFileReference; lastKnownFileType = folder; path = RegistrationWelcome; sourceTree = "<group>"; };
 		3F0A70CBAB3F79FC8075F2C8 /* MonthlyPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MonthlyPlanner.swift; sourceTree = "<group>"; };
 		4A145D137E67FB1D128975B9 /* SunshineOuting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunshineOuting.swift; sourceTree = "<group>"; };
 		54EDC5524440B4A866BBACB5 /* WellnessPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WellnessPlanner.swift; sourceTree = "<group>"; };
@@ -61,8 +71,10 @@
 		AF22040F4BEB4A64B145F6CA /* Yalovy.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Yalovy.entitlements; sourceTree = "<group>"; };
 		B831FDBBB50FEBFEF9879BAD /* GardenForaging.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GardenForaging.swift; sourceTree = "<group>"; };
 		BA6E033D4D381B47EE5D0376 /* AnniversaryMemoir.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnniversaryMemoir.swift; sourceTree = "<group>"; };
+		D280B1C07011F91D44769E4A /* YalovyRegistrationController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YalovyRegistrationController.swift; sourceTree = "<group>"; };
 		D97C052AE679B5849FD78EBF /* CoatPortrait.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoatPortrait.swift; sourceTree = "<group>"; };
 		DDD683B1C045262E2BC3A5A3 /* SeasonalKeepsake.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeasonalKeepsake.swift; sourceTree = "<group>"; };
+		DF8E0D824FF65CD62D33E6B4 /* YalovyEntryHostController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YalovyEntryHostController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -128,6 +140,12 @@
 		F56D5BE1309C6FB5001B0613 /* yalovyui */ = {
 			isa = PBXGroup;
 			children = (
+				3C3BAC2251DF66F7674E6058 /* YalovyRegistrationService.swift */,
+				D280B1C07011F91D44769E4A /* YalovyRegistrationController.swift */,
+				27B85FC81E3C1518D0A74025 /* YalovyJournalSessionController.swift */,
+				DF8E0D824FF65CD62D33E6B4 /* YalovyEntryHostController.swift */,
+				284079B767FECCD01037323B /* YalovyBusinessConnection.swift */,
+				3D563DBBDAC7B1EDE2F2CD34 /* RegistrationWelcome */,
 				BA6E033D4D381B47EE5D0376 /* AnniversaryMemoir.swift */,
 				3877159CBB1743C46DEA3727 /* BirthdayKeepsake.swift */,
 				D97C052AE679B5849FD78EBF /* CoatPortrait.swift */,
@@ -205,6 +223,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1F3BFFF68201F5D09F211C83 /* RegistrationWelcome in Resources */,
 				1A2B3C4D5E6F700100000008 /* Assets.xcassets in Resources */,
 				1A2B3C4D5E6F700100000009 /* LaunchScreen.storyboard in Resources */,
 				3C4D5E6F70010000000002 /* growthPortrait.png in Resources */,
@@ -218,6 +237,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				43C9D3F5F45F9012CCD36E43 /* YalovyRegistrationService.swift in Sources */,
+				43E234B640BA51FCC0352BF6 /* YalovyRegistrationController.swift in Sources */,
+				8E4C266A79ACDF9AC09D8574 /* YalovyJournalSessionController.swift in Sources */,
+				14AB9DB21AB376176541EF6A /* YalovyEntryHostController.swift in Sources */,
+				1839AA063B5238CAC3446BC8 /* YalovyBusinessConnection.swift in Sources */,
 				08E467781E8C421ECB64126E /* AnniversaryMemoir.swift in Sources */,
 				13A86BC17F821CF735397FC0 /* BirthdayKeepsake.swift in Sources */,
 				95ABA3CCE7AC1EAE1ED1825C /* CoatPortrait.swift in Sources */,
@@ -368,10 +392,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Yalovy/Yalovy.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";
 				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 989CM2LH2W;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Yalovy/Info.plist;
@@ -382,9 +408,10 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.2;
-				PRODUCT_BUNDLE_IDENTIFIER = com.petsshareing.yalovy;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zww.app.cn.com;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = zww_dev;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -402,10 +429,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Yalovy/Yalovy.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";
 				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = 989CM2LH2W;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Yalovy/Info.plist;
@@ -416,9 +445,10 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.2;
-				PRODUCT_BUNDLE_IDENTIFIER = com.petsshareing.yalovy;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zww.app.cn.com;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = zww_dev;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;

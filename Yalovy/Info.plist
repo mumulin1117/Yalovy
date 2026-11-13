@@ -28,13 +28,13 @@
 		<true/>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Yalovy uses the camera so you can capture your pet’s everyday moments and add them to a personal story.</string>
+	<string>Yalovy uses the camera for face verification only when you agree, and when you choose to capture your pet’s everyday moments.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Yalovy uses the microphone when you choose to add natural sound to a pet moment you create.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Yalovy saves images only when you choose to keep a pet memory in your photo library.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Yalovy accesses only the photos you select so you can preserve favorite pet moments and share them with the pet-circle.</string>
+	<string>Yalovy accesses the photos you choose for pet stories or, with your agreement, a face-verification photo.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

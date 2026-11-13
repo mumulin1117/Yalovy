@@ -1,0 +1,491 @@
+{
+  "baseline": {
+    "branch": "main",
+    "commit": "ce31410",
+    "build": "Debug simulator baseline succeeded",
+    "protected": [
+      "A post-login Swift and original H5 core",
+      "pet images/video, seed accounts, wallet and transactions",
+      "Keychain device ID and existing local-store schema"
+    ]
+  },
+  "api": [
+    {
+      "route": "open",
+      "identity": [
+        "whiskerCollarOwner=39400055",
+        "warmthRoutineMoment=1.0.0",
+        "napOwnerTraining=existing Keychain device ID"
+      ],
+      "source": "user-analysis-routes-39400055.txt"
+    },
+    {
+      "route": "session",
+      "identity": [
+        "whiskerCollarOwner=39400055",
+        "warmthRoutineMoment=1.0.0",
+        "napOwnerTraining=existing Keychain device ID"
+      ],
+      "source": "user-analysis-routes-39400055.txt"
+    },
+    {
+      "route": "image",
+      "identity": [
+        "whiskerCollarOwner=39400055",
+        "warmthRoutineMoment=1.0.0",
+        "napOwnerTraining=existing Keychain device ID"
+      ],
+      "source": "user-analysis-routes-39400055.txt"
+    },
+    {
+      "route": "result",
+      "identity": [
+        "whiskerCollarOwner=39400055",
+        "warmthRoutineMoment=1.0.0",
+        "napOwnerTraining=existing Keychain device ID"
+      ],
+      "source": "user-analysis-routes-39400055.txt"
+    },
+    {
+      "route": "decline",
+      "identity": [
+        "whiskerCollarOwner=39400055",
+        "warmthRoutineMoment=1.0.0",
+        "napOwnerTraining=existing Keychain device ID"
+      ],
+      "source": "user-analysis-routes-39400055.txt"
+    }
+  ],
+  "pages": {
+    "entry": [
+      "/",
+      "/login",
+      "/register/account",
+      "/register/nickname",
+      "/register/birthday",
+      "/register/age",
+      "/register/photo",
+      "/register/crop",
+      "/register/face",
+      "/privacy",
+      "/terms"
+    ],
+    "terminal": "only the exact HTTPS h5Url returned for the current request; no A fallback on errors",
+    "launch": "AboutYalo/bootstrap H5 -> new Open using injected persisted device context -> exact server h5Url; ignore isNewUser for navigation",
+    "welcomeContinue": "yalovyWelcome v1 -> bundled dist #/",
+    "rulesAcknowledge": "yalovyCommunityRules v1 -> original A home via H5 session adapter",
+    "logout": "new bundled login/register homepage; no startup re-routing"
+  },
+  "persistence": {
+    "A": "original default WK store and stable cache entry, untouched seeds; H5 presentation handoff and original sign_out/deletion actions",
+    "registration": "nonpersistent WK store, in-memory draft/session/credentials",
+    "device": "existing PetAlmanac Keychain record",
+    "orders": "existing purchase store unchanged",
+    "accountHandoff": "H5 transient profile -> terminal request UUID-bound native carrier -> single-use injected __YALOVY_PRESENTATION__ -> H5 automatic enter; only account ID persisted separately; no password/token/verification status"
+  },
+  "bridges": [
+    {
+      "name": "yalovyRegistration",
+      "direction": "H5 -> native -> H5 Promise",
+      "operations": [
+        "request",
+        "cancel",
+        "handoff",
+        "trace"
+      ],
+      "origin": "exact bundled main-frame index or bootstrap only; visible current WKWebView",
+      "failure": "reject once; cancel URLSession tasks",
+      "request": "route + base64 full JSON/multipart body + contentType + optional reportID; 21 MiB total, JSON 128 KiB",
+      "reply": "raw alias JSON envelope; H5 decodes",
+      "handoff": "email/nickname/birthday whitelist bound to latest successful terminal request UUID"
+    },
+    {
+      "name": "openUrl",
+      "direction": "H5 -> native",
+      "schema": "string matching current server-returned HTTPS URL only",
+      "origin": "bundled main frame only"
+    },
+    {
+      "name": "yalovyJournalSession",
+      "direction": "original A -> host",
+      "events": [
+        "entered",
+        "failed",
+        "logout"
+      ],
+      "origin": "exact extracted original A main document"
+    },
+    {
+      "name": "yalovyWelcome / yalovyCommunityRules",
+      "direction": "returned H5 -> native",
+      "schema": "version=1, known action/source",
+      "origin": "current server-selected origin only",
+      "action": "welcome -> registration homepage; rules -> A community; no message -> no navigation; never sets server verification"
+    },
+    {
+      "name": "yalovyPage",
+      "direction": "shared H5 status -> native",
+      "schema": "status: retry/back; transition instance: action transition + current UUID id + non-Bool finite monotonic progress 0...1",
+      "origin": "exact bundled AboutYalo/status.html main document only",
+      "permission": "no API or camera access; real target view movement only after target readiness"
+    }
+  ],
+  "verification": {
+    "completed": [
+      "Debug/Release builds succeeded after AboutYalo migration",
+      "72 H5 API protocol assertions passed",
+      "142 native transport/privacy assertions passed",
+      "H5 fixtures passed: unchanged welcome HTML/styles, startup/retry, shared status, raw byte transport/decode, matching UUID handoff, account changes, multipart/abort, automatic A entry/failure/logout, original delete actions, Amy/business protection",
+      "Read-only live Open device-only and test-email routes HTTP 200/code 0; remote H5 both HTTP 200 with expected welcome/rules contracts",
+      "Isolated iOS 17.5 simulator: H5 bootstrap Open -> original hosted welcome, confirmed native request/response log and screenshot",
+      "All 124 protected source/media/dist/config hashes unchanged",
+      "Debug/Release resource files exactly match source: 24 files, no extra/missing/modified files",
+      "Read-only native-cache snapshots before/after migrated startup: all nine business-array hashes/counts unchanged"
+    ],
+    "pending": [
+      "Full simulator Continue -> login -> rules -> A -> logout UI pass: native computer-control pipe closed after window/coordinate failures"
+    ],
+    "not_exercised": [
+      "real-person photos/video/AWS session creation",
+      "real App Store purchases"
+    ],
+    "runtimeDevice": "isolated clone: Yalovy Unified Registration QA 17.5",
+    "protectedBusinessCounts": {
+      "pet_post_list": 16,
+      "pet_profile_list": 16,
+      "transaction_list": 4,
+      "pet_post_like_list": 1,
+      "pet_post_save_list": 1,
+      "user_follow_list": 5,
+      "user_list": 13,
+      "block_list": 1,
+      "report_list": 0
+    },
+    "unchangedBusinessData": true,
+    "latestRuntimeLimit": "Migrated startup was exercised to hosted welcome; remaining handoffs verified by code/fixtures, not completed end-to-end UI",
+    "buildLogs": {
+      "Debug": "/tmp/yalovy-aboutyalo-debug.log",
+      "Release": "/tmp/yalovy-aboutyalo-release.log"
+    },
+    "protocolAssertions": 142,
+    "uiRegressionComplete": false,
+    "h5APIAssertions": 72,
+    "journalHandoffFix": {
+      "date": "2026-11-12",
+      "cause": "Original first-splash 900ms login redirect was interpreted as logout after A handoff.",
+      "behavior": "Await router readiness, home navigation and two render frames; block retired auth routes without ending the session; hide original native launch image after entered.",
+      "fixtures": "Original core splash callback reproduces the old failure and passes after the fix; real original sign_out/deletion remain supported.",
+      "webViewRuntime": "Original complete A resources in offline macOS WKWebView: stable home after 2.3s, Amy profile and 760 Tokens preserved, all business counts unchanged; generic account also passes; explicit sign_out emits logout once.",
+      "deviceRuntime": "Updated Debug bundle matches source; iPhone 15 Pro Xcode captured journal.entered and subsequent journal.logout.",
+      "remaining": "User reported a separate registration flow returning welcome; device logs show Session ALREADY_VERIFIED/FULL then Open, with no Image/Result/Decline requests. This is the documented device-verified branch, not the splash race."
+    },
+    "h5OpenRetryAssertions": 74
+  },
+  "scopeNotes": [
+    "Only project references and camera/photo permission metadata outside yalovyui were edited by this task.",
+    "Concurrent edits to AnniversaryMemoir.swift and existing Finder/Xcode metadata were preserved."
+  ],
+  "logging": {
+    "prefix": "[Yalovy API]",
+    "coverage": [
+      "five documented APIs",
+      "Ably token exchange",
+      "legacy receipt confirmation",
+      "business WebSocket lifecycle/send/receive",
+      "other H5 SDK fetch metadata"
+    ],
+    "privacy": "password/token/biometrics/device and personal data redacted; SDK binary WebSocket not wrapped"
+  },
+  "migration": {
+    "directory": "RegistrationWelcome/AboutYalo",
+    "modules": {
+      "yalovy-api.js": "aliases, business field validation, multipart bytes, response decode",
+      "yalovy-native.js": "fetch bridge, H5 transient identity/session, request UUID handoff, SDK metadata logging",
+      "bootstrap.html/js": "startup Open flow and retry",
+      "status.html/js/css": "shared loading/error/retry UI",
+      "yalovy-journal-session.js": "automatic A presentation session, logout/delete and legacy route guard",
+      "pet-runner.js": "approved Canvas corgi artwork and gait; shared bottom loader, phase/direction/pause lifecycle"
+    },
+    "removedSwiftFile": "YalovyRoutedPageController.swift",
+    "nativeLinesBefore": 1141,
+    "nativeLinesAfter": 947,
+    "nativeLinesRemoved": 194,
+    "nativeFilesBefore": 6,
+    "nativeFilesAfter": 5,
+    "nativeRetained": [
+      "Keychain/device identity and public request headers",
+      "bounded HTTP and redirect/origin validation",
+      "camera permission and WebView lifecycle",
+      "existing native Ably/socket and IAP",
+      "shared redacted HTTP/socket logs",
+      "minimum background socket Open refresh"
+    ]
+  },
+  "openRetry": {
+    "scope": [
+      "bootstrap startup Open",
+      "compiled login and registration Open",
+      "native background sendOpen"
+    ],
+    "delayAfterFailureMilliseconds": 1500,
+    "attemptLimit": null,
+    "attemptTimeoutSeconds": 20,
+    "success": "HTTP 2xx, code 0, nonempty message, boolean isNewUser and valid HTTPS h5Url; no client routing by isNewUser",
+    "cancellation": "Caller AbortSignal, pagehide or background Swift Task cancellation stops the request and pending retry delay.",
+    "implementation": "H5 AboutYalo requestOpen; compiled Fc delegates Open before its old whole-call timeout; native loop only for background sendOpen.",
+    "bridgeReplayHistory": "Bounded recent 4096 UUIDs plus an independent active-task ID guard; no lifetime cap on new retries.",
+    "unchanged": [
+      "Session/Image/Result/Decline request strategies",
+      "welcome and community-rules UI",
+      "original A data and account behavior"
+    ],
+    "verification": [
+      "74 H5 virtual-time assertions including real compiled Fc (18 failures, success after 27 seconds)",
+      "142 native transport/privacy assertions including real 1.5 second intervals and cancellation",
+      "72 H5 protocol assertions and full ScriptChecks passed",
+      "Debug simulator build succeeded",
+      "Signed iPhone device build, installation and startup Open succeeded"
+    ],
+    "deviceRuntime": "Signed Debug build succeeded, installed without uninstalling, launched on iPhone 15 Pro; bundled H5 matches source; real startup Open returned HTTP 200/code 0 with an H5 URL. Failure/retry timing and cancellation were verified with fixtures, not induced on the live server."
+  },
+  "businessPurchaseRepair20261113": {
+    "observedDevice": "iPhonex (iPhone SE)",
+    "confirmedFailures": [
+      "TokenDetails HTTP 201 rejected by HTTP-200-only guard, selecting a socket-less H5 container",
+      "Retired Ably v=1.2 rejected with code 80024",
+      "Delivered pay payload used growthAlmanac while action router expected event"
+    ],
+    "changes": [
+      "Reuse existing BirthdayKeepsake, MonthlyPlanner, GardenForaging and SeasonalKeepsake implementations",
+      "Accept valid HTTP 2xx TokenDetails and use Ably v=2 in existing registration handoff adapter",
+      "Set four active test incoming selectors to actual backend growthAlmanac in existing AnniversaryMemoir config",
+      "Restore original B attached acknowledgment after action 11; startup remains new Open"
+    ],
+    "protected": [
+      "A data and post-login behavior",
+      "Welcome and community-rules elements",
+      "Persistent device identity",
+      "B pay/logout/openBrowser/linkSuccessMessage and Close",
+      "Order storage, receipt verification and payResult contract",
+      "User signing and B environment settings"
+    ],
+    "verification": {
+      "bFixtureAssertions": 43,
+      "nativeTransportPrivacyAssertions": 142,
+      "h5ScriptChecks": "passed",
+      "signedDeviceBuild": "passed",
+      "installedAndLaunched": "iPhonex",
+      "liveSubscription": "Token 201; Ably action 4/10/11; B subscription-ready HTTP 200",
+      "applePurchaseSheet": "Not yet verified on final reuse-only build",
+      "purchaseConfirmedByAgent": false
+    },
+    "commands": [
+      "Temporary source-based fixture harness: /tmp/yalovy-b-reuse-checks.swift"
+    ],
+    "providerDeprecation": "https://ably.com/docs/platform/deprecate/protocol-v1",
+    "removedTemporaryChanges": [
+      "Additional event aliases",
+      "Additional B routing and StoreKit diagnostics",
+      "Extra host error route",
+      "New product lookup timeout",
+      "New repository test files and test-only network injection"
+    ]
+  },
+  "startupPresentation20261113": {
+    "h5Scope": "RegistrationWelcome/AboutYalo",
+    "newRuntimeResources": [
+      "AboutYalo/loading.js",
+      "AboutYalo/launch-background.png (identical to original LaunchImage)"
+    ],
+    "presentation": {
+      "indicatorDelayMilliseconds": 250,
+      "slowFeedbackMilliseconds": 5000,
+      "transitionMilliseconds": 220,
+      "offlineFeedback": "inline only; network behavior unchanged",
+      "startup": "one continuous original artwork until server page is ready",
+      "inApp": "retain old actual view; do not replay launch branding",
+      "reducedMotion": "static loading indicator and immediate native reveal"
+    },
+    "nativeScope": {
+      "newSwiftFiles": 0,
+      "newControllers": 0,
+      "existingFiles": [
+        "YalovyEntryHostController.swift",
+        "YalovyRegistrationController.swift",
+        "YalovyJournalSessionController.swift",
+        "BirthdayKeepsake.swift"
+      ],
+      "purpose": "view retention, navigation identity/readiness and safe lifecycle cleanup only"
+    },
+    "unchanged": [
+      "16 original RegistrationWelcome business/config/assets files (SHA-256 verified)",
+      "five API paths and request/response fields",
+      "1.5 second unbounded Open retry",
+      "welcome/rules and B bridge messages",
+      "StoreKit/order/receipt flows",
+      "original A data"
+    ],
+    "verification": {
+      "loadingAssertions": 38,
+      "openRetryAssertions": 74,
+      "h5ApiAssertions": 72,
+      "scriptChecks": "passed",
+      "protectedH5Files": 16,
+      "protectedH5Changes": 0,
+      "nativeRuntime": "42/42 isolated UIKit simulator assertions; actual production methods; zero live APIs/purchases",
+      "debugSimulatorBuild": "passed",
+      "signedDeviceBuild": "passed (final source and current AboutYalo resources verified)",
+      "deviceInstall": "installed and launched on iPhonex",
+      "visual": "real macOS WKWebView at 320/375/390 widths; startup, offline, error",
+      "originalA": "entered remains home, Amy 760 Tokens, existing sign_out emits logout",
+      "liveStartup": "Open HTTP 200; TokenDetails HTTP 201; Ably attached; B subscription-ready HTTP 200",
+      "nativeRuntimeResult": "/tmp/yalovy-loading-transition-harness/loading-results.json"
+    },
+    "boundary": "Final WKNavigation is a presentation gate; third-party SPA asynchronous data readiness is not inferred or replaced."
+  },
+  "handoffLoadingFeedback20261113": {
+    "cause": "Retained outgoing view hid the target status UI; synchronous A initialization started before any visible feedback.",
+    "implementation": {
+      "h5": "AboutYalo status.html?state=transition reuses loading.js/status.js/status.css; transparent dim backdrop, immediate spinner and Loading… card; present() awaits two animation frames.",
+      "native": "Reuse one lazy YalovyRegistrationController instance above the retained source; preserve it hidden between handoffs. Await H5 paint before token request or journalFactory. Hide with the existing readiness fade.",
+      "scope": [
+        "post-login server H5 handoff",
+        "welcome Continue",
+        "community rules acknowledge",
+        "logout",
+        "journal retry"
+      ],
+      "cancellation": "Advance existing generation and cancel prior routeTask at loading start; superseded ready/presentation callbacks cannot hide a newer loading layer.",
+      "coldStartup": "Existing bootstrap remains in use; no additional overlay instance.",
+      "newSwiftFiles": 0,
+      "newControllerTypes": 0,
+      "changedSwiftFiles": [
+        "YalovyEntryHostController.swift",
+        "YalovyRegistrationController.swift"
+      ],
+      "loadingStylesAndScripts": "RegistrationWelcome/AboutYalo only"
+    },
+    "unchanged": [
+      "19 protected business/config/API H5 files SHA-256 verified",
+      "original welcome/login/rules elements",
+      "API protocols and 1.5s Open retries",
+      "original A presentation data",
+      "B socket/purchase/receipt code"
+    ],
+    "verification": {
+      "loadingAssertions": 57,
+      "openRetryAssertions": 74,
+      "h5ApiAssertions": 72,
+      "scriptChecks": "passed",
+      "nativeRuntimeAssertions": 66,
+      "nativeRuntimeFailures": [],
+      "nativeRuntime": "Real production UIKit/WebKit source copies and exact H5 assets; actual DOM spinner/two-frame reply probe before fake token request and journalFactory; no live APIs or StoreKit.",
+      "nativeRuntimeResult": "/tmp/yalovy-loading-transition-harness/loading-results.json",
+      "edgeCases": [
+        "one reusable topmost overlay",
+        "cold launch no overlay",
+        "hide after target entered/error",
+        "duplicate loading only latest action",
+        "old ready cannot hide newer loading",
+        "missing present script still continues and cleans up"
+      ],
+      "protectedH5Files": 19,
+      "protectedH5Changes": 0,
+      "debugSimulatorBuild": "passed",
+      "signedDeviceBuild": "passed (generic iOS)",
+      "buildLogs": {
+        "device": "/tmp/yalovy-handoff-device-build.log",
+        "simulator": "/tmp/yalovy-handoff-simulator-build.log"
+      },
+      "bundledResources": {
+        "perBuild": 26,
+        "deviceMatchesSource": true,
+        "simulatorMatchesSource": true
+      },
+      "visual": "Real macOS WKWebView at 375x667 and 320x568: transition card, source visible underneath, offline wrapping.",
+      "deviceInstall": "Pending: iPhonex unavailable; no device switch or reinstall performed.",
+      "runtimeBoundary": "Simulator fixtures verify paint ordering and lifecycle; real-device perceived performance and live login/rules/home flow remain to be checked."
+    }
+  },
+  "petLoadingIntegration20261113": {
+    "h5Directory": "RegistrationWelcome/AboutYalo",
+    "approvedPreview": "yalovy-pet-page-pull.html",
+    "nativeChangedFiles": [
+      "YalovyEntryHostController.swift",
+      "YalovyRegistrationController.swift"
+    ],
+    "newSwiftFiles": 0,
+    "newControllerTypes": 0,
+    "h5ChangedFiles": [
+      "pet-runner.js",
+      "loading.js",
+      "status.css",
+      "status.html",
+      "bootstrap.html"
+    ],
+    "presentation": {
+      "position": "same bottom-centered pet across bootstrap/status/transition",
+      "ordinaryIndicatorDelayMilliseconds": 250,
+      "inAppIndicatorDelayMilliseconds": 0,
+      "slowFeedbackMilliseconds": 5000,
+      "departureMilliseconds": {
+        "approach": 360,
+        "grip": 160,
+        "tension": 130,
+        "pull": 850,
+        "settle": 180,
+        "total": 1680
+      },
+      "nextPage": "original real target UIView; x=(host width+18)*(1-progress); no screenshots or preview target content",
+      "coldHandoff": "bootstrap suspend() transfers gait phase to one reusable transparent transition overlay; original launch artwork stays underneath",
+      "accessibility": "target input and accessibility disabled until completion; reduced motion reveals directly; waiting copy stops when departure begins",
+      "cleanup": "same guarded finish restores target, removes source and hides/suspends overlay; cancellation and stale generations do not hide a newer loader"
+    },
+    "uiProgressBridge": {
+      "channel": "existing yalovyPage",
+      "source": "exact bundled status.html main frame, same visible transition WKWebView only",
+      "schema": "action=transition,id=current generated UUID,progress=finite non-Bool number in [0,1], monotonically nondecreasing",
+      "scope": "UI progress after target readiness only; no request/API protocol changes",
+      "watchdogSeconds": 4,
+      "watchdogStart": "target ready; never applied to Open/network wait",
+      "fallback": "JS failure/process termination/timeout reveals the same already-ready target; no route/login substitution"
+    },
+    "verification": {
+      "loadingAssertions": 106,
+      "openRetryAssertions": 74,
+      "h5ApiAssertions": 72,
+      "scriptChecks": "passed",
+      "nativeRuntimeAssertions": 91,
+      "nativeRuntimeFailures": [],
+      "nativeRuntime": "actual production controller copies and exact H5 resources in isolated UIKit/WebKit simulator; stubbed network, no real purchase or biometric session",
+      "nativeRuntimeLog": "/tmp/yalovy-pet-harness-console.log",
+      "compositeScreenshot": "/tmp/yalovy-native-pet-pull.png",
+      "compositeMeasurement": "/tmp/yalovy-native-pet-pull.json",
+      "measuredTargetX": 188.111444,
+      "measuredH5EdgeX": 188.111444,
+      "visual": "375x667 and 320x568 real WKWebView: startup, transition, mid-pull and offline feedback; real UIKit mid-pull view/rope alignment",
+      "debugSimulatorBuild": "passed",
+      "signedGenericIOSBuild": "passed",
+      "buildLogs": {
+        "device": "/tmp/yalovy-pet-integration-device-build.log",
+        "simulator": "/tmp/yalovy-pet-integration-simulator-build.log"
+      },
+      "bundledResourcesPerBuild": 27,
+      "deviceResourcesMatchSource": true,
+      "simulatorResourcesMatchSource": true,
+      "protectedFiles": 29,
+      "protectedChanges": 0,
+      "deviceInstall": "not performed; user requested code and compilation verification only",
+      "boundary": "physical-device perceived performance/live login not exercised in this round",
+      "nativeRuntimeResult": "/tmp/yalovy-pet-native-final-results.json",
+      "testedSources": "/tmp/yalovy-pet-native-tested-sources.json"
+    },
+    "unchanged": [
+      "original welcome/login/community-rule elements",
+      "five API routes/aliases and 1.5s Open retries",
+      "original A business and Amy 760 Tokens data",
+      "B socket/IAP/order/receipt implementation",
+      "device ID persistence and authentication/permission boundaries"
+    ]
+  }
+}

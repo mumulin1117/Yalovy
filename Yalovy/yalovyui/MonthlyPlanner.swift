@@ -10,6 +10,7 @@ final class MonthlyPlanner {
     private var heartbeat: Task<Void, Never>?
     private var acknowledgment: Task<Void, Never>?
     private var socket: URLSessionWebSocketTask?
+    private var socketTrace: String?
     private var receivedIDs: [String] = []
     private var reconnect = false
     private var failures = 0
@@ -41,6 +42,7 @@ final class MonthlyPlanner {
                     try await self.receive()
                 } catch {
                     guard !Task.isCancelled else { return }
+                    if let trace = self.socketTrace { YalovyAPITrace.fail(error, id: trace) }
                     self.disconnect(code: .goingAway)
                     let delay = min(pow(2, Double(self.failures)), 30)
                     self.failures = min(self.failures + 1, 5)
@@ -62,6 +64,8 @@ final class MonthlyPlanner {
         acknowledgment = nil
         heartbeat?.cancel()
         heartbeat = nil
+        if let trace = socketTrace { YalovyAPITrace.socket("disconnect", id: trace, payload: ["code": code.rawValue]) }
+        socketTrace = nil
         socket?.cancel(with: code, reason: nil)
         socket = nil
     }
@@ -70,12 +74,21 @@ final class MonthlyPlanner {
         // 以下 action/channel/messages/encoding 为 Ably 固定协议；项目业务字段在 AnniversaryMemoir.Bridge 中配置。
         let socket = URLSession.shared.webSocketTask(with: configuration.socketURL)
         self.socket = socket
+        let trace = UUID().uuidString
+        socketTrace = trace
+        YalovyAPITrace.socket("connect", id: trace, url: configuration.socketURL)
         socket.resume()
         heartbeat = Task { [weak socket] in
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: 25_000_000_000)
                 guard !Task.isCancelled, let socket else { return }
-                socket.sendPing { if $0 != nil { socket.cancel(with: .goingAway, reason: nil) } }
+                YalovyAPITrace.socket("ping", id: trace)
+                socket.sendPing { error in
+                    if let error {
+                        YalovyAPITrace.fail(error, id: trace)
+                        socket.cancel(with: .goingAway, reason: nil)
+                    } else { YalovyAPITrace.socket("pong", id: trace) }
+                }
             }
         }
         while !Task.isCancelled {
@@ -88,10 +101,16 @@ final class MonthlyPlanner {
             @unknown default: continue
             }
             guard data.count <= 1_048_576,
-                  let payload = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else { continue }
+                  let payload = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else {
+                YalovyAPITrace.socket("receive-omitted", id: trace, payload: ["bytes": data.count])
+                continue
+            }
+            YalovyAPITrace.socket("receive", id: trace, payload: payload)
             switch payload["action"] as? Int {
             case 4:
-                let data = try JSONSerialization.data(withJSONObject: ["action": 10, "channel": configuration.channel])
+                let subscription: [String: Any] = ["action": 10, "channel": configuration.channel]
+                let data = try JSONSerialization.data(withJSONObject: subscription)
+                YalovyAPITrace.socket("send", id: trace, payload: subscription)
                 try await socket.send(.string(String(decoding: data, as: UTF8.self)))
             case 11:
                 guard self.socket === socket, payload["channel"] as? String == configuration.channel else { continue }
@@ -119,7 +138,10 @@ final class MonthlyPlanner {
                         if receivedIDs.contains(id) { continue }
                         receivedIDs = Array((receivedIDs + [id]).suffix(256))
                     }
-                    if let value = Self.decode(message) { onMessage?(value, (message["timestamp"] ?? payload["timestamp"]) as? Double) }
+                    if let value = Self.decode(message) {
+                        YalovyAPITrace.socket("business-message", id: trace, payload: value)
+                        onMessage?(value, (message["timestamp"] ?? payload["timestamp"]) as? Double)
+                    }
                 }
             case 5, 6, 8, 9, 13, 17: throw YalovyBError.summerImaginationCanvas
             default: break

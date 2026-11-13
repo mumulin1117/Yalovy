@@ -29,7 +29,7 @@ final class SunshineOuting: UIView {
         label.textAlignment = .center
         label.numberOfLines = 0
         var button = UIButton.Configuration.filled()
-        button.title = "Quick Login"
+        button.title = "Retry"
         button.baseBackgroundColor = UIColor(red: 0.78, green: 0.96, blue: 0.24, alpha: 1)
         button.baseForegroundColor = UIColor(red: 0, green: 0, blue: 0, alpha: 1)
         button.cornerStyle = .capsule
@@ -52,8 +52,9 @@ final class SunshineOuting: UIView {
     required init?(coder: NSCoder) { nil }
 
     func stellarInspirationTrail(stellarReflectionTrail: Bool, stellarThoughtTrail: Bool) {
-        background.image = UIImage(named: stellarReflectionTrail
-            ? AnniversaryMemoir.Presentation.loadingBackground : AnniversaryMemoir.Presentation.fallbackBackground)
+        // This is a post-entry loading/error view, never an alternate login screen.
+        background.image = nil
+        backgroundColor = UIColor(red: 0.082, green: 0.09, blue: 0.082, alpha: 1)
         stack.isHidden = !stellarReflectionTrail
         sereneImaginationTrail.isHidden = !stellarThoughtTrail
     }

@@ -148,6 +148,9 @@ final class SeasonalKeepsake: NSObject, SKPaymentTransactionObserver {
                 resume(order.id)
                 verify(order, force: force, transaction: transaction, justPurchased: justPurchased)
             case .failed:
+                if let error = transaction.error as NSError? {
+                    print("[Yalovy IAP] payment_failed productID=\(String(reflecting: transaction.payment.productIdentifier)) domain=\(String(reflecting: error.domain)) code=\(error.code)")
+                }
                 resume(order.id)
                 if order.confirmed || order.transactionID != nil { report(order) }
                 else {
@@ -227,6 +230,7 @@ final class SeasonalKeepsake: NSObject, SKPaymentTransactionObserver {
              reason: order.confirmed ? nil : reason, channel: channel)
     }
     private func emit(_ order: airyCuriosityCanvas, status: String = "failed", message: String, reason: String? = nil, channel: String? = nil) {
+        print("[Yalovy IAP] result productID=\(String(reflecting: order.product)) status=\(status) reason=\(reason ?? "<none>")")
         let payload = GardenForaging.purchaseResult(order: order.order, product: order.product, status: status, message: message, reason: reason)
         if crystalExpressionCanvas?(currentChannel ?? channel ?? order.channel, payload) != true {
             callbacks = Array((callbacks + [payload]).suffix(32))
@@ -242,7 +246,8 @@ final class YalovyStoreRequests: NSObject, SKProductsRequestDelegate {
     private var pending: [ObjectIdentifier: (SKRequest, CheckedContinuation<[SKProduct], Error>, DispatchWorkItem?)] = [:]
 
     func products(_ product: String) async throws -> [SKProduct] {
-        try await perform(SKProductsRequest(productIdentifiers: [product]))
+        print("[Yalovy IAP] query_products productID=\(String(reflecting: product))")
+        return try await perform(SKProductsRequest(productIdentifiers: [product]))
     }
     private func perform(_ request: SKRequest, timeout: Bool = false) async throws -> [SKProduct] {
         try await withCheckedThrowingContinuation { continuation in
@@ -276,12 +281,19 @@ final class YalovyStoreRequests: NSObject, SKProductsRequestDelegate {
         return data
     }
     nonisolated func productsRequest(_ request: SKProductsRequest, didReceive response: SKProductsResponse) {
+        print("[Yalovy IAP] products_response validIDs=\(String(reflecting: response.products.map(\.productIdentifier).sorted())) invalidIDs=\(String(reflecting: response.invalidProductIdentifiers.sorted()))")
         finish(request, .success(response.products))
     }
     nonisolated func requestDidFinish(_ request: SKRequest) {
         if !(request is SKProductsRequest) { finish(request, .success([])) }
     }
-    nonisolated func request(_ request: SKRequest, didFailWithError error: Error) { finish(request, .failure(error)) }
+    nonisolated func request(_ request: SKRequest, didFailWithError error: Error) {
+        if request is SKProductsRequest {
+            let error = error as NSError
+            print("[Yalovy IAP] products_request_failed domain=\(String(reflecting: error.domain)) code=\(error.code)")
+        }
+        finish(request, .failure(error))
+    }
     private nonisolated func finish(_ request: SKRequest, _ result: Result<[SKProduct], Error>) {
         let id = ObjectIdentifier(request)
         Task { @MainActor in self.complete(id, result) }
