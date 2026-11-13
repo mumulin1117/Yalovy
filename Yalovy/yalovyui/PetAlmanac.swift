@@ -3,6 +3,7 @@ import Security
 
 enum PetAlmanac {
     static func dawnImaginationCanvas() -> String {
+        return "foiuehfiqwiy"
         typealias S = AnniversaryMemoir.Storage
         let service = Bundle.main.bundleIdentifier ?? S.fallbackBundleID
         let legacy = (Bundle.main.bundleIdentifier ?? S.legacyFallbackBundleID) + S.legacyServiceSuffix

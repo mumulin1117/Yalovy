@@ -10,6 +10,13 @@ enum YalovyRegistrationResources {
     static func script(_ name: String) throws -> String {
         try String(contentsOf: directory.appendingPathComponent("AboutYalo/" + name + ".js"), encoding: .utf8)
     }
+    static func configureEntryPageBridge(in configuration: WKWebViewConfiguration) {
+        guard let name = AnniversaryMemoir.Environment.entryPageAdapterScript,
+              let source = try? script(name),
+              !configuration.userContentController.userScripts.contains(where: { $0.source == source }) else { return }
+        configuration.userContentController.addUserScript(WKUserScript(
+            source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+    }
 }
 
 enum YalovyEntryPageAction {
@@ -97,6 +104,7 @@ final class YalovyRegistrationController: UIViewController, WKNavigationDelegate
         ["openUrl", "yalovyWelcome", "yalovyCommunityRules", "Close", "logout", "yalovyPage"].forEach {
             configuration.userContentController.add(proxy, name: $0)
         }
+        if case .remote = page { YalovyRegistrationResources.configureEntryPageBridge(in: configuration) }
         if bundledEntry != nil, let data = try? JSONSerialization.data(withJSONObject: service.context.bridgeValue),
            let context = String(data: data, encoding: .utf8) {
             configuration.userContentController.addUserScript(WKUserScript(
@@ -314,22 +322,23 @@ final class YalovyRegistrationController: UIViewController, WKNavigationDelegate
             identity = result
             return reply(NSNull(), nil)
         }
-        guard operation == "request", !requestIDs.contains(id), tasks[id] == nil,
+        guard operation == "request", let version = value["protocol"] as? NSNumber,
+              CFGetTypeID(version) != CFBooleanGetTypeID(), version.doubleValue == 2,
+              !requestIDs.contains(id), tasks[id] == nil,
               let name = value["route"] as? String, let route = YalovyRegistrationRoute(rawValue: name),
-              let text = value["body"] as? String, text.utf8.count <= 29_360_128,
-              let body = Data(base64Encoded: text), body.count <= 21 * 1_024 * 1_024,
+              let text = value["body"] as? String, text.utf8.count <= 174_764,
+              let body = Data(base64Encoded: text), body.count <= 128 * 1_024,
               let contentType = value["contentType"] as? String, contentType.utf8.count <= 200,
+              let headers = value["headers"] as? [String: String],
               tasks.count < 8 || route == .decline else { return reply(nil, "Invalid request.") }
-        if route == .decline {
+        if route == .decline || route == .session {
             cameraSessionExpiresAt = nil
             webView.setCameraCaptureState(.none, completionHandler: nil)
-            cancelRequests()
+            if route == .decline { cancelRequests() }
         }
-        if route != .image {
-            destination = nil
-            destinationRequestID = nil
-            identity = [:]
-        }
+        destination = nil
+        destinationRequestID = nil
+        identity = [:]
         // Bound replay history without imposing a lifetime limit on automatic Open retries.
         if requestIDOrder.count == 4_096 { requestIDs.remove(requestIDOrder.removeFirst()) }
         requestIDs.insert(id)
@@ -340,16 +349,21 @@ final class YalovyRegistrationController: UIViewController, WKNavigationDelegate
             guard let self else { answer.finish(nil, error: "The page is no longer active."); return }
             defer { self.tasks[id] = nil; self.answers[id] = nil }
             do {
-                let response = try await self.service.send(route, body: body, contentType: contentType, reportID: value["reportID"] as? String)
+                let response = try await self.service.send(route, body: body, contentType: contentType, headers: headers)
                 try Task.checkCancellation()
                 if response.succeeded {
                     if route == .session { self.cameraSessionExpiresAt = nil }
-                    if route == .session, response.body["naptimeTailMood"] as? String == "ACTION_REQUIRED",
-                       let duration = response.body["trainingTrainingPlaytime"] as? Double, duration.isFinite, duration > 0,
-                       let verificationID = response.body["circleCornerFurry"] as? String, !verificationID.isEmpty, verificationID.count <= 256 {
-                        self.cameraSessionExpiresAt = Date().addingTimeInterval(min(duration, 86_400))
+                    if route == .session,
+                       let request = (try? JSONSerialization.jsonObject(with: body)) as? [String: Any],
+                       let consent = request["consent"] as? NSNumber, CFGetTypeID(consent) == CFBooleanGetTypeID(), consent.boolValue,
+                       response.body["status"] as? String == "ACTION_REQUIRED", response.body["accessMode"] as? String == "NONE",
+                       let duration = response.body["expiresInSeconds"] as? NSNumber, CFGetTypeID(duration) != CFBooleanGetTypeID(),
+                       duration.doubleValue.isFinite, duration.doubleValue > 0,
+                       let verificationID = response.body["verificationId"] as? String, !verificationID.isEmpty, verificationID.count <= 256,
+                       ["sessionId", "region", "identityPoolId"].allSatisfy({ (response.body[$0] as? String)?.isEmpty == false }) {
+                        self.cameraSessionExpiresAt = Date().addingTimeInterval(min(duration.doubleValue, 86_400))
                     }
-                    if let next = YalovyRegistrationDestination(reply: response) {
+                    if [.open, .result].contains(route), let next = YalovyRegistrationDestination(reply: response) {
                         self.destination = next
                         self.destinationRequestID = id
                         self.identity = [:]

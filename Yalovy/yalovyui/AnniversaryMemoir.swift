@@ -52,7 +52,19 @@ private struct YalovyBEventNames {
     let forward: String
 }
 
+private struct YalovyRegistrationEnvironmentConfiguration {
+    let baseURL: URL
+    let appID: String
+    let version: String? // nil 使用当前 App 的实际版本。
+    let paths: [String: String]
+    let headers: [String: String]
+    let requestFields: [String: String]
+    let responseFields: [String: String]
+    let omitLoginPassword: Bool
+}
+
 private struct YalovyBEnvironmentConfiguration {
+    let registration: YalovyRegistrationEnvironmentConfiguration
     let baseURL: URL
     let openPath: String
     let receiptVerificationPath: String
@@ -63,17 +75,35 @@ private struct YalovyBEnvironmentConfiguration {
     let events: YalovyBEventNames
 }
 
-/// Yalovy B 接入配置。当前使用用户选定的参考项目测试协议。
-/// 正式环境须另行提供 Yalovy 的域名和完整协议映射；不复用参考 App 的正式服务。
+/// 启动、登录注册与 B 协议共用一处环境选择。
 enum AnniversaryMemoir {
     enum Environment {
-        // 当前协议模式为 test，独立于 Xcode Debug / Release 构建类型。
+        // true = test-12211337 + 测试 B；false = 现有正式接口 + normal B。
+        // 此开关独立于 Xcode Debug / Release，修改后重新编译运行。
         static let isDebug = false
         static var apiBaseURL: URL { AnniversaryMemoir.current.baseURL }
+        static var entryPageAdapterScript: String? { isDebug ? "yalovy-test-entry" : nil }
     }
 
-    // 用户选定的参考测试环境：请求、返回、消息和支付回调使用同一套字段。
+    // test-12211337.txt Revision 1；沿用当前仅活体 H5，不增加照片上传流程。
     private static let test = YalovyBEnvironmentConfiguration(
+        registration: YalovyRegistrationEnvironmentConfiguration(
+            baseURL: URL(string: "https://getaway.d9venk431vi8tyj0ubz5.shop")!,
+            appID: "12211337", version: nil,
+            paths: ["open": "/simple3/echo/cinder/mosaic/simplex", "userStatus": "/demo9/drift/canvas/petal",
+                    "session": "/spark6/simple/fresh", "result": "/calm3/echo/horizon",
+                    "decline": "/practice5/tundra/simplex/tundra/canvas"],
+            headers: ["appId": "calmDemoQuiet", "appVersion": "nexusPlainFable", "deviceNo": "horizonSimpleFriendly"],
+            requestFields: ["appId": "rippleSimplexSample", "appVersion": "amberCinderSandbox", "deviceNo": "trialWhisperBreeze",
+                "email": "pebbleCleanPebble", "password": "rippleOpenFriendly", "nickname": "sampleBreezeCinder",
+                "birthday": "echoSandboxHarbor", "pushToken": "casualClearPebble", "consent": "friendlyOrbitSpark",
+                "verificationId": "amberPebblePetal", "referenceImageId": "mockHorizonGentle", "reason": "gentleMosaicSmall"],
+            responseFields: ["code": "glowQuietSpark", "message": "meadowWhisperFriendly", "isNewUser": "trialMosaicSandbox",
+                "h5Url": "quietSimplexQuiet", "longtoken": "openSimplexHorizon", "verificationId": "amberPebblePetal",
+                "status": "freshBreezeClean", "accessMode": "brightFableMini", "sessionId": "smoothSandboxAcorn",
+                "region": "canvasStarterMosaic", "identityPoolId": "petalSmallSimplex", "expiresInSeconds": "lumenSparkSandbox"],
+            omitLoginPassword: true
+        ),
         baseURL: URL(string: "https://api.zwwtesttop.top")!,
         openPath: "/app/open",
         receiptVerificationPath: "/app/p",
@@ -89,59 +119,6 @@ enum AnniversaryMemoir {
         responseFields: YalovyBResponseFieldMapping(
             pageURL: "h5Url",
             credential: "tokenResult",
-            channel: "roomId",
-            socketURL: "webSocketUrl",
-            credentialToken: "token"
-        ),
-        incomingMessages: YalovyBIncomingMessageMapping(
-            data: "data",
-            purchaseSelector: "growthAlmanac",
-            closeSelector: "growthAlmanac",
-            openSelector: "growthAlmanac",
-            forwardSelector: "growthAlmanac",
-            productID: "batchNo",
-            orderID: "orderCode",
-            externalURL: "openUrl",
-            directCloseHandler: "Close"
-        ),
-        outgoingMessages: YalovyBOutgoingMessageMapping(
-            event: "event",
-            orderID: "callbackResult",
-            productID: "productId",
-            success: "success",
-            status: "status",
-            message: "message",
-            reason: "reason",
-            openEvent: "nativeOpenState",
-            openState: "state",
-            source: "source",
-            nativeSource: "native"
-        ),
-        events: YalovyBEventNames(
-            purchase: "pay",
-            close: "logout",
-            open: "openBrowser",
-            purchaseResult: "payResult",
-            forward: "linkSuccessMessage"
-        )
-    )
-    // 用户选定的参考测试环境：请求、返回、消息和支付回调使用同一套字段。
-    private static let normal = YalovyBEnvironmentConfiguration(
-        baseURL: URL(string: "https://yalo.zuid600r.link")!,
-        openPath: "/yalovy/houette/start",
-        receiptVerificationPath: "/yalovy/houette/check",
-        requestFields: YalovyBRequestFieldMapping(
-            deviceID: "deviceNo",
-            appVersion: "appVersion",
-            pushToken: "pushToken",
-            acknowledgment: "roomPushMsgType",
-            transactionID: "transactionId",
-            receipt: "payload",
-            orderID: "callbackResult"
-        ),
-        responseFields: YalovyBResponseFieldMapping(
-            pageURL: "url",
-            credential: "token",
             channel: "roomId",
             socketURL: "webSocketUrl",
             credentialToken: "token"
@@ -178,7 +155,79 @@ enum AnniversaryMemoir {
             forward: "linkSuccessMessage"
         )
     )
-    private static var current: YalovyBEnvironmentConfiguration { Environment.isDebug ? test : normal   }//{Environment.isDebug ? test : normal }
+    // 保留当前正式 v2 契约：原路径、原 Header、原 JSON 字节，不做别名转换。
+    private static let normal = YalovyBEnvironmentConfiguration(
+        registration: YalovyRegistrationEnvironmentConfiguration(
+            baseURL: URL(string: "https://yalovymuse.online")!, appID: "39400055", version: "1.0.0",
+            paths: [:], headers: [:], requestFields: [:], responseFields: [:], omitLoginPassword: false
+        ),
+        baseURL: URL(string: "https://yalo.zuid600r.link")!,
+        openPath: "/yalovy/houette/start",
+        receiptVerificationPath: "/yalovy/houette/check",
+        requestFields: YalovyBRequestFieldMapping(
+            deviceID: "deviceNo",
+            appVersion: "appVersion",
+            pushToken: "pushToken",
+            acknowledgment: "roomPushMsgType",
+            transactionID: "transactionId",
+            receipt: "payload",
+            orderID: "callbackResult"
+        ),
+        responseFields: YalovyBResponseFieldMapping(
+            pageURL: "url",
+            credential: "token",
+            channel: "roomId",
+            socketURL: "webSocketUrl",
+            credentialToken: "token"
+        ),
+        incomingMessages: YalovyBIncomingMessageMapping(
+            data: "data",
+            purchaseSelector: "growthAlmanac",
+            closeSelector: "growthAlmanac",
+            openSelector: "growthAlmanac",
+            forwardSelector: "growthAlmanac",
+            productID: "batchNo",
+            orderID: "orderCode",
+            externalURL: "openUrl",
+            directCloseHandler: "Close"
+        ),
+        outgoingMessages: YalovyBOutgoingMessageMapping(
+            event: "event",
+            orderID: "callbackResult",
+            productID: "productId",
+            success: "success",
+            status: "status",
+            message: "message",
+            reason: "reason",
+            openEvent: "nativeOpenState",
+            openState: "state",
+            source: "source",
+            nativeSource: "native"
+        ),
+        events: YalovyBEventNames(
+            purchase: "pay",
+            close: "logout",
+            open: "openBrowser",
+            purchaseResult: "payResult",
+            forward: "linkSuccessMessage"
+        )
+    )
+    private static var current: YalovyBEnvironmentConfiguration { Environment.isDebug ? test : normal }
+
+    enum Registration {
+        private static var configuration: YalovyRegistrationEnvironmentConfiguration { current.registration }
+        static var environment: String { Environment.isDebug ? "test" : "normal" }
+        static var baseURL: URL { configuration.baseURL }
+        static var appID: String { configuration.appID }
+        static var version: String {
+            configuration.version ?? (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.0")
+        }
+        static var paths: [String: String] { configuration.paths }
+        static var headers: [String: String] { configuration.headers }
+        static var requestFields: [String: String] { configuration.requestFields }
+        static var responseFields: [String: String] { configuration.responseFields }
+        static var omitLoginPassword: Bool { configuration.omitLoginPassword }
+    }
 
     // 以下兼容入口供现有网络、WebView、支付模块复用，所有协议字符串均读取当前整套配置。
     enum API {

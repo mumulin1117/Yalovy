@@ -106,14 +106,14 @@ struct ProtocolChecks {
         configuration.protocolClasses = [FixtureProtocol.self]
         let service = YalovyRegistrationService(context: .init(deviceID: "fixture-device", pushToken: nil),
             network: URLSession(configuration: configuration))
-        let encoded = try json(["treatWalkOwner": "fixture@example.com"])
+        let encoded = try json(["email": "fixture@example.com"])
         let open = try service.request(.open, body: encoded)
-        expect(open.url?.absoluteString == "https://yalovymuse.online/snuggle8/sweet/playtime", "Whitelisted alias URL")
+        expect(open.url?.absoluteString == "https://yalovymuse.online/client/face-verification/open", "Whitelisted v2 URL")
         expect(open.httpMethod == "POST", "POST transport")
-        expect(open.value(forHTTPHeaderField: "whiskerCollarOwner") == "39400055", "Project identity")
-        expect(open.value(forHTTPHeaderField: "warmthRoutineMoment") == "1.0.0", "Service version")
-        expect(open.value(forHTTPHeaderField: "napOwnerTraining") == "fixture-device", "Stable device")
-        expect(open.value(forHTTPHeaderField: "appId") == nil, "No mixed original headers")
+        expect(open.value(forHTTPHeaderField: "appId") == "39400055", "Project identity")
+        expect(open.value(forHTTPHeaderField: "appVersion") == "1.0.0", "Service version")
+        expect(open.value(forHTTPHeaderField: "deviceNo") == "fixture-device", "Stable device")
+        expect(open.value(forHTTPHeaderField: "whiskerCollarOwner") == nil, "No alias headers")
         expect(open.httpBody == encoded, "H5 JSON bytes unchanged")
         expect(service.context.bridgeValue["appId"] as? String == "39400055", "H5 context identity")
         expect(service.context.bridgeValue["deviceId"] as? String == "fixture-device", "H5 same device")
@@ -124,45 +124,49 @@ struct ProtocolChecks {
         invalid({ _ = try service.request(.open, body: Data("{".utf8)) }, "Malformed JSON rejected")
         invalid({ _ = try service.request(.open, body: Data(count: 128 * 1024 + 1)) }, "JSON transport bound")
         invalid({ _ = try service.request(.open, body: encoded, contentType: "text/html") }, "Unexpected JSON MIME rejected")
-        invalid({ _ = try service.request(.open, body: encoded, reportID: "fixture") }, "Report header only for image")
         let invalidDevice = YalovyRegistrationService(context: .init(deviceID: "fixture\r\nInjected: true", pushToken: nil))
         invalid({ _ = try invalidDevice.request(.open, body: encoded) }, "Device header injection rejected")
-        let multipart = Data("--Yalovy-fixture\r\nfixture-h5-encoded-bytes\r\n--Yalovy-fixture--\r\n".utf8)
-        let image = try service.request(.image, body: multipart, contentType: "multipart/form-data; boundary=Yalovy-fixture", reportID: "fixture-report")
-        expect(image.httpBody == multipart, "H5 multipart bytes unchanged")
-        expect(image.value(forHTTPHeaderField: "galleryMeetupGentle") == "fixture-report", "Upload report header")
-        expect(image.value(forHTTPHeaderField: "napOwnerTraining") == "fixture-device", "Upload common identity")
-        invalid({ _ = try service.request(.image, body: multipart, contentType: "multipart/form-data; boundary=fixture") }, "Upload report required")
-        invalid({ _ = try service.request(.image, body: multipart, contentType: "multipart/form-data; boundary=fixture", reportID: "fixture\nInjected: true") }, "Report header injection rejected")
-        invalid({ _ = try service.request(.image, body: multipart, contentType: "multipart/form-data; boundary=fixture\r\nInjected: true", reportID: "fixture") }, "Content type injection rejected")
-        invalid({ _ = try service.request(.image, body: Data(count: 21 * 1024 * 1024 + 1), contentType: "multipart/form-data; boundary=fixture", reportID: "fixture") }, "Multipart transport bound")
+        let headers = ["Content-Type": "application/json", "appId": "39400055", "appVersion": "1.0.0", "deviceNo": "fixture-device"]
+        let emailCheck = try service.request(.userStatus, body: encoded, headers: headers)
+        expect(emailCheck.url?.path == "/client/face-verification/user-status", "V2 email check route")
+        var wrongHeaders = headers
+        wrongHeaders["deviceNo"] = "different-device"
+        invalid({ _ = try service.request(.open, body: encoded, headers: wrongHeaders) }, "Mismatched H5 identity rejected")
+        wrongHeaders = headers; wrongHeaders["appid"] = "39400055"
+        invalid({ _ = try service.request(.open, body: encoded, headers: wrongHeaders) }, "Duplicate case-insensitive headers rejected")
+        wrongHeaders = headers; wrongHeaders["Authorization"] = "unexpected"
+        invalid({ _ = try service.request(.open, body: encoded, headers: wrongHeaders) }, "Extra transport headers rejected")
+        invalid({ _ = try service.request(.session, body: encoded, contentType: "multipart/form-data; boundary=fixture") }, "V2 has no upload interface")
         let token: [String: Any] = ["keyName": "fixture", "nonce": "fixture", "capability": "{}", "timestamp": 1]
-        let wire: [String: Any] = ["momentMemoryNotes": 0, "moodGallerySnuggle": "ok", "buddyPlaytimeTraining": false,
-            "smileFurryMemory": "https://example.com/welcome", "sweetCompanionsMood": token]
+        let wire: [String: Any] = ["code": 0, "message": "ok", "isNewUser": false,
+            "h5Url": "https://example.com/welcome", "longtoken": token]
         FixtureProtocol.response = try json(wire)
         let successful = try await service.send(.open, body: encoded)
         expect(successful.succeeded, "Mocked transport success")
-        expect(successful.body["code"] == nil, "Native does not normalize the API envelope")
-        expect(NSDictionary(dictionary: successful.body["sweetCompanionsMood"] as! [String: Any]).isEqual(to: token), "Credential object stays unchanged")
+        expect(successful.body["momentMemoryNotes"] == nil, "Native does not add aliases to the API envelope")
+        expect(NSDictionary(dictionary: successful.body["longtoken"] as! [String: Any]).isEqual(to: token), "Credential object stays unchanged")
         expect(YalovyRegistrationDestination(reply: successful)?.url.absoluteString == "https://example.com/welcome", "Native authorizes raw H5 destination")
-        expect(!YalovyRegistrationReply(status: 200, body: ["momentMemoryNotes": true]).succeeded, "Boolean code not success")
-        expect(!YalovyRegistrationReply(status: 200, body: ["momentMemoryNotes": "0"]).succeeded, "String code not success")
+        expect(!YalovyRegistrationReply(status: 200, body: ["code": true]).succeeded, "Boolean code not success")
+        expect(!YalovyRegistrationReply(status: 200, body: ["code": "0"]).succeeded, "String code not success")
         expect(!YalovyRegistrationReply(status: 503, body: wire).succeeded, "HTTP error not success")
+        FixtureProtocol.response = try json(["code": 0, "message": "OK", "isNewUser": true, "h5Url": "unused-by-email-check"])
+        let emailReply = try await service.send(.userStatus, body: encoded)
+        expect(emailReply.body["h5Url"] as? String == "unused-by-email-check", "Non-navigation responses retain unused fields without native interpretation")
         for url in ["http://example.com", "javascript:alert(1)", "file:///tmp/a", "https://user:secret@example.com", " https://example.com", "https://example.com/a\nb"] {
             expect(YalovyRegistrationDestination.validURL(url) == nil, "Unsafe destination rejected")
         }
-        let fallback = YalovyRegistrationReply(status: 200, body: ["momentMemoryNotes": 0, "smileFurryMemory": "https://example.com/welcome", "sweetCompanionsMood": NSNull()])
+        let fallback = YalovyRegistrationReply(status: 200, body: ["code": 0, "h5Url": "https://example.com/welcome", "longtoken": NSNull()])
         expect(YalovyRegistrationDestination(reply: fallback)?.credential == nil, "Null credential does not initialize a socket")
-        FixtureProtocol.response = try json(["momentMemoryNotes": 0, "moodGallerySnuggle": "ok", "smileFurryMemory": "javascript:alert(1)"])
+        FixtureProtocol.response = try json(["code": 0, "message": "ok", "h5Url": "javascript:alert(1)"])
         do { _ = try await service.send(.open, body: encoded); fatalError("FAILED: invalid terminal URL") } catch { checks += 1 }
         FixtureProtocol.status = 429
-        FixtureProtocol.response = try json(["momentMemoryNotes": 429, "moodGallerySnuggle": "rate limited"])
+        FixtureProtocol.response = try json(["code": 429, "message": "rate limited"])
         let limited = try await service.send(.open, body: encoded)
         expect(limited.status == 429 && !limited.succeeded, "HTTP rate limit preserved")
         FixtureProtocol.status = 503
         FixtureProtocol.response = Data("unavailable".utf8)
         let unavailable = try await service.send(.open, body: encoded)
-        expect(unavailable.status == 503 && unavailable.body["momentMemoryNotes"] as? Int == 503, "Non-JSON error returns controlled alias envelope")
+        expect(unavailable.status == 503 && unavailable.body["code"] as? Int == 503, "Non-JSON error returns controlled original envelope")
         FixtureProtocol.status = 200
         do { _ = try await service.send(.open, body: encoded); fatalError("FAILED: invalid success body") } catch { checks += 1 }
         FixtureProtocol.response = try json(wire)
@@ -174,7 +178,7 @@ struct ProtocolChecks {
         let refreshRequest = try service.request(.open, body: refreshBody)
         FixtureProtocol.reset([
             .http(503, try json(wire)),
-            .http(200, try json(["momentMemoryNotes": 503, "moodGallerySnuggle": "unavailable"])),
+            .http(200, try json(["code": 503, "message": "unavailable"])),
             .http(200, try json(wire))
         ])
         let retried = try await service.sendOpen()
@@ -183,9 +187,9 @@ struct ProtocolChecks {
         FixtureProtocol.reset([
             .failure(.timedOut),
             .http(200, Data("not JSON".utf8)),
-            .http(200, try json(["momentMemoryNotes": 0, "moodGallerySnuggle": "ok", "buddyPlaytimeTraining": false])),
-            .http(200, try json(["momentMemoryNotes": 0, "moodGallerySnuggle": "ok", "buddyPlaytimeTraining": false,
-                                  "smileFurryMemory": "http://example.com/unsafe"])),
+            .http(200, try json(["code": 0, "message": "ok", "isNewUser": false])),
+            .http(200, try json(["code": 0, "message": "ok", "isNewUser": false,
+                                  "h5Url": "http://example.com/unsafe"])),
             .http(200, try json(wire))
         ])
         let recovered = try await service.sendOpen()
@@ -199,7 +203,7 @@ struct ProtocolChecks {
         catch { checks += 1 }
         expect(ProcessInfo.processInfo.systemUptime - invalidStarted < 1, "Invalid local Open configuration fails without retry delay")
         expect(FixtureProtocol.capturedRequests.isEmpty, "Invalid local configuration never sends an Open request")
-        FixtureProtocol.reset([.http(503, try json(["momentMemoryNotes": 503]))])
+        FixtureProtocol.reset([.http(503, try json(["code": 503]))])
         let waitingOpen = Task { try await service.sendOpen() }
         try await waitForFixtureRequests(1)
         try await Task.sleep(nanoseconds: 100_000_000)
@@ -223,9 +227,9 @@ struct ProtocolChecks {
         FixtureProtocol.reset([])
         let privateService = YalovyRegistrationService(context: .init(deviceID: "private-device-sentinel", pushToken: "private-push-sentinel"))
         var privateRequest = try privateService.request(.result, body: json([
-            "circleCornerFurry": "private-session-sentinel", "circleCuriousPlayful": "private-image-sentinel",
-            "treatWalkOwner": "private-email@example.com", "cuddleDiscoverPlayful": "private-password-sentinel",
-            "charmTinyMoment": "Private Name Sentinel", "companionsCharmFeed": "1999-12-25"
+            "verificationId": "private-session-sentinel", "referenceImageId": "private-image-sentinel",
+            "email": "private-email@example.com", "password": "private-password-sentinel",
+            "nickname": "Private Name Sentinel", "birthday": "1999-12-25"
         ]))
         privateRequest.setValue("private-cookie-sentinel", forHTTPHeaderField: "Cookie")
         let requestLog = try serialized(YalovyAPITrace.requestRecord(privateRequest, service: "fixture", id: "fixture-trace"))
@@ -233,11 +237,11 @@ struct ProtocolChecks {
                        "private-email@example.com", "private-password-sentinel", "Private Name Sentinel", "1999-12-25", "private-cookie-sentinel"] {
             expect(!requestLog.contains(secret), "Request trace excludes private data")
         }
-        expect(requestLog.contains("39400055") && requestLog.contains("naptime2"), "Request route and project remain diagnostic")
-        let privateResponse: [String: Any] = ["momentMemoryNotes": 0, "moodGallerySnuggle": "echo private-email@example.com",
-            "buddyPlaytimeTraining": false, "naptimeTailMood": "PENDING",
-            "smileFurryMemory": "https://example.com/index.html?token=private-url-token#private-fragment",
-            "sweetCompanionsMood": ["token": "private-access-token", "mac": "private-signed-mac"],
+        expect(requestLog.contains("39400055") && requestLog.contains("face-verification"), "Request route and project remain diagnostic")
+        let privateResponse: [String: Any] = ["code": 0, "message": "echo private-email@example.com",
+            "isNewUser": false, "status": "PENDING",
+            "h5Url": "https://example.com/index.html?token=private-url-token#private-fragment",
+            "longtoken": ["token": "private-access-token", "mac": "private-signed-mac"],
             "unrecognized": ["echo": "private-password-sentinel"]]
         let responseLog = try serialized(YalovyAPITrace.responseRecord(try json(privateResponse),
             response: HTTPURLResponse(url: privateRequest.url!, statusCode: 200, httpVersion: nil,
@@ -246,11 +250,13 @@ struct ProtocolChecks {
                        "private-signed-mac", "private-password-sentinel", "private-response-cookie"] {
             expect(!responseLog.contains(secret), "Response trace excludes credentials and server echoes")
         }
-        expect(responseLog.contains("PENDING") && responseLog.contains("\"momentMemoryNotes\":0") && responseLog.contains("\"status\":200"), "Response processing state remains diagnostic")
+        expect(responseLog.contains("PENDING") && responseLog.contains("\"code\":0") && responseLog.contains("\"status\":200"), "Response processing state remains diagnostic")
         let credentialURL = URL(string: "https://private-user:private-pass@main.realtime.ably.net/keys/private-key/requestToken?accessToken=private-query")!
         expect(!YalovyAPITrace.safeURL(credentialURL).contains("private-"), "URL trace removes credential values")
-        let imageRequest = try privateService.request(.image, body: Data("private-biometric-bytes".utf8),
-            contentType: "multipart/form-data; boundary=fixture", reportID: "private-upload-report")
+        var imageRequest = URLRequest(url: YalovyRegistrationService.baseURL)
+        imageRequest.httpBody = Data("private-biometric-bytes".utf8)
+        imageRequest.setValue("multipart/form-data; boundary=fixture", forHTTPHeaderField: "Content-Type")
+        imageRequest.setValue("private-upload-report", forHTTPHeaderField: "reportId")
         let imageLog = try serialized(YalovyAPITrace.requestRecord(imageRequest, service: "fixture", id: "fixture-trace"))
         expect(!imageLog.contains("private-biometric-bytes") && !imageLog.contains("private-upload-report") && imageLog.contains("multipart body omitted"), "Multipart traces exclude image bytes")
         let socketLog = try serialized(YalovyAPITrace.sanitized(["action": 15, "channel": "private-channel",
@@ -262,8 +268,8 @@ struct ProtocolChecks {
         expect(!nonJSONLog.contains("private-non-json-text") && nonJSONLog.contains("body omitted"), "Private non-JSON body omitted")
         let invalidMetadataLog = try serialized(YalovyAPITrace.sanitized(["appId": "private-metadata-sentinel", "region": "private-metadata-sentinel", "Content-Type": "private-metadata-sentinel"]))
         expect(!invalidMetadataLog.contains("private-metadata-sentinel"), "Metadata cannot bypass redaction")
-        func errorRecord(_ message: Any?, field: String = "moodGallerySnuggle", status: Int = 503) throws -> [String: Any] {
-            var body: [String: Any] = ["momentMemoryNotes": status]
+        func errorRecord(_ message: Any?, field: String = "message", status: Int = 503) throws -> [String: Any] {
+            var body: [String: Any] = ["code": status]
             if let message { body[field] = message }
             return YalovyAPITrace.responseRecord(try json(body), response: HTTPURLResponse(url: privateRequest.url!,
                 statusCode: status, httpVersion: nil, headerFields: ["Content-Type": "application/json"])!, id: "fixture-trace")
@@ -282,7 +288,7 @@ struct ProtocolChecks {
             expect(!echoedLog.contains(secret), "Keyword hints never expose echoed private data")
         }
         expect(echoedRecord["messageHints"] as? [String] == ["open", "failed", "image", "token"], "Echoed text contributes only fixed vocabulary labels")
-        expect((echoedRecord["body"] as? [String: Any])?["moodGallerySnuggle"] as? String == "[redacted text]", "Original server message remains redacted")
+        expect((echoedRecord["body"] as? [String: Any])?["message"] as? String == "[redacted text]", "Original server message remains redacted")
         let substrings = try errorRecord("flaws reopened tokenized deliveryman missingness configurationless")
         expect(substrings["messageHints"] as? [String] == ["unclassified"], "Keywords require whole words instead of private string substrings")
         let unknownMessages: [Any?] = [nil, NSNull(), 503, ["message": "AWS"], "unrecognized private-value", String(repeating: "AWS ", count: 1025)]

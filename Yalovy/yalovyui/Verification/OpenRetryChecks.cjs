@@ -4,16 +4,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '../RegistrationWelcome/AboutYalo/yalovy-api.js'), 'utf8');
-const compiled = fs.readFileSync(path.join(__dirname, '../RegistrationWelcome/index.html'), 'utf8');
-const requestStart = compiled.indexOf('async function Fc(');
-const requestEnd = compiled.indexOf('function Ic', requestStart);
-assert.ok(requestStart >= 0 && requestEnd > requestStart, 'The real compiled request function is available');
-const compiledRequest = compiled.slice(requestStart, requestEnd);
 let checks = 0;
 function expect(value, note) { checks++; assert.ok(value, note); }
 const success = () => ({ code: 0, message: 'ok', isNewUser: false, h5Url: 'https://example.com/community' });
-const rawSuccess = () => ({ momentMemoryNotes: 0, moodGallerySnuggle: 'ok',
-  buddyPlaytimeTraining: false, smileFurryMemory: 'https://example.com/community' });
+const rawSuccess = success;
 const response = (body = success(), status = 200) => ({ status, json: async () => body });
 const drain = async () => { for (let n = 0; n < 40; n++) await Promise.resolve(); };
 function watch(promise) {
@@ -29,7 +23,8 @@ function fixture(outcomes) {
   const add = window.addEventListener.bind(window), remove = window.removeEventListener.bind(window);
   window.addEventListener = (type, fn, options) => { if (type === 'pagehide') pageListeners.add(fn); add(type, fn, options); };
   window.removeEventListener = (type, fn, options) => { if (type === 'pagehide') pageListeners.delete(fn); remove(type, fn, options); };
-  window.location = { search: '' };
+  window.location = { search: '?appId=39400055&appVersion=1.0.0&deviceId=fixture-device' };
+  window.__REGISTRATION_FACE_CONFIG__ = { baseUrl: 'https://api.example.com', openPath: '/open', userStatusPath: '/user-status', sessionPath: '/session', resultPath: '/result', declinePath: '/decline' };
   window.__YALOVY_CONTEXT__ = { baseUrl: 'https://api.example.com', appId: '39400055', appVersion: '1.0.0',
     deviceId: 'fixture-device', paths: { open: '/open', session: '/session', image: '/image', result: '/result', decline: '/decline' } };
   window.fetch = (url, options) => {
@@ -44,11 +39,6 @@ function fixture(outcomes) {
     setTimeout: (fn, delay) => { const id = nextID++; timers.set(id, { at: now + delay, fn }); return id; },
     clearTimeout: id => timers.delete(id) });
   vm.runInContext(source, context);
-  function realRequest() {
-    context.Pc = () => window.__REGISTRATION_FACE_CONFIG__;
-    vm.runInContext(compiledRequest, context);
-    return vm.runInContext('Fc', context);
-  }
   async function tick(milliseconds) {
     await drain();
     const end = now + milliseconds;
@@ -64,7 +54,7 @@ function fixture(outcomes) {
     now = end;
     await drain();
   }
-  return { api: window.YalovyAPI, calls, timers, pageListeners, tick, window, realRequest };
+  return { api: window.YalovyAPI, calls, timers, pageListeners, tick, window };
 }
 function parent() {
   const controller = new AbortController(), listeners = new Set();
@@ -94,7 +84,7 @@ function clean(f, p, note) {
     expect(f.calls.length === 2, 'Every failure receives the full delay');
     await f.tick(1);
     expect(result.state === 'resolved' && result.value.code === 0 && result.value.isNewUser === false,
-      'Raw alias Open response is normalized');
+      'Original Open response is retained');
     expect(f.calls.every(call => call.url === 'https://api.example.com/open'), 'Only Open is requested');
     expect(f.calls.every(call => call.options.headers === headers && call.options.body === body &&
       call.options.method === 'POST' && call.options.credentials === 'omit'), 'Every retry preserves request options');
@@ -113,7 +103,7 @@ function clean(f, p, note) {
       response({ ...success(), message: undefined }), new TypeError('fixture offline'),
       response({ ...success(), code: '0' }), response({ ...success(), code: true }),
       response({ ...success(), isNewUser: 1 }), response({ momentMemoryNotes: 0, moodGallerySnuggle: 'ok' }),
-      response({ ...rawSuccess(), buddyPlaytimeTraining: 1 }), response({}, 401), response({}, 404)];
+      response({ ...success(), h5Url: [] }), response({}, 401), response({}, 404)];
     const f = fixture([...failures, response()]);
     const result = watch(f.api.requestOpen({ method: 'POST', body: '{}' }));
     await f.tick(0);
@@ -179,37 +169,36 @@ function clean(f, p, note) {
   {
     const failures = Array.from({ length: 18 }, () => response({}, 503));
     const f = fixture([...failures, response()]), p = parent();
-    const Fc = f.realRequest();
     const options = { method: 'POST', headers: { fixture: 'compiled-preserved' }, body: '{}' };
-    const result = watch(Fc(f.api.config.paths.open, options, p.signal));
+    const result = watch(f.api.requestOpen(options, p.signal));
     await f.tick(20000);
     expect(result.state === 'pending' && f.calls.length === 14,
-      'Real compiled Fc delegates Open before its former 20-second total timeout');
+      'Startup remains pending beyond one attempt timeout');
     await f.tick(7000);
     expect(result.state === 'resolved' && result.value.h5Url === success().h5Url && f.calls.length === 19,
-      'Real compiled Fc accepts success after more than 20 seconds of Open failures');
+      'Startup accepts success after more than 20 seconds of Open failures');
     expect(f.calls.every((call, index) => call.at === index * 1500),
-      'The compiled Open path retries exclusively at 1500-millisecond intervals');
+      'The startup Open path retries exclusively at 1500-millisecond intervals');
     expect(f.calls.every(call => call.url === 'https://api.example.com/open' &&
       call.options.headers === options.headers && call.options.body === options.body),
-      'The real compiled function preserves the Open endpoint and caller payload');
-    clean(f, p, 'Compiled Open success cleans every timer and listener');
+      'The startup helper preserves the Open endpoint and caller payload');
+    clean(f, p, 'Startup Open success cleans every timer and listener');
   }
   for (const phase of ['fetch', 'delay']) {
     let finish;
     const f = fixture([phase === 'delay' ? response({}, 503) : () => new Promise(resolve => { finish = resolve; })]);
-    const p = parent(), Fc = f.realRequest();
-    const result = watch(Fc(f.api.config.paths.open, { method: 'POST', body: '{}' }, p.signal));
+    const p = parent();
+    const result = watch(f.api.requestOpen({ method: 'POST', body: '{}' }, p.signal));
     await f.tick(500);
     p.controller.abort();
     await f.tick(0);
     expect(result.state === 'rejected' && result.error.name === 'AbortError',
-      `Real compiled Fc immediately cancels Open during ${phase}`);
-    clean(f, p, `Compiled cancellation cleans timers and listeners during ${phase}`);
+      `Startup immediately cancels Open during ${phase}`);
+    clean(f, p, `Startup cancellation cleans timers and listeners during ${phase}`);
     if (finish) finish(response());
     await f.tick(60000);
     expect(result.state === 'rejected' && f.calls.length === 1,
-      `Cancelled compiled Open ignores late success and cannot retry during ${phase}`);
+      `Cancelled startup Open ignores late success and cannot retry during ${phase}`);
   }
   console.log(`PASS: ${checks} Open retry assertions; virtual time only, no requests sent.`);
 })().catch(error => { console.error(error.stack); process.exitCode = 1; });

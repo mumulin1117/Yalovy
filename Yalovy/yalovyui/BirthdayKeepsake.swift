@@ -72,6 +72,7 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         let handler = YalovyBScriptMessageProxy()
         handler.owner = self
         ([GardenForaging.close, B.directCloseHandler] + welcomeHandlers).forEach { webView.configuration.userContentController.add(handler, name: $0) }
+        YalovyRegistrationResources.configureEntryPageBridge(in: webView.configuration)
         webView.navigationDelegate = self
         webView.uiDelegate = self
         webView.isOpaque = false
@@ -243,6 +244,10 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         guard phase != .closed, message.webView === webView, message.frameInfo.isMainFrame, let url = message.frameInfo.request.url,
               GardenForaging.sameOrigin(url, configuration.pageURL) else { return }
         if welcomeHandlers.contains(message.name) {
+            if AnniversaryMemoir.Environment.isDebug {
+                guard visible, phase == .ready, viewIfLoaded?.window != nil,
+                      let current = webView.url, GardenForaging.sameOrigin(current, configuration.pageURL) else { return }
+            }
             guard let action = YalovyEntryPageAction(handler: message.name, body: message.body) else { return }
             gentleExpressionBeacon()
             switch action {

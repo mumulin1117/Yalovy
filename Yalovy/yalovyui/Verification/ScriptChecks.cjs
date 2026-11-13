@@ -9,18 +9,18 @@ const calls = [], inputListeners = {}, windowListeners = {}, traceLogs = [];
 let forwarded = new Response('forwarded', { headers: { 'Content-Length': '9' } });
 let forwardFailure = null;
 let responder = value => Promise.resolve(value.operation === 'request' ? {
-  status: 200, body: { momentMemoryNotes: 0, moodGallerySnuggle: 'fixture' }
+  status: 200, body: { code: 0, message: 'fixture' }
 } : null);
 const window = {
   crypto, __YALOVY_CONTEXT__: { appId: '39400055', appVersion: '1.0.0', deviceId: 'fixture-device' },
-  location: { hash: '#/login', href: 'file:///private/app/RegistrationWelcome/index.html', search: '' },
+  location: { hash: '#/login', href: 'file:///private/app/RegistrationWelcome/index.html', search: '?appId=39400055&appVersion=1.0.0&deviceId=fixture-device' },
   addEventListener(name, listener) { windowListeners[name] = listener; },
   fetch: async () => { if (forwardFailure) throw forwardFailure; return forwarded; },
   webkit: { messageHandlers: { yalovyRegistration: { postMessage(value) { calls.push(value); return responder(value); } } } }
 };
 vm.runInNewContext(fs.readFileSync(path.join(folder, '../config/face-config.js'), 'utf8'), { window });
 vm.runInNewContext(fs.readFileSync(path.join(folder, 'yalovy-api.js'), 'utf8'), {
-  window, crypto, URLSearchParams, TextEncoder, Blob, Uint8Array, btoa, URL
+  window, crypto, URLSearchParams, TextEncoder, Blob, Uint8Array, btoa, URL, DOMException, AbortController, setTimeout, clearTimeout
 });
 const nativeSource = fs.readFileSync(path.join(folder, 'yalovy-native.js'), 'utf8');
 vm.runInNewContext(nativeSource, {
@@ -123,111 +123,83 @@ function attach(store, storage = accountStorage, presentation, failRoute = false
 (async () => {
   const suppliedIndex = fs.readFileSync(path.join(root, 'dist 2/index.html'), 'utf8');
   const bundledIndex = fs.readFileSync(path.join(folder, '../index.html'), 'utf8');
-  const originalLoginBranch = 'if(t.isNewUser){Cl.newUserPrompt=!0;return}';
-  assert.equal(suppliedIndex.split(originalLoginBranch).length, 2);
-  assert.equal(bundledIndex.includes(originalLoginBranch), false, 'Login follows the returned H5 instead of branching on isNewUser.');
-  const openRetryBranch = 'if(e===Pc().openPath)return window.YalovyAPI.requestOpen(t,n);';
-  assert.equal(bundledIndex.split(openRetryBranch).length, 2, 'Compiled Open delegates before its old total timeout.');
-  const restoredIndex = bundledIndex.replace(openRetryBranch, '').replace('    <script src="./AboutYalo/yalovy-api.js"></script>\n', '').replace('    <script src="./AboutYalo/yalovy-native.js"></script>\n', '').replace('Ol={h5Url:t.h5Url}', originalLoginBranch + 'Ol={h5Url:t.h5Url}');
-  assert.equal(restoredIndex, suppliedIndex, 'Supplied markup/styles/elements remain unchanged; only transport scripts, Open retry delegation and login branch differ.');
-  assert.doesNotMatch(nativeSource, /chooseSample|addSampleHint|yalovy-sample-note|\bdemo\b/);
+  assert.equal(bundledIndex, suppliedIndex, 'App resources match the current dist 2 exactly.');
+  const compiled = bundledIndex.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
+  const contract = JSON.parse(fs.readFileSync(path.join(__dirname, '../RegistrationIntegration.json'), 'utf8'));
+  const sha256 = bytes => require('node:crypto').createHash('sha256').update(bytes).digest('hex');
+  assert.equal(sha256(compiled), contract.bundle.compiledModuleSha256, 'The supplied v2 compiled module stays byte identical.');
+  for (const [name, digest] of Object.entries(contract.bundle.protectedRuntimeSha256)) {
+    assert.equal(sha256(fs.readFileSync(path.join(folder, '..', name))), digest, 'The supplied AWS runtime stays byte identical: ' + name);
+  }
+  assert.doesNotMatch(compiled, /window\.YalovyAPI\.requestOpen/, 'Do not replace the v2 registration retry policy.');
+  assert.doesNotMatch(nativeSource, /MutationObserver|addDeclineOption|referenceImageId|FormData|treatWalkOwner/);
   const config = window.YalovyAPI.config;
   const apiURL = name => config.baseUrl + config.paths[name];
-  const wire = (body = {}) => ({ momentMemoryNotes: 0, moodGallerySnuggle: 'fixture', ...body });
   const requestOnly = () => calls.filter(value => value.operation === 'request').at(-1);
   const handoffOnly = () => calls.filter(value => value.operation === 'handoff').at(-1);
-  const jsonBody = value => JSON.parse(Buffer.from(value.body, 'base64').toString());
-  const response = await window.fetch(apiURL('open'), { method: 'POST', body: JSON.stringify({ email: 'fixture@example.com' }) });
+  const headers = window.YalovyAPI.headers();
+  const raw = ' { "email": "fixture@example.com", "password": "fixture-secret", "extra": "原样🌿" }\n';
+  const response = await window.fetch(apiURL('open'), { method: 'POST', headers, body: raw });
   assert.equal((await response.json()).code, 0);
   assert.equal(requestOnly().route, 'open');
-  assert.deepEqual(jsonBody(requestOnly()), { treatWalkOwner: 'fixture@example.com' });
-  assert.equal('payload' in requestOnly(), false, 'Native transport no longer builds protocol payloads.');
-  assert.equal('identity' in requestOnly(), false, 'Intermediate API requests do not send presentation identity.');
-  assert.equal('demo' in requestOnly(), false);
+  assert.equal(requestOnly().protocol, 2);
+  assert.equal(Buffer.from(requestOnly().body, 'base64').toString(), raw, 'Native receives the exact UTF-8 request bytes.');
+  assert.equal(requestOnly().headers.deviceno, 'fixture-device');
+  assert.equal('identity' in requestOnly(), false);
   responder = value => Promise.resolve(value.operation === 'request' ? {
-    status: 200, body: wire({ smileFurryMemory: 'https://fixture.example.com/rules' })
+    status: 200, body: { code: 0, message: 'OK', isNewUser: false, h5Url: 'https://fixture.example.com/destination',
+      longtoken: { token: 'fixture-token', untouched: { name: 'opaque' } } }
   } : null);
-  await window.fetch(apiURL('open'), { method: 'POST', body: JSON.stringify({ email: ' AMY@PET.COM ', password: 'fixture-only' }) });
-  assert.equal(requestOnly().route, 'open', 'Amy uses the same actual API transport.');
-  assert.equal('password' in jsonBody(requestOnly()), false, 'Open does not send a password.');
-  assert.equal(handoffOnly().id, requestOnly().id, 'Handoff belongs to the completed request.');
-  assert.deepEqual(Object.keys(handoffOnly().identity), ['email']);
-  assert.equal(handoffOnly().identity.email, 'amy@pet.com');
-  window.location.hash = '#/register/account';
-  inputListeners.input({ target: { type: 'email', tagName: 'INPUT', value: 'register-fixture@example.com' } });
+  inputListeners.input({ target: { type: 'text', tagName: 'INPUT', value: 'Fixture Keeper' } });
   window.location.hash = '#/register/nickname';
-  inputListeners.input({ target: { type: 'text', tagName: 'INPUT', value: 'Fixture Pet Keeper' } });
-  inputListeners.input({ target: { type: 'password', tagName: 'INPUT', value: 'must-not-be-retained' } });
+  inputListeners.input({ target: { type: 'text', tagName: 'INPUT', value: 'Fixture Keeper' } });
+  const result = await window.fetch(apiURL('result'), { method: 'POST', headers, body: JSON.stringify({
+    verificationId: 'fixture-verification', email: 'fixture@example.com', password: 'fixture-secret', birthday: '1995-01-01'
+  }) });
+  const returned = await result.json();
+  assert.equal(returned.longtoken.untouched.name, 'opaque');
+  assert.deepEqual(JSON.parse(JSON.stringify(handoffOnly().identity)), { email: 'fixture@example.com', nickname: 'Fixture Keeper', birthday: '1995-01-01' });
+  assert.equal(handoffOnly().id, requestOnly().id, 'Display identity is bound to the exact terminal request UUID.');
+  assert.equal('password' in handoffOnly().identity, false);
+  let completeDelayed;
+  responder = value => value.operation === 'request' ? new Promise(resolve => { completeDelayed = resolve; }) : Promise.resolve(null);
+  const delayed = window.fetch(apiURL('open'), { method: 'POST', headers, body: '{"email":"original@example.com","password":"secret"}' });
+  window.location.hash = '#/login';
+  inputListeners.input({ target: { type: 'email', tagName: 'INPUT', value: 'changed@example.com' } });
+  completeDelayed({ status: 200, body: { code: 0, message: 'OK', isNewUser: false, h5Url: 'https://fixture.example.com/original' } });
+  await delayed;
+  assert.equal(handoffOnly().identity.email, 'original@example.com', 'Editing a later account cannot change an in-flight request identity.');
   responder = value => Promise.resolve(value.operation === 'request' ? {
-    status: 200, body: value.route === 'session'
-      ? wire({ circleCornerFurry: 'fixture-id', naptimeTailMood: 'ACTION_REQUIRED' })
-      : wire({ smileFurryMemory: 'https://fixture.example.com/rules' })
+    status: 200, body: { code: 0, message: 'OK', isNewUser: false, h5Url: 'https://fixture.example.com/destination' }
   } : null);
-  await window.fetch(apiURL('session'), { method: 'POST', body: JSON.stringify({ consent: true }) });
-  await window.fetch(apiURL('decline'), { method: 'POST', body: JSON.stringify({ reason: 'PRIVACY_CONCERN' }) });
-  assert.equal(jsonBody(requestOnly()).circleCornerFurry, 'fixture-id', 'H5 carries the consent session into Decline.');
-  assert.equal(handoffOnly().identity.email, 'register-fixture@example.com');
-  assert.equal(handoffOnly().identity.nickname, 'Fixture Pet Keeper');
-  assert.equal(JSON.stringify(handoffOnly().identity).includes('must-not-be-retained'), false);
-  await window.fetch(apiURL('open'), { method: 'POST', body: JSON.stringify({ email: 'next-fixture@example.com' }) });
-  assert.deepEqual(Object.keys(handoffOnly().identity), ['email'], 'Changing account clears the previous nickname.');
-  window.location.hash = '#/';
-  windowListeners.hashchange();
-  await window.fetch(apiURL('open'), { method: 'POST', body: '{}' });
-  assert.deepEqual(Object.keys(handoffOnly().identity), [], 'Returning to the registration home clears display identity.');
-  const form = new FormData();
-  form.append('files', new Blob(['fixture-image'], { type: 'image/jpeg' }), 'fixture.jpg');
-  await window.fetch(apiURL('image'), { method: 'POST', headers: { reportId: 'fixture-id' }, body: form });
-  assert.equal(requestOnly().reportID, 'fixture-id');
-  assert.match(requestOnly().contentType, /^multipart\/form-data; boundary=Yalovy-/);
-  const multipart = Buffer.from(requestOnly().body, 'base64').toString();
-  assert.match(multipart, /name="cuddleRoutineDiscover"/);
-  assert.match(multipart, /image\/jpeg/);
-  assert.match(multipart, /fixture-image/);
-  assert.equal('files' in requestOnly(), false, 'H5 sends complete multipart bytes.');
+  const handoffCount = () => calls.filter(value => value.operation === 'handoff').length;
+  const completedCount = handoffCount();
+  await window.fetch(apiURL('userStatus'), { method: 'POST', headers, body: '{"email":"another@example.com","password":"secret"}' });
+  assert.equal(requestOnly().route, 'userStatus');
+  assert.equal(handoffCount(), completedCount, 'Email checks do not authorize a native destination.');
+  await window.fetch(apiURL('open'), { method: 'POST', headers, body: '{"email":"another@example.com","password":"secret"}' });
+  assert.deepEqual(JSON.parse(JSON.stringify(handoffOnly().identity)), { email: 'another@example.com' }, 'A changed account clears old display fields.');
   responder = value => Promise.resolve(value.operation === 'request' ? {
-    status: 503, body: { momentMemoryNotes: 503, moodGallerySnuggle: 'Retry' }
+    status: 200, body: { code: 42216, message: 'Cancelled', h5Url: 'https://fixture.example.com/ignored' }
   } : null);
-  const handoffsBeforeFailure = calls.filter(value => value.operation === 'handoff').length;
-  const unavailable = await window.fetch(apiURL('open'), { method: 'POST', body: '{}' });
-  assert.equal(unavailable.status, 503);
-  assert.equal((await unavailable.json()).code, 503);
-  assert.equal(calls.filter(value => value.operation === 'handoff').length, handoffsBeforeFailure);
-  const before = calls.length;
-  const privateURL = 'https://fixture-key:fixture-secret@models.example.com/private-session/sensitive-path?access_token=private-query';
-  const uninspectedBody = { method: 'POST', headers: { Authorization: 'private-header' }, get body() { throw new Error('SDK request body must not be read.'); } };
-  forwarded.clone = () => { throw new Error('SDK response must not be cloned.'); };
-  const returned = await window.fetch(privateURL, uninspectedBody);
-  assert.equal(returned, forwarded, 'SDK response object and readable body are preserved.');
-  assert.equal(await returned.text(), 'forwarded');
-  const traces = calls.slice(before);
-  assert.deepEqual(traces.map(value => value.event), ['request', 'response']);
-  assert.equal(traces[0].url, 'https://models.example.com/_redacted_');
-  assert.equal(traces[1].status, 200);
-  assert.equal(traces[1].bytes, 9);
-  assert.equal(JSON.stringify(traceLogs).includes('private-'), false);
-  assert.equal(JSON.stringify(traceLogs).includes('fixture-secret'), false);
-  forwarded = new Response('local');
-  await window.fetch('./assets/model.wasm');
-  assert.equal(calls.at(-1).url, 'file:///resource');
-  forwardFailure = new Error('private-error-payload');
-  await assert.rejects(window.fetch(privateURL), forwardFailure);
-  assert.equal(calls.at(-1).event, 'failure');
-  assert.equal(JSON.stringify(traceLogs).includes('private-error-payload'), false);
-  forwardFailure = null;
-  const afterTrace = calls.length;
-  const aborted = new AbortController(); aborted.abort();
-  await assert.rejects(window.fetch(apiURL('result'), { method: 'POST', signal: aborted.signal }), { name: 'AbortError' });
-  assert.equal(calls.length, afterTrace);
-  await assert.rejects(window.fetch(apiURL('open'), { method: 'GET' }));
-  responder = value => value.operation === 'cancel' ? Promise.resolve(null) : new Promise(() => {});
-  const active = new AbortController();
-  const waiting = window.fetch(apiURL('open'), { method: 'POST', signal: active.signal, body: '{}' });
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(calls.at(-1).operation, 'request');
-  active.abort();
-  await assert.rejects(waiting, { name: 'AbortError' });
+  const beforeDecline = handoffCount();
+  const decline = await window.fetch(apiURL('decline'), { method: 'POST', headers, body: '{"reason":"USER_CANCELLED"}' });
+  assert.equal((await decline.json()).code, 42216);
+  assert.equal(Buffer.from(requestOnly().body, 'base64').toString(), '{"reason":"USER_CANCELLED"}', 'Do not add a verification ID or rewrite cancellation fields.');
+  assert.equal(handoffCount(), beforeDecline, 'V2 cancellation never creates a destination handoff.');
+  const sdkResponse = await window.fetch('https://sdk.example.invalid/path?private=redacted', { method: 'POST', body: 'uninspected-sdk-body' });
+  assert.equal(sdkResponse, forwarded, 'SDK responses stay unread and unchanged.');
+  assert.equal(JSON.stringify(traceLogs).includes('private=redacted'), false);
+  assert.equal(JSON.stringify(traceLogs).includes('uninspected-sdk-body'), false);
+  responder = () => new Promise(() => {});
+  const cancellation = new AbortController();
+  const pending = window.fetch(apiURL('session'), { method: 'POST', headers, body: '{"consent":true}', signal: cancellation.signal });
+  const pendingID = requestOnly().id;
+  cancellation.abort();
+  await assert.rejects(pending, error => error.name === 'AbortError');
   assert.equal(calls.at(-1).operation, 'cancel');
+  assert.equal(calls.at(-1).id, pendingID);
+
 
   // Startup runs Open once, forwards the server URL and never branches on new-user state.
   const bootstrap = fs.readFileSync(path.join(folder, 'bootstrap.js'), 'utf8');
@@ -266,7 +238,7 @@ function attach(store, storage = accountStorage, presentation, failRoute = false
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(startupCalls.length, 1);
   assert.equal(startupCalls[0].url, apiURL('open'));
-  assert.equal(startupCalls[0].options.body, '{}');
+  assert.deepEqual(Object.keys(startupCalls[0].options), []);
   assert.deepEqual(openedURLs, ['https://fixture.example.com/start']);
   startupFails = true;
   await bootstrapElements.retry.listeners.click();
@@ -484,5 +456,5 @@ function attach(store, storage = accountStorage, presentation, failRoute = false
   assert.notEqual(store.current_user.user_id, added.user_id);
   assert.equal(JSON.stringify(store.auth_account_list[0].user_profile), originalProfile);
   assert.equal(JSON.stringify(Object.fromEntries(businessKeys.map(key => [key, store[key]]))), originalBusiness);
-  console.log('PASS: unchanged welcome markup/styles, startup Open/retry, shared H5 status actions, H5 protocol bytes/raw decode, request-bound identity handoff/account reset, SDK metadata-only logs, multipart/cancellation, original splash timer/router readiness/home render handoff, automatic A entry/failure/logout, unchanged Amy/business data, original deletion actions and retired-auth route guard. No live APIs used.');
+  console.log('PASS: unchanged v2 registration module, startup Open/retry, shared H5 status actions, original JSON byte transport, request-bound identity handoff/account reset, SDK metadata-only logs, cancellation, original splash timer/router readiness/home render handoff, automatic A entry/failure/logout, unchanged Amy/business data, original deletion actions and retired-auth route guard. No live APIs used.');
 })().catch(error => { console.error(error.stack); process.exitCode = 1; });

@@ -12,7 +12,7 @@
     loading.start();
     try {
       const api = window.YalovyAPI;
-      const body = await api.requestOpen({ method: 'POST', body: '{}' }, lifetime.signal);
+      const body = await api.requestOpen({}, lifetime.signal);
       const url = api.destination(body);
       if (!url) throw new Error('Startup unavailable');
       const channel = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.openUrl;

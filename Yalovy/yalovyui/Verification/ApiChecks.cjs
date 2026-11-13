@@ -3,102 +3,115 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const { webcrypto } = require('node:crypto');
-const source = fs.readFileSync(path.join(__dirname, '../RegistrationWelcome/AboutYalo/yalovy-api.js'), 'utf8');
-const paths = { open: '/open', session: '/session', image: '/image', result: '/result', decline: '/decline' };
+const folder = path.join(__dirname, '../RegistrationWelcome/AboutYalo');
+const source = fs.readFileSync(path.join(folder, 'yalovy-api.js'), 'utf8');
 let checks = 0;
 function expect(value, note) { checks++; assert.ok(value, note); }
-function equal(actual, expected, note) { checks++; assert.deepEqual(JSON.parse(JSON.stringify(actual)), expected, note); }
-async function rejected(operation, note) {
-  checks++;
-  await assert.rejects(async () => operation(), undefined, note);
+function fixture(search = '?appId=39400055&appVersion=1.0.0&deviceId=fixture-device&pushToken=fixture-push', options = {}) {
+  const supplied = { baseUrl: 'https://yalovymuse.online', openPath: '/client/face-verification/open',
+    userStatusPath: '/client/face-verification/user-status', sessionPath: '/client/face-verification/session',
+    resultPath: '/client/face-verification/result', declinePath: '/client/face-verification/decline' };
+  const window = new EventTarget();
+  Object.assign(window, { location: { search }, __REGISTRATION_FACE_CONFIG__: supplied,
+    __YALOVY_CONTEXT__: Object.hasOwn(options, 'context') ? options.context
+      : { baseUrl: 'https://wrong.invalid', appId: 'wrong', paths: { open: '/wrong-alias' } } });
+  if (options.native) window.webkit = { messageHandlers: { yalovyRegistration: options.channel || { postMessage() {} } } };
+  vm.runInNewContext(source, { window, URLSearchParams, URL, TextEncoder, Uint8Array, btoa,
+    DOMException, AbortController, setTimeout, clearTimeout });
+  return { api: window.YalovyAPI, supplied, window };
 }
-function load(native, search = '') {
-  const window = {
-    location: { search },
-    __YALOVY_CONTEXT__: native,
-    __REGISTRATION_FACE_CONFIG__: { baseUrl: 'https://fallback.example.com',
-      ...Object.fromEntries(Object.entries(paths).map(([name, value]) => [name + 'Path', value])) }
-  };
-  vm.runInNewContext(source, { window, URLSearchParams, URL, TextEncoder, Uint8Array, Blob, crypto: webcrypto, btoa });
-  return window;
+const canonicalPaths = { open: '/client/face-verification/open', userStatus: '/client/face-verification/user-status',
+  session: '/client/face-verification/session', result: '/client/face-verification/result', decline: '/client/face-verification/decline' };
+function environmentContext(environment = 'test') {
+  return { registrationEnvironment: environment, baseUrl: environment === 'test'
+    ? 'https://getaway.d9venk431vi8tyj0ubz5.shop' : 'https://yalovymuse.online',
+    appId: environment === 'test' ? '12211337' : '39400055', appVersion: '1.0.0', deviceId: 'fixture-device',
+    paths: { ...canonicalPaths } };
 }
-const json = encoded => JSON.parse(Buffer.from(encoded.body, 'base64').toString('utf8'));
+function environmentQuery(context) {
+  return `?appId=${context.appId}&appVersion=${context.appVersion}&deviceId=${context.deviceId}`;
+}
 (async () => {
-  const window = load({ appId: '39400055', appVersion: '1.0.0', deviceId: 'fixture-device',
-    baseUrl: 'https://configured.example.com', paths, pushToken: 'fixture-current-push' }, '?appId=ignored');
-  const api = window.YalovyAPI;
-  expect(api.config.baseUrl === 'https://configured.example.com', 'Native environment has priority');
-  expect(api.config.appId === '39400055' && api.config.deviceId === 'fixture-device', 'One native identity');
-  expect(window.__REGISTRATION_FACE_CONFIG__.imagePath === '/image', 'Compiled H5 receives migrated route config');
-  const fallback = load(undefined, '?appId=39400055&appVersion=1.0.0&deviceId=fixture-query&pushToken=fixture-query-push');
-  expect(fallback.YalovyAPI.config.deviceId === 'fixture-query', 'Standalone identity query');
-  expect(fallback.YalovyAPI.config.baseUrl === 'https://fallback.example.com', 'Standalone environment config');
-  expect(load(undefined, '?appId=first&appId=second').YalovyAPI.config.appId === '', 'Duplicate identity query rejected');
-  const opened = await api.encode('open', { email: 'fixture@example.com', password: 'never-send-on-open' });
-  equal(json(opened), { treatWalkOwner: 'fixture@example.com', cornerBuddyTraining: 'fixture-current-push' }, 'Open aliases and drops password');
-  expect(opened.contentType === 'application/json', 'JSON content type');
-  equal(json(await api.encode('open', { pushToken: 'fixture-request-push' })), { cornerBuddyTraining: 'fixture-request-push' }, 'Only current request push override');
-  equal(json(await api.encode('open', { pushToken: '' })), {}, 'Explicit omitted current push is not replaced');
-  equal(json(await api.encode('session', { consent: true })), { petOwnerMeetup: true, cornerBuddyTraining: 'fixture-current-push' }, 'Explicit consent alias');
-  for (const consent of [false, 1, 'true', null, undefined]) await rejected(() => api.encode('session', { consent }), 'Consent must be Boolean true');
-  const result = json(await api.encode('result', { verificationId: 'fixture-verification', referenceImageId: 'fixture-image',
-    email: 'fixture@example.com', password: 'fixture-password', nickname: 'Fixture', birthday: '2000-01-01' }));
-  equal(result, { circleCornerFurry: 'fixture-verification', circleCuriousPlayful: 'fixture-image',
-    treatWalkOwner: 'fixture@example.com', cuddleDiscoverPlayful: 'fixture-password', charmTinyMoment: 'Fixture',
-    companionsCharmFeed: '2000-01-01', cornerBuddyTraining: 'fixture-current-push' }, 'Registration aliases');
-  await rejected(() => api.encode('result', { password: 'fixture-password' }), 'Result verification ID required');
-  await rejected(() => api.encode('result', { verificationId: 'fixture', password: 'é'.repeat(37) }), 'Password UTF8 byte bound');
-  await rejected(() => api.encode('result', { verificationId: 'fixture', nickname: '🦊'.repeat(65) }), 'Nickname UTF16 bound');
-  await rejected(() => api.encode('open', { email: 'x'.repeat(255) }), 'Email character bound');
-  await rejected(() => api.encode('result', { verificationId: 'fixture', email: 'not-an-email' }), 'Result email syntax');
-  for (const birthday of ['0999-01-01', '2026-02-30', '9999-01-01', '2000-1-1']) {
-    await rejected(() => api.encode('result', { verificationId: 'fixture', birthday }), 'Birthday calendar and date bound');
+  const { api, supplied, window } = fixture();
+  expect(window.__REGISTRATION_FACE_CONFIG__ === supplied, 'The delivered face configuration is never rewritten');
+  expect(api.config.baseUrl === supplied.baseUrl, 'Use the configured domain, not a native override');
+  expect(api.config.paths.open === supplied.openPath, 'Use the delivered original Open path');
+  expect(api.config.paths.userStatus === supplied.userStatusPath, 'Include the new user-status route');
+  expect(!('image' in api.config.paths), 'No obsolete photo-upload endpoint');
+  expect(Object.keys(api.config.paths).length === 5, 'V2 has exactly the five supplied endpoints');
+  expect(Object.isFrozen(api.config) && Object.isFrozen(api.config.paths), 'Transport configuration is immutable');
+  expect(api.config.appId === '39400055' && api.config.deviceId === 'fixture-device', 'Identity is read from entry Query');
+  assert.deepEqual(JSON.parse(JSON.stringify(api.headers())), { 'Content-Type': 'application/json', appId: '39400055', appVersion: '1.0.0', deviceNo: 'fixture-device' }); checks++;
+  const raw = '  { "email": "keeper@example.invalid", "password": "密碼🌿", "unknown": [1, true, null] }\n';
+  expect(Buffer.from(api.encode(raw), 'base64').toString('utf8') === raw, 'Native encoding preserves whitespace, UTF-8, fields and values byte for byte');
+  assert.throws(() => api.encode({ email: 'not raw text' })); checks++;
+  expect(api.destination({ h5Url: 'https://example.invalid/exact?key=opaque#fragment' }) === 'https://example.invalid/exact?key=opaque#fragment', 'Destination is kept exactly');
+  for (const h5Url of ['', ' https://example.invalid', 'http://example.invalid', 'file:///tmp/a', 'javascript:alert(1)', 'https://user:secret@example.invalid', 'https://example.invalid/a\nb']) {
+    expect(api.destination({ h5Url }) === null, 'Reject an unsafe native destination');
   }
-  for (const reason of ['PRIVACY_CONCERN', 'CAMERA_UNAVAILABLE', 'USER_CANCELLED']) {
-    expect(json(await api.encode('decline', { reason })).fetchMeetupMemory === reason, 'Decline reason preserved');
+  expect(api.destination({ smileFurryMemory: 'https://example.invalid' }) === null, 'No alias response translation');
+  for (const search of ['', '?appId=39400055&appId=other&appVersion=1.0.0&deviceId=device', '?appId=39400055&appVersion=1.0.0']) {
+    assert.throws(() => fixture(search).api.headers()); checks++;
   }
-  await rejected(() => api.encode('decline', { reason: 'OTHER' }), 'Unknown decline reason rejected');
-  await rejected(() => api.encode('unknown', {}), 'Unknown endpoint rejected');
-  const photo = new Blob([new Uint8Array([0, 1, 255, 128])], { type: 'image/jpeg' });
-  const image = await api.encode('image', {}, { files: [photo], reportID: 'fixture-report' });
-  const imageBytes = Buffer.from(image.body, 'base64');
-  const multipart = imageBytes.toString('latin1');
-  const boundary = image.contentType.split('boundary=')[1];
-  expect(/^[A-Za-z0-9_-]{1,80}$/.test(boundary), 'Multipart safe boundary');
-  expect(multipart.startsWith('--' + boundary + '\r\n') && multipart.endsWith('--' + boundary + '--\r\n'), 'Multipart delimiters');
-  expect(multipart.includes('name="cornerTreatTreat"\r\n\r\n39400055\r\n'), 'Multipart project alias');
-  expect(multipart.includes('name="snuggleFetchSharing"\r\n\r\n1.0.0\r\n'), 'Multipart version alias');
-  expect(multipart.includes('name="cuddleRoutineDiscover"; filename="face"'), 'Multipart file alias');
-  expect(imageBytes.includes(Buffer.from([0, 1, 255, 128])), 'Binary photo bytes preserved');
-  expect(image.reportID === 'fixture-report', 'Report identity stays outside body');
-  await rejected(() => api.encode('image', {}, { files: [photo] }), 'Image report required');
-  await rejected(() => api.encode('image', {}, { files: [photo], reportID: 'fixture\r\nInjected: true' }), 'Report header newline rejected');
-  await rejected(() => api.encode('image', {}, { files: [], reportID: 'fixture' }), 'At least one image');
-  await rejected(() => api.encode('image', {}, { files: Array(101).fill(photo), reportID: 'fixture' }), 'At most 100 images');
-  await rejected(() => api.encode('image', {}, { files: [new Blob([new Uint8Array(200 * 1024 + 1)], { type: 'image/jpeg' })], reportID: 'fixture' }), '200KiB image bound');
-  await rejected(() => api.encode('image', {}, { files: [new Blob(['fixture'], { type: 'text/html' })], reportID: 'fixture' }), 'Image content type bound');
-  const token = { keyName: 'fixture-key', nonce: 'fixture-nonce', capability: '{"fixture":["subscribe"]}',
-    inner: { smileFurryMemory: 'third-party-key-stays-unchanged' } };
-  const decoded = api.decode({ momentMemoryNotes: 0, moodGallerySnuggle: 'ok', buddyPlaytimeTraining: false,
-    smileFurryMemory: 'https://example.com/welcome', sweetCompanionsMood: token,
-    friendshipCollarGentle: [{ playtimeCompanionsSeasonal: 'fixture-image', naptimeTailMood: 'PENDING' }] });
-  expect(decoded.longtoken === token && decoded.longtoken.inner.smileFurryMemory === 'third-party-key-stays-unchanged', 'Third-party credentials are opaque');
-  equal(decoded.images, [{ imageId: 'fixture-image', status: 'PENDING' }], 'Image response aliases');
-  expect(!('status' in decoded) && !('accessMode' in decoded), 'Device route is not invented verification');
-  expect(api.destination(decoded) === 'https://example.com/welcome', 'Canonical HTTPS destination');
-  equal(api.decode({ momentMemoryNotes: 429, moodGallerySnuggle: 'rate limited' }), { code: 429, message: 'rate limited' }, 'Error envelope needs no H5 URL');
-  for (const code of [true, '0', 0.5, Infinity]) await rejected(() => api.decode({ momentMemoryNotes: code, moodGallerySnuggle: 'ok' }), 'Strict integer code');
-  await rejected(() => api.decode({ code: 0, message: 'ok' }), 'Alias envelope required');
-  await rejected(() => api.decode({ momentMemoryNotes: 0 }), 'Message required');
-  await rejected(() => api.decode({ momentMemoryNotes: 0, moodGallerySnuggle: 'ok', sweetCompanionsMood: 'token-string' }), 'Credential must be object or null');
-  await rejected(() => api.decode({ momentMemoryNotes: 0, moodGallerySnuggle: 'ok', buddyPlaytimeTraining: 0 }), 'Strict new-device boolean');
-  await rejected(() => api.decode({ momentMemoryNotes: 0, moodGallerySnuggle: 'ok', trainingTrainingPlaytime: -1 }), 'Strict numeric session lifetime');
-  await rejected(() => api.decode({ momentMemoryNotes: 0, moodGallerySnuggle: 'ok', friendshipCollarGentle: [{}] }), 'Strict image items');
-  for (const h5Url of ['http://example.com', 'javascript:alert(1)', 'file:///tmp/a', 'https://user:secret@example.com', ' https://example.com', 'https://example.com/a\nb']) {
-    expect(api.destination({ h5Url }) === null, 'Unsafe destination rejected');
-    await rejected(() => api.decode({ momentMemoryNotes: 0, moodGallerySnuggle: 'ok', smileFurryMemory: h5Url }), 'Unsafe wire destination rejected');
+  const calls = [];
+  window.fetch = async (url, options) => {
+    calls.push({ url, options });
+    return new Response(JSON.stringify({ code: 0, message: 'OK', isNewUser: true, h5Url: 'https://example.invalid/welcome' }));
+  };
+  const body = await api.requestOpen();
+  expect(body.isNewUser === true && body.h5Url === 'https://example.invalid/welcome', 'Startup returns the original envelope');
+  expect(calls.length === 1 && calls[0].url === supplied.baseUrl + supplied.openPath, 'Startup uses only the original Open endpoint');
+  assert.deepEqual(JSON.parse(calls[0].options.body), { pushToken: 'fixture-push' }); checks++;
+  expect(calls[0].options.headers.deviceNo === 'fixture-device', 'Startup carries the same persisted device identity');
+  for (const environment of ['test', 'normal']) {
+    const context = environmentContext(environment);
+    const f = fixture(environmentQuery(context), { context, native: true });
+    expect(f.window.__REGISTRATION_FACE_CONFIG__ !== f.supplied, `${environment}: native environment is applied before the delivered module runs`);
+    expect(f.supplied.baseUrl === 'https://yalovymuse.online', `${environment}: the browser fallback object stays unchanged`);
+    expect(f.api.config.baseUrl === context.baseUrl && f.window.__REGISTRATION_FACE_CONFIG__.baseUrl === context.baseUrl,
+      `${environment}: startup transport and delivered module share the native service origin`);
+    expect(f.api.config.appId === context.appId && f.api.headers().appId === context.appId,
+      `${environment}: native-selected identity remains the entry Query identity`);
+    for (const [name, path] of Object.entries(context.paths)) {
+      expect(f.api.config.paths[name] === path && f.window.__REGISTRATION_FACE_CONFIG__[name + 'Path'] === path,
+        `${environment}: ${name} remains canonical in both H5 consumers`);
+      expect(new URL(path, f.api.config.baseUrl).origin === context.baseUrl, `${environment}: ${name} remains on the selected origin`);
+    }
+    expect(Buffer.from(f.api.encode(raw), 'base64').toString('utf8') === raw, `${environment}: environment selection preserves original request bytes`);
+    const requests = [];
+    f.window.fetch = async (url, options) => {
+      requests.push({ url, options });
+      return new Response(JSON.stringify({ code: 0, message: 'OK', isNewUser: false, h5Url: 'https://example.invalid/community' }));
+    };
+    await f.api.requestOpen();
+    expect(requests.length === 1 && requests[0].url === context.baseUrl + context.paths.open,
+      `${environment}: startup requests the selected host and canonical Open path`);
   }
-  expect(api.decode({ momentMemoryNotes: 0, moodGallerySnuggle: 'ok', sweetCompanionsMood: null }).longtoken === null, 'Null credential preserved');
-  console.log(`PASS: ${checks} H5 API protocol assertions; no requests or biometric sessions sent.`);
+  const test = environmentContext();
+  const badContexts = [
+    null, {}, { ...test, registrationEnvironment: 'debug' }, { ...test, registrationEnvironment: true },
+    { ...test, registrationEnvironment: undefined }, { ...test, appId: 'other' }, { ...test, appVersion: '2.0' },
+    { ...test, deviceId: 'other-device' }, { ...test, deviceId: undefined },
+    { ...test, baseUrl: 'http://example.invalid' }, { ...test, baseUrl: 'https://user:secret@example.invalid' },
+    { ...test, baseUrl: 'https://example.invalid/prefix' }, { ...test, baseUrl: 'https://example.invalid?mode=test' },
+    { ...test, baseUrl: 'https://example.invalid#test' }, { ...test, baseUrl: 'https://exam\nple.invalid' },
+    { ...test, baseUrl: 'https://example.invalid\\evil' }, { ...test, paths: null }, { ...test, paths: [] },
+    ...[undefined, '//other.invalid/open', 'https://other.invalid/open', '/simple3/test', '/client/../open',
+      '/client/open?value=1', '/client/open#test', '/client/open\n', '/client/\\other.invalid/open']
+      .map(open => ({ ...test, paths: { ...test.paths, open } }))
+  ];
+  for (const context of badContexts) {
+    const f = fixture(environmentQuery(test), { context, native: true });
+    expect(f.window.__REGISTRATION_FACE_CONFIG__ === f.supplied && f.api.config.baseUrl === f.supplied.baseUrl,
+      'Incomplete, unsafe or mismatched native context never replaces the delivered browser configuration');
+  }
+  for (const options of [{ context: test }, { context: test, native: true, channel: { postMessage: true } },
+    { context: { baseUrl: 'https://wrong.invalid', appId: 'wrong', paths: { open: '/wrong-alias' } }, native: true }]) {
+    const f = fixture(environmentQuery(test), options);
+    expect(f.window.__REGISTRATION_FACE_CONFIG__ === f.supplied && f.api.config.baseUrl === f.supplied.baseUrl,
+      'Browser preview, invalid bridge and unmarked legacy context retain the delivered configuration');
+  }
+  const duplicate = fixture(environmentQuery(test) + '&appId=' + test.appId, { context: test, native: true });
+  expect(duplicate.window.__REGISTRATION_FACE_CONFIG__ === duplicate.supplied, 'Duplicate Query identity cannot select a native environment');
+  console.log(`PASS: ${checks} v2 API transport assertions; no live requests or biometric sessions.`);
 })().catch(error => { console.error(error.stack); process.exitCode = 1; });

@@ -108,7 +108,7 @@ function fixture({ offline = false, search = '', reducedMotion = false, pet = tr
     f.window.YalovyAPI = { requestOpen(options, signal) { requests.push({ options, signal }); return new Promise(resolve => { complete = resolve; }); }, destination(body) { return body.h5Url; } };
     f.window.webkit.messageHandlers.openUrl = { postMessage: url => opened.push(url) };
     f.run('bootstrap.js');
-    expect(requests.length === 1 && requests[0].options.method === 'POST' && requests[0].options.body === '{}', 'Bootstrap retains the existing single Open helper call');
+    expect(requests.length === 1 && Object.keys(requests[0].options).length === 0, 'Bootstrap retains one Open helper call with standard Query identity and push-token defaults');
     f.tick(5100); f.online(false); f.online(true);
     expect(requests.length === 1 && f.messages.length === 0, 'Loading timers and network events do not alter startup transport');
     complete({ h5Url: 'https://fixture.example.com/welcome', isNewUser: true }); await drain();
