@@ -211,7 +211,7 @@ final class YalovyEntryHostController: UIViewController {
             let connection = try? await self.service.businessConnection(for: destination)
             guard !Task.isCancelled, self.generation == generation else { return }
             if let connection {
-                let controller = BirthdayKeepsake(configuration: connection, manual: false, webView: nil,
+                let controller = BirthdayKeepsake(configuration: connection,
                     reconnect: { [weak self] in self?.showWeb(.launch) })
                 controller.onLogout = { [weak self] in self?.withLoading { [weak self] in self?.showEntry() } }
                 controller.onWelcome = { [weak self] in self?.withLoading { [weak self] in self?.showEntry() } }

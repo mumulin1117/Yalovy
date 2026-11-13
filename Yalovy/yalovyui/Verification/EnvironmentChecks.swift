@@ -103,6 +103,87 @@ private struct EnvironmentChecks {
         }
         expect(!EnvironmentFixture.captured.isEmpty, "fixture receives request")
     }
+    private static func privacyChecks() throws {
+        let mappings = [AnniversaryMemoir.Registration.headers,
+            AnniversaryMemoir.Registration.requestFields, AnniversaryMemoir.Registration.responseFields]
+        func names(_ canonical: String) -> Set<String> {
+            Set([canonical] + mappings.compactMap { $0[canonical] })
+        }
+        // A private outer field must hide the whole value, even when nested keys are ordinarily public.
+        let nestedPrivate: [String: Any] = ["code": 817233, "status": "PENDING", "expiresInSeconds": 817234,
+            "appId": YalovyRegistrationContext.appID, "deep": ["timestamp": 817235, "privateValue": "private-object-value"]]
+        var privatePayload: [String: Any] = [:]
+        for canonical in ["email", "password", "nickname", "birthday", "deviceNo", "pushToken", "verificationId",
+                          "referenceImageId", "sessionId", "identityPoolId", "longtoken"] {
+            for name in names(canonical) { privatePayload[name] = nestedPrivate }
+        }
+        for name in [AnniversaryMemoir.API.Request.receipt, AnniversaryMemoir.API.Request.transactionID,
+                     AnniversaryMemoir.API.Request.orderID, "tokenResult", "token", "roomId",
+                     "orderCode", "channel", "receipt", "accessToken"] {
+            privatePayload[name] = nestedPrivate
+        }
+        let privateLog = YalovyAPITrace.sanitized(privatePayload) as! [String: Any]
+        expect(Set(privateLog.keys) == Set(privatePayload.keys), "redaction preserves original canonical and active alias keys")
+        for field in privatePayload.keys {
+            expect(privateLog[field] as? String == "[redacted]", "canonical and active alias PII/B credentials hide complete object: " + field)
+        }
+        let privateText = String(decoding: try json(privateLog), as: UTF8.self)
+        for secret in ["817233", "817234", "817235", "private-object-value"] {
+            expect(!privateText.contains(secret), "private outer objects cannot expose nested public numbers or states")
+        }
+        let url = "https://fixture.example/index.html?private-query=private-value#private-fragment"
+        let diagnostics: [(String, Any)] = [("code", 503), ("expiresInSeconds", 180), ("status", "PENDING"),
+            ("accessMode", "NONE"), ("reason", "USER_CANCELLED"), ("region", "ap-northeast-1"),
+            ("appId", YalovyRegistrationContext.appID), ("appVersion", YalovyRegistrationContext.serviceVersion), ("h5Url", url)]
+        var publicPayload: [String: Any] = [:]
+        for (canonical, value) in diagnostics {
+            for field in names(canonical) { publicPayload[field] = value }
+        }
+        let publicLog = YalovyAPITrace.sanitized(publicPayload) as! [String: Any]
+        expect(Set(publicLog.keys) == Set(publicPayload.keys), "public diagnostics keep wire keys without normalizing the log envelope")
+        for (canonical, value) in diagnostics {
+            for field in names(canonical) {
+                if canonical == "h5Url" {
+                    expect(publicLog[field] as? String == "https://fixture.example/index.html?redacted#redacted", "canonical and current alias URL remove query and fragment")
+                } else {
+                    expect(NSDictionary(dictionary: [field: publicLog[field]!]).isEqual(to: [field: value]), "canonical and current alias diagnostics share classification")
+                }
+            }
+        }
+        let legacy: [(String, Any)] = [("momentMemoryNotes", 817236), ("trainingTrainingPlaytime", 817237),
+            ("napTimeTailMood", "PENDING"), ("playtimeWhiskerDiscover", "NONE"), ("fetchMeetupMemory", "USER_CANCELLED"),
+            ("smileFurryMemory", url), ("whiskerCollarOwner", YalovyRegistrationContext.appID),
+            ("cornerTreatTreat", YalovyRegistrationContext.appID), ("warmthRoutineMoment", "1.2"),
+            ("snuggleFetchSharing", "1.2"), ("feedFriendshipMemory", "ap-northeast-1"),
+            ("glowQuietSpark", 817238), ("freshBreezeClean", "PENDING"), ("quietSimplexQuiet", url)]
+        let activeAliases = Set(mappings.flatMap { $0.values })
+        for (field, value) in legacy where !activeAliases.contains(field) {
+            let hidden = YalovyAPITrace.sanitized(value, key: field) as? String
+            expect(hidden == (value is String ? "[redacted text]" : "[redacted]"), "inactive/retired aliases are unknown fields rather than public diagnostics")
+        }
+        let unknown = YalovyAPITrace.sanitized(["unknown": ["note": "private-unknown-value", "nested": ["other": "private-nested-value", "opaqueNumber": 817239]]])
+        let unknownText = String(decoding: try json(unknown), as: UTF8.self)
+        expect(!unknownText.contains("private-unknown-value") && !unknownText.contains("private-nested-value") && !unknownText.contains("817239"), "unknown objects hide private strings and unknown numbers")
+        let bMessage: [String: Any] = ["event": "pay", "orderCode": nestedPrivate, "receipt": nestedPrivate,
+            "channel": nestedPrivate, "email": "private-socket-email", "unknown": ["echo": "private-socket-echo"]]
+        let dataLog = YalovyAPITrace.sanitized(["data": String(decoding: try json(bMessage), as: UTF8.self)]) as! [String: Any]
+        let decoded = dataLog["data"] as! [String: Any]
+        expect(decoded["event"] as? String == "pay", "original B data JSON still exposes protocol action")
+        expect(decoded["orderCode"] as? String == "[redacted]" && decoded["receipt"] as? String == "[redacted]" && decoded["channel"] as? String == "[redacted]", "decoded B data protects order, receipt and channel objects")
+        let dataText = String(decoding: try json(decoded), as: UTF8.self)
+        expect(!dataText.contains("817233") && !dataText.contains("private-socket-email") && !dataText.contains("private-socket-echo"), "decoded data never leaks opaque private payloads")
+        for field in names("message") {
+            let record = YalovyAPITrace.responseRecord(try json([field: "AWS Open failed private-message-echo"]),
+                response: HTTPURLResponse(url: YalovyRegistrationService.baseURL, statusCode: 503, httpVersion: nil, headerFields: nil)!, id: "fixture")
+            expect(record["messageHints"] as? [String] == ["aws", "open", "failed"], "canonical and active message alias use fixed hints")
+            expect((record["body"] as? [String: Any])?[field] as? String == "[redacted text]", "message hint extraction preserves original key and hides text")
+        }
+        for field in ["moodGallerySnuggle", "meadowWhisperFriendly"] where !activeAliases.contains(field) {
+            let record = YalovyAPITrace.responseRecord(try json([field: "AWS Open failed"]),
+                response: HTTPURLResponse(url: YalovyRegistrationService.baseURL, statusCode: 503, httpVersion: nil, headerFields: nil)!, id: "fixture")
+            expect(record["messageHints"] as? [String] == ["unclassified"], "retired message aliases no longer affect diagnostic hints")
+        }
+    }
     static func main() async throws {
         let expectedEnvironment = test ? "test" : "normal"
         let expectedBase = test ? "https://getaway.d9venk431vi8tyj0ubz5.shop" : "https://yalovymuse.online"
@@ -117,11 +198,8 @@ private struct EnvironmentChecks {
         expect(AnniversaryMemoir.Environment.apiBaseURL.absoluteString == (test ? "https://api.zwwtesttop.top" : "https://yalo.zuid600r.link"), "matching B base URL")
         expect(AnniversaryMemoir.API.bootstrapPath == (test ? "/app/open" : "/yalovy/houette/start"), "matching B ready route")
         expect(AnniversaryMemoir.API.confirmationPath == (test ? "/app/p" : "/yalovy/houette/check"), "matching B receipt route")
-        expect(AnniversaryMemoir.API.Response.pageURL == (test ? "h5Url" : "url"), "matching B response fields")
-        expect(AnniversaryMemoir.API.Response.credential == (test ? "tokenResult" : "token"), "matching B credential field")
         expect(AnniversaryMemoir.Bridge.purchaseSelector == (test ? "event" : "growthAlmanac"), "matching B incoming selector")
         expect(AnniversaryMemoir.Storage.purchaseRecordsKey == (test ? "yalovy.b.purchases.debug" : "yalovy.b.purchases"), "isolated B purchase storage")
-        expect(AnniversaryMemoir.Storage.stateKey == (test ? "yalovy.b.purchases.entry.debug" : "yalovy.b.purchases.entry"), "matching B entry storage")
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [EnvironmentFixture.self]
         let network = URLSession(configuration: configuration)
@@ -246,6 +324,7 @@ private struct EnvironmentChecks {
         let errorLog = YalovyAPITrace.responseRecord(try json(wire(["code": 503, "message": "AWS Open failed private-email@example.com"])),
             response: HTTPURLResponse(url: resultRequest.url!, statusCode: 503, httpVersion: nil, headerFields: nil)!, id: "fixture")
         expect(errorLog["messageHints"] as? [String] == ["aws", "open", "failed"], "test and normal errors retain only fixed diagnostic hints")
+        try privacyChecks()
         print("PASS: \(checks) \(expectedEnvironment) environment assertions; source copies, fixture HTTP only.")
     }
 }

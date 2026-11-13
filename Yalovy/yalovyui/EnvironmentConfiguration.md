@@ -64,6 +64,8 @@
 
 ## 验证
 
+原生共用日志只维护 canonical 字段分类，测试 Header / 请求 / 响应别名自动从当前 `AnniversaryMemoir.Registration` 配置派生，日志保留原始键名。旧注册混淆别名不再单独兼容；未知文本仍默认隐藏。B / Ably 当前敏感字段、密码、设备号、凭据整对象及 URL 查询参数继续脱敏，错误关键词诊断保留。变更日志规则不改变请求、响应或 1.5 秒重试流程。
+
 `Verification/RunEnvironmentChecks.sh` 使用真实原生源文件，在临时副本中分别编译 test / normal，模拟 HTTP；不改工作区开关、不请求后台、不创建生物识别会话、不购买商品。
 
 另运行 `ApiChecks.cjs`、`OpenRetryChecks.cjs`、`ScriptChecks.cjs`、`LoadingChecks.cjs` 并编译完整 App。正式接口按现有 ProtocolChecks 验证原字节、错误、取消和 1.5 秒启动重试。测试接口验证路径/Header/字段、密码规则、第三方对象透传、环境缓存和日志脱敏。

@@ -305,6 +305,33 @@ struct ProtocolChecks {
         expect(phraseRecord["messageHints"] as? [String] == ["permission", "session_not_found", "timeout"], "Fixed multiword technical hints")
         let technicalLog = try serialized(technicalRecord)
         expect(technicalLog.contains("messageHints") && !technicalLog.contains("errorCause"), "Diagnostic name states message hints rather than a root-cause conclusion")
+        let privateObject: [String: Any] = ["code": 817240, "timestamp": 817241, "status": "PENDING",
+            "appId": YalovyRegistrationContext.appID, "nested": ["expiresInSeconds": 817242, "echo": "private-object-sentinel"]]
+        for field in ["email", "password", "nickname", "birthday", "deviceNo", "pushToken", "verificationId", "referenceImageId",
+                      "sessionId", "identityPoolId", "longtoken", "tokenResult", "payload", "receipt", "transactionId", "callbackResult", "orderCode", "channel"] {
+            let hidden = YalovyAPITrace.sanitized([field: privateObject]) as! [String: Any]
+            expect(hidden[field] as? String == "[redacted]", "Private canonical/B outer field hides entire object including diagnostic keys")
+            expect(hidden.count == 1, "Private outer field retains its original key")
+        }
+        for (field, value) in [("momentMemoryNotes", "817243"), ("napTimeTailMood", "PENDING"),
+                               ("smileFurryMemory", "https://example.com/index.html?private-query=value"),
+                               ("whiskerCollarOwner", YalovyRegistrationContext.appID), ("warmthRoutineMoment", "1.0.0"),
+                               ("feedFriendshipMemory", "ap-northeast-1")] {
+            expect(YalovyAPITrace.sanitized(value, key: field) as? String == "[redacted text]", "Retired aliases are not public log metadata")
+        }
+        expect(YalovyAPITrace.sanitized(817244, key: "momentMemoryNotes") as? String == "[redacted]", "Retired numeric alias has no diagnostic exception")
+        let originalBData = YalovyAPITrace.sanitized(["data": try serialized(["event": "pay", "code": 0,
+            "receipt": privateObject, "orderCode": privateObject, "channel": privateObject,
+            "unknown": ["echo": "private-unknown-object", "unrecognizedNumber": 817245]])]) as! [String: Any]
+        let originalBBody = originalBData["data"] as! [String: Any]
+        expect(originalBBody["event"] as? String == "pay" && originalBBody["code"] as? Int == 0, "JSON data retains original protocol diagnostics")
+        expect(originalBBody["receipt"] as? String == "[redacted]" && originalBBody["orderCode"] as? String == "[redacted]" && originalBBody["channel"] as? String == "[redacted]", "JSON data keeps B private objects completely hidden")
+        let originalBText = try serialized(originalBData)
+        for secret in ["817240", "817241", "817242", "817245", "private-object-sentinel", "private-unknown-object"] {
+            expect(!originalBText.contains(secret), "Nested diagnostic-looking data does not bypass private-field or unknown-value redaction")
+        }
+        let legacyMessage = try errorRecord("AWS Open failed", field: "moodGallerySnuggle")
+        expect(legacyMessage["messageHints"] as? [String] == ["unclassified"], "Retired message alias no longer contributes keyword hints")
         print("PASS: \(checks) native transport/privacy assertions; no live backend or biometric sessions used.")
     }
 }

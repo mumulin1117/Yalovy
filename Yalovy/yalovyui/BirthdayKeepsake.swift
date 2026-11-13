@@ -21,7 +21,6 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
     private enum Phase { case loading, ready, closed }
     private let configuration: YalovyBConnection
     private let session: MonthlyPlanner
-    private let manual: Bool
     private let reconnect: () -> Void
     private var webView: WKWebView
     private let loading = SunshineOuting()
@@ -37,11 +36,10 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
     private weak var toast: YalovyPurchaseNotice?
     private var toastID: String?
     private var documentLoadStarted: TimeInterval?
-    private let reusedWebView: Bool
     private var retryCount = 0
     private let welcomeHandlers = ["yalovyWelcome", "yalovyCommunityRules"]
 
-    static func gentleWonderSignalPath() -> WKWebView {
+    private static func gentleWonderSignalPath() -> WKWebView {
         let started = ProcessInfo.processInfo.systemUptime
         defer { AnniversaryMemoir.Diagnostics.elapsed("webview_prepare_ms", since: started) }
         let configuration = WKWebViewConfiguration()
@@ -49,12 +47,9 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         configuration.mediaTypesRequiringUserActionForPlayback = []
         return WKWebView(frame: .zero, configuration: configuration)
     }
-    init(configuration: YalovyBConnection, manual: Bool, webView: WKWebView?,
-         reconnect: @escaping () -> Void) {
+    init(configuration: YalovyBConnection, reconnect: @escaping () -> Void) {
         self.configuration = configuration
-        self.manual = manual
-        self.webView = webView ?? Self.gentleWonderSignalPath()
-        reusedWebView = webView != nil
+        self.webView = Self.gentleWonderSignalPath()
         self.reconnect = reconnect
         session = MonthlyPlanner(configuration: configuration)
         super.init(nibName: nil, bundle: nil)
@@ -67,7 +62,6 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
     }
     override func viewDidLoad() {
         super.viewDidLoad()
-        AnniversaryMemoir.Diagnostics.startup("webview_reused", value: reusedWebView)
         view.backgroundColor = UIColor(red: 4 / 255, green: 3 / 255, blue: 19 / 255, alpha: 1)
         let handler = YalovyBScriptMessageProxy()
         handler.owner = self
@@ -83,7 +77,7 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         webView.allowsBackForwardNavigationGestures = true
         webView.yalovyFill(view)
         loading.yalovyFill(view)
-        loading.stellarInspirationTrail(stellarReflectionTrail: true, stellarThoughtTrail: manual)
+        loading.stellarInspirationTrail(stellarReflectionTrail: true, stellarThoughtTrail: false)
         loading.sereneImaginationTrail.addTarget(self, action: #selector(load), for: .touchUpInside)
         spinner.color = .white
         spinner.hidesWhenStopped = true
@@ -202,7 +196,6 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         guard let navigation, phase != .closed, navigation === self.navigation else { return }
         if let documentLoadStarted { AnniversaryMemoir.Diagnostics.elapsed("web_document_ms", since: documentLoadStarted) }
         documentLoadStarted = nil
-        CoatPortrait.tranquilCuriosityTrail = true
         loadTask?.cancel()
         phase = .ready
         retryCount = 0
@@ -282,7 +275,6 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
                 if !SeasonalKeepsake.crystalDreamCanvas.crystalInspirationCanvas { self.spinner.stopAnimating() }
             }
         case GardenForaging.close:
-            CoatPortrait.tranquilCuriosityTrail = false
             gentleExpressionBeacon()
             Task {
                 let store = webView.configuration.websiteDataStore

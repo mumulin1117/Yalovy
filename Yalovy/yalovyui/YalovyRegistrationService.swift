@@ -3,24 +3,25 @@ import CoreFoundation
 
 /// One trace format for HTTP and business sockets. Unknown payload fields are private by default.
 enum YalovyAPITrace {
+    // 分类只维护原字段；当前环境的 Header / JSON 别名从协议配置派生。
+    private static let fieldNames: [String: String] = {
+        var names: [String: String] = [:]
+        for fields in [AnniversaryMemoir.Registration.headers, AnniversaryMemoir.Registration.requestFields,
+                       AnniversaryMemoir.Registration.responseFields] {
+            for (field, alias) in fields { names[alias.lowercased()] = field.lowercased() }
+        }
+        return names
+    }()
     private static let privateFields: Set<String> = [
-        "authorization", "cookie", "set-cookie", "password", "cuddlediscoverplayful",
-        "email", "treatwalkowner", "nickname", "charmtinymoment", "birthday", "companionscharmfeed",
-        "deviceno", "deviceid", "napownertraining", "pushtoken",
-        "cornerbuddytraining", "ownertailgrooming", "receipt", "payload", "transactionid", "callbackresult",
-        "orderid", "ordercode", "longtoken", "sweetcompanionsmood", "tokenresult", "token", "accesstoken",
-        "keyname", "mac", "nonce", "capability", "clientid", "channel", "connectionid", "connectionkey",
-        "verificationid", "circlecornerfurry", "reportid", "gallerymeetupgentle", "whiskercompanionscozy",
-        "referenceimageid", "circlecuriousplayful", "imageid", "playtimecompanionsseasonal",
-        "sessionid", "pawplaytimecorner", "identitypoolid", "cozysharingcircle", "cuddleroutinediscover",
-        "pebblecleanpebble", "rippleopenfriendly", "samplebreezecinder", "echosandboxharbor",
-        "horizonsimplefriendly", "trialwhisperbreeze", "casualclearpebble", "plainlumenbasic",
-        "opensimplexhorizon", "amberpebblepetal", "mockhorizongentle", "smoothsandboxacorn", "petalsmallsimplex"
+        "authorization", "cookie", "set-cookie", "password", "email", "nickname", "birthday",
+        "deviceno", "deviceid", "pushtoken", "receipt", "payload", "transactionid", "callbackresult",
+        "orderid", "ordercode", "longtoken", "tokenresult", "token", "accesstoken",
+        "keyname", "mac", "nonce", "capability", "clientid", "channel", "roomid", "connectionid", "connectionkey",
+        "verificationid", "reportid", "referenceimageid", "imageid", "sessionid", "identitypoolid"
     ]
     private static let publicNumbers: Set<String> = [
-        "code", "momentmemorynotes", "action", "statuscode", "expires", "expiresinseconds",
-        "trainingtrainingplaytime", "acceptedcount", "walkfriendshiptreat", "timestamp", "ttl", "version",
-        "count", "bytes", "msgserial", "connectionserial", "glowquietspark", "lumensparksandbox"
+        "code", "action", "statuscode", "expires", "expiresinseconds", "acceptedcount", "timestamp", "ttl", "version",
+        "count", "bytes", "msgserial", "connectionserial"
     ]
     private static let publicStates: Set<String> = [
         "ACTION_REQUIRED", "ALREADY_VERIFIED", "PENDING", "VERIFIED", "FAILED", "REJECTED", "NONE", "FULL", "LIMITED",
@@ -97,7 +98,7 @@ enum YalovyAPITrace {
     private static func messageHints(_ data: Data) -> [String] {
         guard data.count <= 2 * 1024 * 1024,
               let body = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
-              let message = (body["moodGallerySnuggle"] ?? body["message"] ?? body["meadowWhisperFriendly"]) as? String,
+              let message = (body[AnniversaryMemoir.Registration.responseFields["message"] ?? "message"] ?? body["message"]) as? String,
               message.utf8.count <= 4096 else { return ["unclassified"] }
         let words = message.lowercased().components(separatedBy: CharacterSet.alphanumerics.inverted)
             .filter { !$0.isEmpty }.joined(separator: " ")
@@ -110,9 +111,11 @@ enum YalovyAPITrace {
     }
 
     static func sanitized(_ value: Any, key: String = "", depth: Int = 0) -> Any {
-        let field = key.lowercased()
-        guard !privateFields.contains(field), !field.contains("password"), !field.contains("token"),
-              !field.contains("secret"), !field.contains("receipt"), !field.contains("photo"), !field.contains("faceimage") else {
+        let original = key.lowercased()
+        let field = fieldNames[original] ?? original
+        guard ![original, field].contains(where: { name in
+            privateFields.contains(name) || ["password", "token", "secret", "receipt", "photo", "faceimage"].contains(where: { name.contains($0) })
+        }) else {
             return "[redacted]"
         }
         guard depth < 7 else { return "[nested body omitted]" }
@@ -131,20 +134,19 @@ enum YalovyAPITrace {
             return "[redacted]"
         }
         if let text = value as? String {
-            if ["h5url", "smilefurrymemory", "url", "websocketurl", "openurl", "quietsimplexquiet"].contains(field), let url = URL(string: text) { return safeURL(url) }
+            if ["h5url", "url", "websocketurl", "openurl"].contains(field), let url = URL(string: text) { return safeURL(url) }
             if field == "data", let data = text.data(using: .utf8), data.count <= 2 * 1024 * 1024,
                let object = try? JSONSerialization.jsonObject(with: data) { return sanitized(object, depth: depth + 1) }
-            if ["appid", "whiskercollarowner", "cornertreattreat", "calmdemoquiet", "ripplesimplexsample"].contains(field), text == YalovyRegistrationContext.appID { return text }
-            if ["appversion", "warmthroutinemoment", "snugglefetchsharing", "nexusplainfable", "ambercindersandbox"].contains(field),
+            if field == "appid", text == YalovyRegistrationContext.appID { return text }
+            if field == "appversion",
                text.range(of: "^[0-9]{1,4}(\\.[0-9]{1,4}){0,3}$", options: .regularExpression) != nil { return text }
             if ["accept", "content-type"].contains(field) {
                 let mime = text.split(separator: ";", maxSplits: 1).first.map(String.init)?.lowercased() ?? ""
                 if ["application/json", "multipart/form-data", "application/octet-stream", "text/html", "text/plain", "image/jpeg", "image/png"].contains(mime) { return mime }
             }
-            if ["region", "feedfriendshipmemory", "canvasstartermosaic"].contains(field),
+            if field == "region",
                text.range(of: "^[a-z]{2}(-[a-z]+){1,2}-[0-9]$", options: .regularExpression) != nil { return text }
-            if ["status", "naptimetailmood", "accessmode", "playtimewhiskerdiscover", "reason", "fetchmeetupmemory",
-                "event", "action", "source", "state", "encoding", "freshbreezeclean", "brightfablemini", "gentlemosaicsmall"].contains(field), publicStates.contains(text) { return text }
+            if ["status", "accessmode", "reason", "event", "action", "source", "state", "encoding"].contains(field), publicStates.contains(text) { return text }
             return "[redacted text]"
         }
         return "[body omitted]"

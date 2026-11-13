@@ -210,6 +210,15 @@
       "loadingAssertions": 106,
       "scriptChecks": "passed",
       "backendRequestsForFixtureChecks": 0
+    },
+    "traceCleanup": {
+      "normalAssertions": 175,
+      "testAssertions": 207,
+      "protocolAssertions": 192,
+      "logs": "/tmp/yalovy-environment-checks.zFafIh",
+      "scope": "Only YalovyAPITrace; canonical classes and environment-derived aliases, legacy aliases removed. B roomId sensitive object redaction added. Transport section byte-identical to pre-cleanup source.",
+      "realAPIRequests": 0,
+      "deviceInstall": false
     }
   }
 }

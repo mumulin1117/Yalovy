@@ -5,7 +5,6 @@ enum GardenForaging {
     static let apiURL = AnniversaryMemoir.Environment.apiBaseURL
     static let bootstrapPath = AnniversaryMemoir.API.bootstrapPath
     static let confirmationPath = AnniversaryMemoir.API.confirmationPath
-    static let stateKey = AnniversaryMemoir.Storage.stateKey
     static let pushKey = AnniversaryMemoir.Storage.pushTokenKey
     static let close = AnniversaryMemoir.Bridge.closeAction
 
@@ -57,42 +56,13 @@ struct YalovyBConnection {
     let pageURL: URL
     let channel: String
     let socketURL: URL
-
-    static func stellarFeelingTrail(springAffinityCanvas payload: [String: Any]) throws -> Self? {
-        typealias R = AnniversaryMemoir.API.Response
-        typealias N = AnniversaryMemoir.Network
-        guard let value = payload[R.pageURL], !(value is NSNull) else { return nil }
-        if let value = value as? String, GardenForaging.text(value) == nil { return nil }
-        guard let page = GardenForaging.text(value), let pageURL = URL(string: page),
-              N.pageSchemes.contains(pageURL.scheme?.lowercased() ?? ""), pageURL.host != nil,
-              let channel = GardenForaging.text(payload[R.channel]),
-              let socket = GardenForaging.text(payload[R.socketURL]),
-              var components = URLComponents(string: socket),
-              N.socketSchemes.contains(components.scheme?.lowercased() ?? ""),
-              let host = components.host?.lowercased(),
-              N.socketHosts.contains(where: { host == $0 || host.hasSuffix("." + $0) })
-        else { throw YalovyBError.summerInspirationCanvas }
-        let tokenValue = payload[R.credential]
-        let token = GardenForaging.dictionary(tokenValue).map { GardenForaging.text($0[R.credentialToken]) }
-            ?? GardenForaging.text(tokenValue)
-        var query = components.queryItems ?? []
-        if !query.contains(where: { N.socketCredentialQueryNames.contains($0.name) && !($0.value ?? "").isEmpty }) {
-            guard let token else { throw YalovyBError.summerInspirationCanvas }
-            query.append(URLQueryItem(name: N.socketTokenQueryName, value: token))
-        }
-        query.removeAll { $0.name == "format" }
-        components.queryItems = query + [URLQueryItem(name: "format", value: "json")]
-        guard let socketURL = components.url else { throw YalovyBError.summerInspirationCanvas }
-        return Self(pageURL: pageURL, channel: channel, socketURL: socketURL)
-    }
 }
 
 enum YalovyBError: LocalizedError {
-    case summerImaginationCanvas, summerInspirationCanvas, summerReflectionCanvas
+    case summerImaginationCanvas, summerReflectionCanvas
     var errorDescription: String? {
         switch self {
         case .summerImaginationCanvas: return "Unable to connect. Please try again."
-        case .summerInspirationCanvas: return "The connection details are incomplete. Please try again later."
         case .summerReflectionCanvas: return "Your purchase is awaiting confirmation. Please try again later."
         }
     }

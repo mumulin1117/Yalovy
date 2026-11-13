@@ -10,14 +10,6 @@ private struct YalovyBRequestFieldMapping {
     let orderID: String
 }
 
-private struct YalovyBResponseFieldMapping {
-    let pageURL: String
-    let credential: String
-    let channel: String
-    let socketURL: String
-    let credentialToken: String
-}
-
 private struct YalovyBIncomingMessageMapping {
     let data: String
     let purchaseSelector: String
@@ -69,7 +61,6 @@ private struct YalovyBEnvironmentConfiguration {
     let openPath: String
     let receiptVerificationPath: String
     let requestFields: YalovyBRequestFieldMapping
-    let responseFields: YalovyBResponseFieldMapping
     let incomingMessages: YalovyBIncomingMessageMapping
     let outgoingMessages: YalovyBOutgoingMessageMapping
     let events: YalovyBEventNames
@@ -80,7 +71,7 @@ enum AnniversaryMemoir {
     enum Environment {
         // true = test-12211337 + 测试 B；false = 现有正式接口 + normal B。
         // 此开关独立于 Xcode Debug / Release，修改后重新编译运行。
-        static let isDebug = false
+        static let isDebug = true
         static var apiBaseURL: URL { AnniversaryMemoir.current.baseURL }
         static var entryPageAdapterScript: String? { isDebug ? "yalovy-test-entry" : nil }
     }
@@ -115,13 +106,6 @@ enum AnniversaryMemoir {
             transactionID: "transactionId",
             receipt: "payload",
             orderID: "callbackResult"
-        ),
-        responseFields: YalovyBResponseFieldMapping(
-            pageURL: "h5Url",
-            credential: "tokenResult",
-            channel: "roomId",
-            socketURL: "webSocketUrl",
-            credentialToken: "token"
         ),
         incomingMessages: YalovyBIncomingMessageMapping(
             data: "data",
@@ -172,13 +156,6 @@ enum AnniversaryMemoir {
             transactionID: "transactionId",
             receipt: "payload",
             orderID: "callbackResult"
-        ),
-        responseFields: YalovyBResponseFieldMapping(
-            pageURL: "url",
-            credential: "token",
-            channel: "roomId",
-            socketURL: "webSocketUrl",
-            credentialToken: "token"
         ),
         incomingMessages: YalovyBIncomingMessageMapping(
             data: "data",
@@ -236,7 +213,6 @@ enum AnniversaryMemoir {
         static let method = "POST"
         static let timeout: TimeInterval = 20
         static let fallbackAppVersion = "1.0"
-        static let bootstrapAttempts = 2
         enum Request {
             private static var fields: YalovyBRequestFieldMapping { current.requestFields }
             static var deviceID: String { fields.deviceID }
@@ -247,14 +223,6 @@ enum AnniversaryMemoir {
             static var transactionID: String { fields.transactionID }
             static var receipt: String { fields.receipt }
             static var orderID: String { fields.orderID }
-        }
-        enum Response {
-            private static var fields: YalovyBResponseFieldMapping { current.responseFields }
-            static var pageURL: String { fields.pageURL }
-            static var channel: String { fields.channel }
-            static var socketURL: String { fields.socketURL }
-            static var credential: String { fields.credential }
-            static var credentialToken: String { fields.credentialToken }
         }
         // 【协议联动】两套验单接口目前均以空 JSON 对象 {} 表示确认成功，不把非空响应当作成功。
         static func acceptsConfirmation(_ payload: [String: Any]) -> Bool { payload.isEmpty }
@@ -308,13 +276,7 @@ enum AnniversaryMemoir {
 
     // 以下为两套环境共用的原生能力及项目资源，按模板保留在协议映射块之外。
     enum Network {
-        static let pageSchemes = ["https", "http"]
-        static let socketSchemes = ["wss", "ws"]
         static let externalSchemes = ["https", "http", "itms-apps"]
-        // Ably 固定协议；域名白名单不能改为任意域名放行，更换服务商时还需适配消息协议。
-        static let socketHosts = ["realtime.ably.io", "realtime.ably.com"]
-        static let socketCredentialQueryNames = ["accessToken", "key"]
-        static let socketTokenQueryName = "accessToken"
     }
 
     enum Storage {
@@ -323,15 +285,6 @@ enum AnniversaryMemoir {
         static let productionPurchaseRecordsKey = legacySharedStateKey
         static let testPurchaseRecordsKey = "yalovy.b.purchases.debug"
         static var purchaseRecordsKey: String { Environment.isDebug ? testPurchaseRecordsKey : productionPurchaseRecordsKey }
-        // 旧版入口状态与订单共用一个键，登录 / 退出时可能覆盖订单；现在独立保存两套入口状态。
-        static var stateKey: String { Environment.isDebug ? "yalovy.b.purchases.entry.debug" : "yalovy.b.purchases.entry" }
-        static func entryState(in defaults: UserDefaults = .standard) -> Bool {
-            if let value = defaults.object(forKey: stateKey) as? Bool { return value }
-            // 只兼容旧布尔状态；旧键里的订单 Data 保持原样，不删除、不覆盖。
-            let value = defaults.object(forKey: legacySharedStateKey) as? Bool ?? true
-            defaults.set(value, forKey: stateKey)
-            return value
-        }
         static let pushTokenKey = "yalovy.b.pushToken"
         // 【新项目必核对】【历史数据】设备身份跨环境保持一致，优先使用实际 Bundle ID。
         static let fallbackBundleID = "com.petsshareing.yalovy"
