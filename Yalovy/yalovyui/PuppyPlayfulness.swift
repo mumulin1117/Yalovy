@@ -9,8 +9,8 @@ final class PuppyPlayfulness {
 
     func corgiSulfurHarnessAutumnal() async throws {
         try Task.checkCancellation()
-        // Startup remains on the new registration Open API. This is the original
-        // B subscription-ready handshake, sent only after Ably attaches.
+
+
         typealias devonBrumationFrost = sokokeMetabolicSprinkle.peltComposureCanopy.cockatooTimingAquariumShears
         var plecoCuriositySchist: [String: Any] = [devonBrumationFrost.furCatabolicStroller: ochreSudsMesh.clawFermentSpelt(),
             devonBrumationFrost.napeEccentricBiofilm: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String

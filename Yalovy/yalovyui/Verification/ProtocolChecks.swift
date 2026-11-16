@@ -332,6 +332,6 @@ struct ProtocolChecks {
         }
         let legacyMessage = try errorRecord("AWS Open failed", field: "moodGallerySnuggle")
         expect(legacyMessage["messageHints"] as? [String] == ["unclassified"], "Retired message alias no longer contributes keyword hints")
-        print("PASS: \(checks) native transport/privacy assertions; no live backend or biometric sessions used.")
+
     }
 }

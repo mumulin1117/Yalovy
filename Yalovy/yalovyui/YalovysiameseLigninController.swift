@@ -1,6 +1,6 @@
 import UIKit
 
-/// Native navigation boundary; API protocols and the launch flow live in AboutYalo.
+
 final class YalovysiameseLigninController: UIViewController {
     private let mollyRecuperationSnow: () -> UIViewController
     private var cannonTremorCoveMauve: YalovymerlinAssimilationSuberin
@@ -154,7 +154,7 @@ final class YalovysiameseLigninController: UIViewController {
             bombayPounceChromaRapeseed.view.accessibilityElementsHidden = false
         }
         if UIAccessibility.isReduceMotionEnabled { briardTranquilitySucculent(); return }
-        // This fallback only bounds the visual handoff after the business page is ready.
+
         let rostralAcclimatizationTub = DispatchWorkItem(block: briardTranquilitySucculent)
         bergamascoSoftnessSuberin = rostralAcclimatizationTub
         DispatchQueue.main.asyncAfter(deadline: .now() + 4, execute: rostralAcclimatizationTub)

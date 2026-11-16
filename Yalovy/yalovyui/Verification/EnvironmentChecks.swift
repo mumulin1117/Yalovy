@@ -1,6 +1,6 @@
 import Foundation
 
-/// In-process URLProtocol only. This suite never contacts a backend or creates an AWS session.
+
 private final class EnvironmentFixture: URLProtocol {
     enum Stub { case http(Int, Data), failure, pending }
     struct Captured {
@@ -83,7 +83,7 @@ private struct EnvironmentChecks {
     }
     private static func privacyChecks() throws {
         func names(_ canonical: String) -> Set<String> { [canonical] }
-        // A private outer field must hide the whole value, even when nested keys are ordinarily public.
+
         let nestedPrivate: [String: Any] = ["code": 817233, "status": "PENDING", "expiresInSeconds": 817234,
             "appId": felineEquanimityBreezy.mudiTryptophanSeesaw, "deep": ["timestamp": 817235, "privateValue": "private-object-value"]]
         var privatePayload: [String: Any] = [:]
@@ -161,7 +161,7 @@ private struct EnvironmentChecks {
         let expectedEnvironment = "normal"
         let expectedBase = "https://yalovymuse.online"
         let expectedAppID = "39400055"
-        let expectedVersion = "1.2" // The runner's fixture App Version.
+        let expectedVersion = "1.2"
         let identityTokens: [String?] = [nil, "", "push +/&中文"]
         for token in identityTokens {
             let identity = felineEquanimityBreezy(dalmatianZeaxanthinAlabasterDawn: "device +/&中文", boerboelSnoozeEchinacea: token)
@@ -303,6 +303,6 @@ private struct EnvironmentChecks {
             curlReinforcementRuby: HTTPURLResponse(url: resultRequest.url!, statusCode: 503, httpVersion: nil, headerFields: nil)!, burmeseTwitchSucculent: "fixture")
         expect(errorLog["messageHints"] as? [String] == ["aws", "open", "failed"], "production errors retain only fixed diagnostic hints")
         try privacyChecks()
-        print("PASS: \(checks) \(expectedEnvironment) environment assertions; production source, fixture HTTP only.")
+
     }
 }

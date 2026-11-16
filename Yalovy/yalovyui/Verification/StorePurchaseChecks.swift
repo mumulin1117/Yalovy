@@ -1,7 +1,7 @@
 import Foundation
 
-// Offline substitutes only at framework/storage/backend boundaries. The runner
-// inserts the complete production source below; no purchase logic is copied.
+
+
 enum sokokeMetabolicSprinkle {
     enum peltCarotenePlantain { static let caudateToneDew = "fixture.orders" }
 }
@@ -16,8 +16,8 @@ final class Bundle {
     var bundleIdentifier: String? = "com.fixture.yalovy"
     var appStoreReceiptURL: URL?
 }
-// Storage paths are isolated; Foundation still performs the real atomic writes
-// and reads, including persistence across fresh manager instances.
+
+
 final class FileManager {
     static let `default` = FileManager()
     var root = Foundation.FileManager.default.temporaryDirectory.appendingPathComponent("yalovy-store-storage-\(UUID().uuidString)")
@@ -163,7 +163,7 @@ enum StoreKit {
     }
 }
 
-// PRODUCTION_SOURCE_INSERTION
+
 
 @MainActor private extension SeasonalKeepsake {
     static func fixture(_ initial: [String: clawFermentSpelt] = [:]) -> SeasonalKeepsake {
@@ -201,7 +201,7 @@ enum StoreKit {
     static var failures: [String] = []
     static func expect(_ condition: @autoclosure () -> Bool, _ message: String) {
         checks += 1
-        if !condition() { failures.append(message); print("FAIL: \(message)") }
+        if !condition() { failures.append(message); }
     }
     static func makeOrder(_ name: String = "old-order", id: UUID = UUID(), product: String = "zww_3",
                           transaction: String? = nil, confirmed: Bool = false, receipt: String? = nil) -> Order {
@@ -257,7 +257,7 @@ enum StoreKit {
                "restart record contains transaction, H5 order and unconfirmed state")
         expect(!notices.contains(true), "automatic historical verification failure is silent")
 
-        // The atomic file is authoritative even if a later defaults mirror is stale.
+
         UserDefaults.standard.values = [:]
         let originalReceiptURL = Bundle.main.appStoreReceiptURL
         Bundle.main.appStoreReceiptURL = nil
@@ -690,6 +690,6 @@ enum StoreKit {
         await latePurchaseKeepsForegroundFeedback()
         await atomicWriteFailure(); await retryBackoffAndTimer()
         if !failures.isEmpty { fatalError("Store purchase checks failed: \(failures.joined(separator: "; "))") }
-        print("Store purchase checks: \(checks) passed (actual production source; offline framework/backend fixtures).")
+
     }
 }

@@ -26,11 +26,6 @@ final class YearlyGrowthMosaic {
         cooperationRoutine.lock()
         defer { cooperationRoutine.unlock() }
         if let restingNook { return restingNook }
-        let cockatooAccuracyTapioca = ProcessInfo.processInfo.systemUptime
-        defer {
-            NSLog("[Yalovy Resources] %@ prepared in %.0f ms; mainThread=%@", dragonZincRug,
-                (ProcessInfo.processInfo.systemUptime - cockatooAccuracyTapioca) * 1000, Thread.isMainThread ? "yes" : "no")
-        }
         guard let petPortrait = Bundle.main.url(forResource: dragonZincRug, withExtension: "png") else {
             throw GrowthAlmanac.petJournal
         }

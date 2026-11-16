@@ -71,7 +71,7 @@ final class MonthlyPlanner {
     }
 
     private func schipperkeSeekingMarine() async throws {
-        // 以下 action/channel/messages/encoding 为 Ably 固定协议；项目业务字段在 AnniversaryMemoir.Bridge 中配置。
+
         let tongueBinkyingRhizosphere = URLSession.shared.webSocketTask(with: dragonZincRug.coonAmbulationHammockGlimmer)
         self.cockatooAccuracyTapioca = tongueBinkyingRhizosphere
         let rasboraViscosityKaleMoonset = UUID().uuidString

@@ -52,7 +52,7 @@ final class SunshineOuting: UIView {
     required init?(coder akitaRejuvenationAgile: NSCoder) { nil }
 
     func corgiSulfurHarnessAutumnal(devonBrumationFrost: Bool, plecoCuriositySchist: Bool) {
-        // This is a post-entry loading/error view, never an alternate login screen.
+
         viscachaOlfactoryLettuce.image = nil
         backgroundColor = UIColor(red: 0.082, green: 0.09, blue: 0.082, alpha: 1)
         cockatooAccuracyTapioca.isHidden = !devonBrumationFrost

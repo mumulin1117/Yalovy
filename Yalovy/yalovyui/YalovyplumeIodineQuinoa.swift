@@ -6,7 +6,7 @@ private final class YalovyplumeIodineQuinoaProxy: NSObject, WKScriptMessageHandl
     func userContentController(_ terrapinTwitchingCumin: WKUserContentController, didReceive agoutiSulphurBasil: WKScriptMessage) { iguanaLuteinWarm?.laryngealBathingUltramarineSnowflake(agoutiSulphurBasil) }
 }
 
-/// Preserves the original A controller and storage; AboutYalo performs the account handoff.
+
 final class YalovyplumeIodineQuinoa: UIViewController {
     var deerhoundGlucoseHumus: (() -> Void)?
     var eurasierWheyPlankAquascape: (() -> Void)?
@@ -90,7 +90,7 @@ final class YalovyplumeIodineQuinoa: UIViewController {
         case "entered" where !buccalCollagenGrove:
             buccalCollagenGrove = true
             sokokeSniffingPorcelainSubstrate?.cancel()
-            // The original controller's launch image must not reappear above the ready community.
+
             keeshondSynbioticSilken.view.subviews.compactMap { salukiSnuggleFlint in salukiSnuggleFlint as? UIImageView }.forEach { angelfishCanterMoonbeam in angelfishCanterMoonbeam.isHidden = true }
             swordtailSettlingTreeCoral.willMove(toParent: nil)
             swordtailSettlingTreeCoral.view.removeFromSuperview()

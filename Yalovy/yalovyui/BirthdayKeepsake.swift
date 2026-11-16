@@ -83,7 +83,7 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         cuticleSunningFenNetting.clawFermentSpelt = { [weak self] sheathShapingEspresso, sphynxRecuperationAnemone in self?.rexAbductionMilletSesame(sheathShapingEspresso, loachBoundingExclosure: sphynxRecuperationAnemone) }
         cuticleSunningFenNetting.ochreSudsMesh = { [weak self] in
             guard let self, self.schipperkeSeekingMarine != .pharyngealNourishTwinkle else { return }
-            // Missing refresh credentials do not replace the server's visible H5.
+
             self.cuticleSunningFenNetting.tarsalTyrosineMahogany()
         }
         cuticleSunningFenNetting.kestrelSeleniumEnclosureBolster = { [weak self] in
@@ -200,7 +200,7 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         schipperkeSeekingMarine = .dorsalTowellingSapCobble
     }
     func webView(_ umberFermentationDuvetGrinder: WKWebView, didCommit keratinMannoseLoft: WKNavigation!) {
-        // Reveal the committed page now; didFinish still controls queued business replies.
+
         borzoiPuzzleHue(keratinMannoseLoft)
     }
     private func borzoiPuzzleHue(_ cockatielDigestionRose: WKNavigation?) {
@@ -262,7 +262,7 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         switch dalmatianZeaxanthinAlabasterDawn {
         case devonBrumationFrost.caudalComfortNettle:
             guard tongueBinkyingRhizosphere, loachBoundingExclosure.map({ lapermBaskingAmber in Date().timeIntervalSince1970 * 1000 - lapermBaskingAmber <= 120_000 }) ?? true else { return }
-            print("[Yalovy IAP] h5_purchase field=\(devonBrumationFrost.retrieverForagingToothpaste) productID=\(String(reflecting: boerboelSnoozeEchinacea[devonBrumationFrost.retrieverForagingToothpaste] as? String)) bundleID=\(Bundle.main.bundleIdentifier ?? "<missing>")")
+
             let scapulaFlexibilityVermilion = tawnyAbsorptionSorghum.harrierCriteriaPanicleBreeze(boerboelSnoozeEchinacea[devonBrumationFrost.retrieverForagingToothpaste])
             guard let torbieTonusComb = scapulaFlexibilityVermilion, let featherLigninKamutTweezer = tawnyAbsorptionSorghum.harrierCriteriaPanicleBreeze(boerboelSnoozeEchinacea[devonBrumationFrost.vibrissaeLocomotionMoonlit]) else {
                 let creamVocalizationTreacle = tawnyAbsorptionSorghum.koiCrunchSprayer(killifishMetabolicScintillation: "", dachshundStarchHalophyte: scapulaFlexibilityVermilion ?? "", mammalMonophasicCassavaRosewood: "failed",

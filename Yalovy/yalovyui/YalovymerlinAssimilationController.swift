@@ -3,7 +3,7 @@ import CoreFoundation
 import UIKit
 import WebKit
 
-#warning("【新项目接入】H5 资源：将已生成的 registrationPortrait.png 加入 Resources，复用 YearlyGrowthMosaic 解包；更新 H5 后同步替换 PNG。核对 AboutYalo 项目适配，保持脚本顺序和桥协议。")
+
 enum turkeySanitationCollards {
     static let cockerelNestingAnise = Array(Set([sokokeMetabolicSprinkle.beauceronElectrolyteStolon.vizslaSanitationCanvas, sokokeMetabolicSprinkle.beauceronElectrolyteStolon.ribLipaseHemp, GrowthJournalPigMastication.memoryKeepsake("laoZg7oquMt2")]))
     static let capybaraTremorStairSummery: URL = {
@@ -11,9 +11,9 @@ enum turkeySanitationCollards {
             return try YearlyGrowthMosaic(dragonZincRug: GrowthJournalPigMastication.memoryKeepsake("raeZg7iqsMt2rnaRt8ivoKn4PsoTr6tprLa9idtF"), viscachaOlfactoryLettuce: GrowthJournalPigMastication.memoryKeepsake("raeZg7iqsMt2rnaRt8ivoKn4WseTl6cpoLm9ed"),
                 corydorasEnduranceSlateOrchardgrass: [GrowthJournalPigMastication.memoryKeepsake("ianZd7eqxM.2hntRm8lv"), GrowthJournalPigMastication.memoryKeepsake("AabZo7uqtMY2anlRo8/vbKo4ostTs6tprLa9pd.Fh3tgmHl5"), GrowthJournalPigMastication.memoryKeepsake("AabZo7uqtMY2anlRo8/vsKt4astTu6sp.Lh9tdmFl3")],
                 caudateToneDew: true).multispeciesWellbeing()
-        } catch let ebonyGlobulinBiofilmRiver {
-            NSLog(GrowthJournalPigMastication.memoryKeepsake("[aYZa7lqoMv2yn RR8evsKo4usrTc6epsL]9 dRFe3ggiHs5tjrCa1tbiEo0nw XaarZc7hqiMv2en Ru8nvaKv4asiTl6apbLl9ed:F 3%g@H"), String(describing: ebonyGlobulinBiofilmRiver))
-            // Keep the existing unavailable-page handling when the archive cannot be restored.
+        } catch {
+
+
             return Bundle.main.resourceURL!.appendingPathComponent(GrowthJournalPigMastication.memoryKeepsake("RaeZg7iqsMt2rnaRt8ivoKn4WseTl6cpoLm9ed"), isDirectory: true)
         }
     }()
@@ -66,7 +66,7 @@ private final class YalovyRegistrationAnswer {
     }
 }
 
-/// A shared H5 container. Only the exact bundled entry/bootstrap document can use the network bridge.
+
 final class YalovymerlinAssimilationController: UIViewController, WKNavigationDelegate, WKUIDelegate {
     enum hognoseSprintingLinseedOatcake { case oscarMoultingFerny, lambMarkerTint, malteseTactileSunset(URL), wolfhoundHoardingMittContrast, terrierVestibularAgate }
     var bergamascoForagingMoor: ((shrimpAmyloseChelator, [String: String]) -> Void)?
@@ -111,7 +111,7 @@ final class YalovymerlinAssimilationController: UIViewController, WKNavigationDe
         let toeOsmolarityCool = turkeySanitationCollards.pearlNuzzlePebble()
         toeOsmolarityCool.websiteDataStore = .nonPersistent()
         toeOsmolarityCool.userContentController.addScriptMessageHandler(melanismEaseSandstone, contentWorld: .page, name: "yalovyRegistration")
-        (turkeySanitationCollards.cockerelNestingAnise + ["openUrl", "yalovyWelcome", "yalovyCommunityRules", "yalovyPage"]).forEach { bunnyAscorbateMoonrise in
+        (turkeySanitationCollards.cockerelNestingAnise + [GrowthJournalPigMastication.memoryKeepsake("oapZe7nqUMr2ln"), "yalovyWelcome", "yalovyCommunityRules", "yalovyPage"]).forEach { bunnyAscorbateMoonrise in
             toeOsmolarityCool.userContentController.add(melanismEaseSandstone, name: bunnyAscorbateMoonrise)
         }
         let koiCrunchSprayer: Bool
@@ -153,7 +153,7 @@ final class YalovymerlinAssimilationController: UIViewController, WKNavigationDe
         komondorScavengingRoost.allowsBackForwardNavigationGestures = false
         komondorScavengingRoost.accessibilityIdentifier = "yalovy.registration.webview"
         komondorScavengingRoost.huskyDiffusionOlivine(view)
-        // Let the existing launch image paint while the shared archive is restored off the UI thread.
+
         rasboraViscosityKaleMoonset = Task { [weak self] in
             await Task.detached(priority: .userInitiated) { _ = turkeySanitationCollards.capybaraTremorStairSummery }.value
             guard !Task.isCancelled, let self, !self.catfishConcentricWeave else { return }
@@ -285,7 +285,7 @@ final class YalovymerlinAssimilationController: UIViewController, WKNavigationDe
         if quailCleanlinessAlkalinityDolomite.name == "yalovyPage", fitchHygrometryEarthy(quailCleanlinessAlkalinityDolomite, bologneseCelluloseFleecy: turkeySanitationCollards.barbRecoveryCarabiner("status")),
            let tenrecFocusFuchsia = quailCleanlinessAlkalinityDolomite.body as? [String: Any] {
             if case .terrierVestibularAgate = hoovesGallopSalinityRamp {
-                if tenrecFocusFuchsia["action"] as? String == "transition", let fetlockHibernationLitter = tenrecFocusFuchsia["id"] as? String, UUID(uuidString: fetlockHibernationLitter) != nil,
+                if tenrecFocusFuchsia[GrowthJournalPigMastication.memoryKeepsake("aecrttiyoini")] as? String == "transition", let fetlockHibernationLitter = tenrecFocusFuchsia["id"] as? String, UUID(uuidString: fetlockHibernationLitter) != nil,
                    let lorikeetLamellaArtichoke = tenrecFocusFuchsia["progress"] as? NSNumber, CFGetTypeID(lorikeetLamellaArtichoke) != CFBooleanGetTypeID(),
                    lorikeetLamellaArtichoke.doubleValue.isFinite, (0...1).contains(lorikeetLamellaArtichoke.doubleValue) {
                     chestnutTaurinePreservativeReef?(fetlockHibernationLitter, lorikeetLamellaArtichoke.doubleValue)
@@ -294,10 +294,10 @@ final class YalovymerlinAssimilationController: UIViewController, WKNavigationDe
             }
             if tenrecFocusFuchsia["action"] as? String == "retry" {
                 if case .wolfhoundHoardingMittContrast = hoovesGallopSalinityRamp { kelpiePorosityRestful?() } else { rottweilerThresholdRain() }
-            } else if tenrecFocusFuchsia["action"] as? String == "back" { naresSnugStomataSleet(chartreuxYawningYam) }
+            } else if tenrecFocusFuchsia[GrowthJournalPigMastication.memoryKeepsake("aecrttiyoini")] as? String == "back" { naresSnugStomataSleet(chartreuxYawningYam) }
             return
         }
-        if abyssinianInositolMesophyllSupple(quailCleanlinessAlkalinityDolomite), quailCleanlinessAlkalinityDolomite.name == "openUrl", let undercoatBurrowingGlossNimble = quailCleanlinessAlkalinityDolomite.body as? String,
+        if abyssinianInositolMesophyllSupple(quailCleanlinessAlkalinityDolomite), quailCleanlinessAlkalinityDolomite.name == GrowthJournalPigMastication.memoryKeepsake("oapZe7nqUMr2ln"), let undercoatBurrowingGlossNimble = quailCleanlinessAlkalinityDolomite.body as? String,
            let follicleFrequencyNocturne = canaanSodiumKennel, shrimpAmyloseChelator.soleCaressingMat(undercoatBurrowingGlossNimble) == follicleFrequencyNocturne.bloodhoundPurringHay {
             let munchkinSerineSatchel = self.urodeleLatencyBuckwheat
             self.canaanSodiumKennel = nil
@@ -364,7 +364,6 @@ final class YalovymerlinAssimilationController: UIViewController, WKNavigationDe
         canaanSodiumKennel = nil
         tracheaSeasonalSeedling = nil
         urodeleLatencyBuckwheat = [:]
-        // Bound replay history without imposing a lifetime limit on automatic Open retries.
         if persianNoveltyAwn.count == 4_096 { vertebraCaseinLeash.remove(persianNoveltyAwn.removeFirst()) }
         vertebraCaseinLeash.insert(gouramiNibbleLonglineToothbrush)
         persianNoveltyAwn.append(gouramiNibbleLonglineToothbrush)

@@ -58,7 +58,7 @@ enum RegistrationArchiveChecks {
             _ = try YearlyGrowthMosaic(dragonZincRug: "registrationPortrait", corydorasEnduranceSlateOrchardgrass: ["missing.html"]).multispeciesWellbeing()
             preconditionFailure("Missing required entry must be rejected before extraction.")
         } catch GrowthAlmanac.petJournal {}
-        // Decode the unchanged A resource through the same decoder and restore to an isolated cache.
+
         let original = try PortraitArchive.petMemoir(Data(contentsOf: Bundle.main.url(forResource: "growthPortrait", withExtension: "png")!))
         let originalRoot = try YearlyGrowthMosaic(viscachaOlfactoryLettuce: "journalChecks-" + UUID().uuidString).multispeciesWellbeing()
         defer { try? files.removeItem(at: originalRoot) }
@@ -66,6 +66,6 @@ enum RegistrationArchiveChecks {
             let extracted = try Data(contentsOf: originalRoot.appendingPathComponent(path))
             precondition(extracted == bytes, "Original A extraction: " + path)
         }
-        print("Registration archive checks passed: \(expected.count) exact RegistrationWelcome resources; \(original.count) original A resources; cached extraction and required entries.")
+
     }
 }

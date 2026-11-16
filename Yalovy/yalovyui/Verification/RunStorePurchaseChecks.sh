@@ -12,11 +12,12 @@ from pathlib import Path
 import sys
 source, output = map(Path, sys.argv[1:])
 fixture = source.joinpath('Verification/StorePurchaseChecks.swift').read_text()
-before, after = fixture.split('// PRODUCTION_SOURCE_INSERTION', 1)
+anchor = '@MainActor private extension SeasonalKeepsake {'
+before, after = fixture.split(anchor, 1)
 production = source.joinpath('SeasonalKeepsake.swift').read_text()
 assert production.count('import StoreKit') == 1
 output.joinpath('StorePurchaseChecks.swift').write_text(
-    before + production.replace('import StoreKit', '').replace('import UIKit', '') + after)
+    before + production.replace('import StoreKit', '').replace('import UIKit', '') + anchor + after)
 PY
 swiftc -swift-version 5 -parse-as-library "$audit_dir/StorePurchaseChecks.swift" -o "$audit_dir/StorePurchaseChecks"
 python3 - "$audit_dir" <<'PY'
