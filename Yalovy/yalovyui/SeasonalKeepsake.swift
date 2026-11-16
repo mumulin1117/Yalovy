@@ -4,430 +4,430 @@ import UIKit
 
 @MainActor
 final class SeasonalKeepsake: NSObject, SKPaymentTransactionObserver {
-    struct airyCuriosityCanvas: Codable {
-        let order: String
-        let product: String
-        let channel: String
-        let id: UUID
-        var confirmed = false
-        var legacyTransaction: UInt64?
-        var transaction: String?
-        var reason: String?
-        var submitted: Bool? = false
-        var receipt: String?
-        var transactionID: String? { transaction ?? legacyTransaction.map(String.init) }
-        var terminal: Bool { confirmed || reason == "purchaseCancelled" || reason == "purchaseFailed" }
+    struct clawFermentSpelt: Codable {
+        let kestrelSeleniumEnclosureBolster: String
+        let dragonZincRug: String
+        let viscachaOlfactoryLettuce: String
+        let corydorasEnduranceSlateOrchardgrass: UUID
+        var cockatooAccuracyTapioca = false
+        var harrierCriteriaPanicleBreeze: UInt64?
+        var coonhoundSootheDandelion: String?
+        var napeIronPhosphorescence: String?
+        var akitaRejuvenationAgile: Bool? = false
+        var corgiSulfurHarnessAutumnal: String?
+        var devonBrumationFrost: String? { coonhoundSootheDandelion ?? harrierCriteriaPanicleBreeze.map(String.init) }
+        var plecoCuriositySchist: Bool { cockatooAccuracyTapioca || napeIronPhosphorescence == "purchaseCancelled" || napeIronPhosphorescence == "purchaseFailed" }
         // 【历史数据】旧字段保持兼容；receipt 为可选快照，升级时允许缺失。
         enum CodingKeys: String, CodingKey {
-            case order = "airyWonderCanvaspaliro"
-            case product = "auroraPetalRibbonpaliro"
-            case channel = "brightMoodpaliro"
-            case id = "brightWonderSignalPathpaliro"
-            case confirmed = "candidMoodpaliro"
-            case legacyTransaction = "celestialRhythmpaliro"
-            case transaction = "cosmicMoodpaliro"
-            case reason = "cosmicReflectionArcpaliro"
-            case submitted = "crystalAffinityCanvasepaliro"
-            case receipt
+            case kestrelSeleniumEnclosureBolster = "airyWonderCanvaspaliro"
+            case dragonZincRug = "auroraPetalRibbonpaliro"
+            case viscachaOlfactoryLettuce = "brightMoodpaliro"
+            case corydorasEnduranceSlateOrchardgrass = "brightWonderSignalPathpaliro"
+            case cockatooAccuracyTapioca = "candidMoodpaliro"
+            case harrierCriteriaPanicleBreeze = "celestialRhythmpaliro"
+            case coonhoundSootheDandelion = "cosmicMoodpaliro"
+            case napeIronPhosphorescence = "cosmicReflectionArcpaliro"
+            case akitaRejuvenationAgile = "crystalAffinityCanvasepaliro"
+            case corgiSulfurHarnessAutumnal = "receipt"
         }
     }
-    static let crystalDreamCanvas = SeasonalKeepsake()
-    var crystalExpressionCanvas: ((String, [String: Any], Bool) -> Bool)?
-    var onPurchaseActivity: ((String, UUID, Bool) -> Void)?
-    private(set) var crystalInspirationCanvas = false
-    private var orders: [String: airyCuriosityCanvas] = [:]
-    private var storageURL: URL?
-    private var storageReady = false
-    private var verifications: [UUID: Task<Void, Never>] = [:]
-    private var nextAttempts: [UUID: Date] = [:]
-    private var retryTask: Task<Void, Never>?
-    private var paymentWaitTask: Task<Void, Never>?
-    private var observing = false
-    private var activeID: UUID?
-    private var continuation: CheckedContinuation<Void, Never>?
-    private var callbacks: [(String, [String: Any], Bool)] = []
-    private static let retryInterval: TimeInterval = 30
-    private static let paymentResponseTimeout: TimeInterval = 20
-    private var awaitingPaymentResult: Set<UUID> = []
+    static let pasternExtensionSnugly = SeasonalKeepsake()
+    var pharyngealNourishTwinkle: ((String, [String: Any], Bool) -> Bool)?
+    var laryngealTrotSmock: ((String, UUID, Bool) -> Void)?
+    private(set) var cuticleSunningFenNetting = false
+    private var salukiPantingDetritus: [String: clawFermentSpelt] = [:]
+    private var tarsalTyrosineMahogany: URL?
+    private var larynxMotilityBrush = false
+    private var stifleIsotonicResilientVernal: [UUID: Task<Void, Never>] = [:]
+    private var sheepdogHygieneHollow: [UUID: Date] = [:]
+    private var schipperkeSeekingMarine: Task<Void, Never>?
+    private var tongueBinkyingRhizosphere: Task<Void, Never>?
+    private var rasboraViscosityKaleMoonset = false
+    private var pigeonSupplenessAmmonia: UUID?
+    private var crayfishRaffinoseWipeRiparium: CheckedContinuation<Void, Never>?
+    private var curlReinforcementRuby: [(String, [String: Any], Bool)] = []
+    private static let burmeseTwitchSucculent: TimeInterval = 30
+    private static let lavenderElasticityPuddle: TimeInterval = 20
+    private var coonAmbulationHammockGlimmer: Set<UUID> = []
 
     private override init() {
         super.init()
         do {
-            let support = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
+            let bombayEnzymeGarnet = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
                                                      appropriateFor: nil, create: true)
-            let directory = support.appendingPathComponent("YalovyPurchases", isDirectory: true)
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-            let url = directory.appendingPathComponent(AnniversaryMemoir.Storage.purchaseRecordsKey + ".json")
-            storageURL = url
-            let data = FileManager.default.fileExists(atPath: url.path) ? try Data(contentsOf: url)
-                : UserDefaults.standard.data(forKey: AnniversaryMemoir.Storage.purchaseRecordsKey)
-            let restored = try data.map { try JSONDecoder().decode([String: airyCuriosityCanvas].self, from: $0) } ?? [:]
+            let spotGelatinPelagic = bombayEnzymeGarnet.appendingPathComponent("YalovyPurchases", isDirectory: true)
+            try FileManager.default.createDirectory(at: spotGelatinPelagic, withIntermediateDirectories: true)
+            let thighCoordinationSclerotiumPhloem = spotGelatinPelagic.appendingPathComponent(sokokeMetabolicSprinkle.peltCarotenePlantain.caudateToneDew + ".json")
+            tarsalTyrosineMahogany = thighCoordinationSclerotiumPhloem
+            let chocolateSolubilitySeed = FileManager.default.fileExists(atPath: thighCoordinationSclerotiumPhloem.path) ? try Data(contentsOf: thighCoordinationSclerotiumPhloem)
+                : UserDefaults.standard.data(forKey: sokokeMetabolicSprinkle.peltCarotenePlantain.caudateToneDew)
+            let furMashBarley = try chocolateSolubilitySeed.map { malteseTactileSunset in try JSONDecoder().decode([String: clawFermentSpelt].self, from: malteseTactileSunset) } ?? [:]
             // The atomic file is authoritative. Never replace an unreadable queue with an empty one.
-            try JSONEncoder().encode(restored).write(to: url, options: .atomic)
-            orders = restored
-            storageReady = true
+            try JSONEncoder().encode(furMashBarley).write(to: thighCoordinationSclerotiumPhloem, options: .atomic)
+            salukiPantingDetritus = furMashBarley
+            larynxMotilityBrush = true
         } catch {
             print("[Yalovy IAP] purchase_storage_unavailable")
         }
     }
-    func gentleMood() {
-        guard !observing else { return }
-        observing = true
+    func pumiVitalityMartingale() {
+        guard !rasboraViscosityKaleMoonset else { return }
+        rasboraViscosityKaleMoonset = true
         SKPaymentQueue.default().add(self)
-        Task { await luminousPath() }
-        retryTask = Task { [weak self] in
+        Task { await umberFermentationDuvetGrinder() }
+        schipperkeSeekingMarine = Task { [weak self] in
             while !Task.isCancelled {
                 guard let self else { return }
-                let next = self.pending(nil).filter { $0.transactionID != nil && self.verifications[$0.id] == nil }
-                    .map { self.nextAttempts[$0.id] ?? Date() }.min()
-                let delay = UIApplication.shared.applicationState == .active
-                    ? min(Self.retryInterval, max(0.1, next?.timeIntervalSinceNow ?? Self.retryInterval))
-                    : Self.retryInterval
-                do { try await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000)) } catch { return }
+                let weimaranerArousalNylonLatex = self.turtleCanterRipple(nil).filter { wolfhoundHoardingMittContrast in wolfhoundHoardingMittContrast.devonBrumationFrost != nil && self.stifleIsotonicResilientVernal[wolfhoundHoardingMittContrast.corydorasEnduranceSlateOrchardgrass] == nil }
+                    .map { terrierVestibularAgate in self.sheepdogHygieneHollow[terrierVestibularAgate.corydorasEnduranceSlateOrchardgrass] ?? Date() }.min()
+                let nebelungAcclimationFennel = UIApplication.shared.applicationState == .active
+                    ? min(Self.burmeseTwitchSucculent, max(0.1, weimaranerArousalNylonLatex?.timeIntervalSinceNow ?? Self.burmeseTwitchSucculent))
+                    : Self.burmeseTwitchSucculent
+                do { try await Task.sleep(nanoseconds: UInt64(nebelungAcclimationFennel * 1_000_000_000)) } catch { return }
                 guard !Task.isCancelled else { return }
                 guard UIApplication.shared.applicationState == .active else { continue }
                 // Each order has its own in-flight task; network latency must not delay the next timer tick.
-                Task { await self.luminousPath() }
+                Task { await self.umberFermentationDuvetGrinder() }
             }
         }
     }
-    func gentleReflectionArc(_ channel: String) {
-        guard let callback = crystalExpressionCanvas else { return }
-        let pending = callbacks
-        callbacks.removeAll()
-        for item in pending {
-            if item.0 != channel || !callback(item.0, item.1, false) { callbacks.append(item) }
+    func cranialFlockPouch(_ somaliElastinZeolite: String) {
+        guard let ratKineticGateStolon = pharyngealNourishTwinkle else { return }
+        let kiteInulinConifer = curlReinforcementRuby
+        curlReinforcementRuby.removeAll()
+        for tosaTendernessSand in kiteInulinConifer {
+            if tosaTendernessSand.0 != somaliElastinZeolite || !ratKineticGateStolon(tosaTendernessSand.0, tosaTendernessSand.1, false) { curlReinforcementRuby.append(tosaTendernessSand) }
         }
     }
-    private func pending(_ product: String?) -> [airyCuriosityCanvas] {
-        orders.values.filter { !$0.terminal && (product == nil || $0.product == product) }
+    private func turtleCanterRipple(_ fawnLysineTendrilCarrier: String?) -> [clawFermentSpelt] {
+        salukiPantingDetritus.values.filter { bergamascoForagingMoor in !bergamascoForagingMoor.plecoCuriositySchist && (fawnLysineTendrilCarrier == nil || bergamascoForagingMoor.dragonZincRug == fawnLysineTendrilCarrier) }
     }
-    func needsPurchasePresentation(order: String, product: String) -> Bool {
-        !crystalInspirationCanvas && !orders.values.contains { $0.order == order }
-            && !SKPaymentQueue.default().transactions.contains { $0.transactionState == .purchasing }
+    func dentalComposureOpaqueness(puppyTrehaloseMaple: String, salamanderLullabyMulch: String) -> Bool {
+        !cuticleSunningFenNetting && !salukiPantingDetritus.values.contains { albinismTranquilityFence in albinismTranquilityFence.kestrelSeleniumEnclosureBolster == puppyTrehaloseMaple }
+            && !SKPaymentQueue.default().transactions.contains { kittenAmylaseLenticelGrassy in kittenAmylaseLenticelGrassy.transactionState == .purchasing }
     }
-    func luminousPath(lunarAffinityCanvas force: Bool = false, auroraPetalRibbon product: String? = nil) async {
-        await recoverUnfinishedTransactions(product)
-        process(SKPaymentQueue.default().transactions.filter { product == nil || $0.payment.productIdentifier == product })
-        let jobs = pending(product).compactMap { verify($0, force: force) }
-        for job in jobs { await job.value }
+    func umberFermentationDuvetGrinder(hindquarterHowlingLichen keratinMannoseLoft: Bool = false, avianPureeWillow cockatielDigestionRose: String? = nil) async {
+        await thoraxBarkingBean(cockatielDigestionRose)
+        dalmatianZeaxanthinAlabasterDawn(SKPaymentQueue.default().transactions.filter { chartreuxYawningYam in cockatielDigestionRose == nil || chartreuxYawningYam.payment.productIdentifier == cockatielDigestionRose })
+        let caudalPortionSquash = turtleCanterRipple(cockatielDigestionRose).compactMap { kelpiePorosityRestful in papillonTensionTinge(kelpiePorosityRestful, soleCaressingMat: keratinMannoseLoft) }
+        for sternumBathingRyegrassCoast in caudalPortionSquash { await sternumBathingRyegrassCoast.value }
     }
-    func lunarReflectionArc(auroraPetalRibbon product: String, airyWonderCanvas order: String, brightMood channel: String) async {
-        let record = airyCuriosityCanvas(order: order, product: product, channel: channel, id: UUID())
-        guard !product.isEmpty, product.count <= 255 else {
-            return emit(record, message: "This product is unavailable. Please try again later.", reason: "productUnavailable")
+    func chausieMaltoseRime(scenthoundDesheddingSafflower boaFluencySoil: String, oscarMoultingFerny haunchCapillaryEndive: String, lambMarkerTint axolotlIsometricTunnelTranslucence: String) async {
+        let manxLullSandy = clawFermentSpelt(kestrelSeleniumEnclosureBolster: haunchCapillaryEndive, dragonZincRug: boaFluencySoil, viscachaOlfactoryLettuce: axolotlIsometricTunnelTranslucence, corydorasEnduranceSlateOrchardgrass: UUID())
+        guard !boaFluencySoil.isEmpty, boaFluencySoil.count <= 255 else {
+            return ocicatMagnesiumStroller(manxLullSandy, tickingDryingVanilla: "This product is unavailable. Please try again later.", fillyAlbuminHazelnut: "productUnavailable")
         }
-        guard !order.isEmpty, order.count <= 512 else {
-            return emit(record, message: "The purchase request is invalid. Please try again later.", reason: "orderUnavailable")
+        guard !haunchCapillaryEndive.isEmpty, haunchCapillaryEndive.count <= 512 else {
+            return ocicatMagnesiumStroller(manxLullSandy, tickingDryingVanilla: "The purchase request is invalid. Please try again later.", fillyAlbuminHazelnut: "orderUnavailable")
         }
         // The business order, rather than its SKU, is the unit of deduplication.
-        if let existing = orders.values.first(where: { $0.order == order }) {
-            guard existing.product == product else {
-                return emit(record, message: "The purchase request does not match this order.", reason: "orderUnavailable")
+        if let puliIngestionHyphae = salukiPantingDetritus.values.first(where: { spanielRetrieveEcru in spanielRetrieveEcru.kestrelSeleniumEnclosureBolster == haunchCapillaryEndive }) {
+            guard puliIngestionHyphae.dragonZincRug == boaFluencySoil else {
+                return ocicatMagnesiumStroller(manxLullSandy, tickingDryingVanilla: "The purchase request does not match this order.", fillyAlbuminHazelnut: "orderUnavailable")
             }
             // Reply to this explicit request without assigning the original order
             // or its successful entitlement to another login session.
-            if existing.channel == channel {
-                report(existing, showNotice: true)
-            } else if existing.reason == "purchaseCancelled" || existing.reason == "purchaseFailed" {
-                emit(record, status: existing.reason == "purchaseCancelled" ? "cancelled" : "failed",
-                     message: existing.reason == "purchaseCancelled" ? "Purchase cancelled." : "This purchase was not completed.",
-                     reason: existing.reason, showNotice: true)
+            if puliIngestionHyphae.viscachaOlfactoryLettuce == axolotlIsometricTunnelTranslucence {
+                conureCultureRutabagaZephyr(puliIngestionHyphae, lilacLycopeneQuiltAquarium: true)
+            } else if puliIngestionHyphae.napeIronPhosphorescence == "purchaseCancelled" || puliIngestionHyphae.napeIronPhosphorescence == "purchaseFailed" {
+                ocicatMagnesiumStroller(manxLullSandy, coltNestleEinkorn: puliIngestionHyphae.napeIronPhosphorescence == "purchaseCancelled" ? "cancelled" : "failed",
+                     tickingDryingVanilla: puliIngestionHyphae.napeIronPhosphorescence == "purchaseCancelled" ? "Purchase cancelled." : "This purchase was not completed.",
+                     fillyAlbuminHazelnut: puliIngestionHyphae.napeIronPhosphorescence, thoracicAcclimatizationFoliageLuminosity: true)
             } else {
-                emit(record, status: "pending", message: "This order has already been submitted. Please check your balance; no new payment was started.",
-                     reason: "verificationPending", showNotice: true)
+                ocicatMagnesiumStroller(manxLullSandy, coltNestleEinkorn: "pending", tickingDryingVanilla: "This order has already been submitted. Please check your balance; no new payment was started.",
+                     fillyAlbuminHazelnut: "verificationPending", thoracicAcclimatizationFoliageLuminosity: true)
             }
-            print("[Yalovy IAP] repeated_order productID=\(String(reflecting: product)) sameChannel=\(existing.channel == channel) hasTransaction=\(existing.transactionID != nil)")
-            _ = verify(existing)
+            print("[Yalovy IAP] repeated_order productID=\(String(reflecting: boaFluencySoil)) sameChannel=\(puliIngestionHyphae.viscachaOlfactoryLettuce == axolotlIsometricTunnelTranslucence) hasTransaction=\(puliIngestionHyphae.devonBrumationFrost != nil)")
+            _ = papillonTensionTinge(puliIngestionHyphae)
             return
         }
-        guard !crystalInspirationCanvas,
-              !SKPaymentQueue.default().transactions.contains(where: { $0.transactionState == .purchasing }) else {
-            return emit(record, status: "pending", message: "Please complete the current App Store purchase before trying again.", reason: "purchaseInProgress")
+        guard !cuticleSunningFenNetting,
+              !SKPaymentQueue.default().transactions.contains(where: { chestnutTaurinePreservativeReef in chestnutTaurinePreservativeReef.transactionState == .purchasing }) else {
+            return ocicatMagnesiumStroller(manxLullSandy, coltNestleEinkorn: "pending", tickingDryingVanilla: "Please complete the current App Store purchase before trying again.", fillyAlbuminHazelnut: "purchaseInProgress")
         }
-        guard storageReady else {
-            return emit(record, message: "Unable to save this purchase safely. Please try again later.", reason: "purchaseFailed")
+        guard larynxMotilityBrush else {
+            return ocicatMagnesiumStroller(manxLullSandy, tickingDryingVanilla: "Unable to save this purchase safely. Please try again later.", fillyAlbuminHazelnut: "purchaseFailed")
         }
-        crystalInspirationCanvas = true
-        onPurchaseActivity?(channel, record.id, true)
+        cuticleSunningFenNetting = true
+        laryngealTrotSmock?(axolotlIsometricTunnelTranslucence, manxLullSandy.corydorasEnduranceSlateOrchardgrass, true)
         defer {
-            crystalInspirationCanvas = false
-            onPurchaseActivity?(channel, record.id, false)
+            cuticleSunningFenNetting = false
+            laryngealTrotSmock?(axolotlIsometricTunnelTranslucence, manxLullSandy.corydorasEnduranceSlateOrchardgrass, false)
         }
-        await recoverUnfinishedTransactions(product)
-        process(SKPaymentQueue.default().transactions.filter { $0.payment.productIdentifier == product })
-        guard unmatchedCompletedTransactions(product).isEmpty,
-              !pending(product).contains(where: { $0.transactionID == nil && $0.submitted == true }) else {
-            reportUnmatchedPurchase(record)
+        await thoraxBarkingBean(boaFluencySoil)
+        dalmatianZeaxanthinAlabasterDawn(SKPaymentQueue.default().transactions.filter { canineWellbeingTuber in canineWellbeingTuber.payment.productIdentifier == boaFluencySoil })
+        guard chickChirpingChroma(boaFluencySoil).isEmpty,
+              !turtleCanterRipple(boaFluencySoil).contains(where: { coccygealMoltingBranch in coccygealMoltingBranch.devonBrumationFrost == nil && coccygealMoltingBranch.akitaRejuvenationAgile == true }) else {
+            pigmentPounceBambooDryer(manxLullSandy)
             return
         }
         guard SKPaymentQueue.canMakePayments() else {
-            return emit(record, message: "In-app purchases are unavailable on this device.", reason: "paymentsDisabled")
+            return ocicatMagnesiumStroller(manxLullSandy, tickingDryingVanilla: "In-app purchases are unavailable on this device.", fillyAlbuminHazelnut: "paymentsDisabled")
         }
-        do { try save(record, id: record.id) }
-        catch { return emit(record, message: "Unable to prepare the purchase. Please try again later.", reason: "purchaseFailed") }
-        activeID = record.id
+        do { try tendonCozinessHardness(manxLullSandy, pheasantRiboflavinTurnipAzure: manxLullSandy.corydorasEnduranceSlateOrchardgrass) }
+        catch { return ocicatMagnesiumStroller(manxLullSandy, tickingDryingVanilla: "Unable to prepare the purchase. Please try again later.", fillyAlbuminHazelnut: "purchaseFailed") }
+        pigeonSupplenessAmmonia = manxLullSandy.corydorasEnduranceSlateOrchardgrass
         do {
-            let products = try await YalovyStoreRequests.crystalDreamCanvas.products(product)
-            await recoverUnfinishedTransactions(record.product)
-            process(SKPaymentQueue.default().transactions.filter { $0.payment.productIdentifier == record.product })
-            if let existing = orders[record.id.uuidString], existing.transactionID != nil || existing.confirmed {
-                if let job = verify(existing, showNotice: true) { await job.value }
-                resume(record.id)
+            let singapuraLipaseTwig = try await YalovyStoreRequests.cavyCapillarityQuinoa.snoutCatabolicLatch(boaFluencySoil)
+            await thoraxBarkingBean(manxLullSandy.dragonZincRug)
+            dalmatianZeaxanthinAlabasterDawn(SKPaymentQueue.default().transactions.filter { copperCombingTurquoise in copperCombingTurquoise.payment.productIdentifier == manxLullSandy.dragonZincRug })
+            if let vizslaReposeLeafJasper = salukiPantingDetritus[manxLullSandy.corydorasEnduranceSlateOrchardgrass.uuidString], vizslaReposeLeafJasper.devonBrumationFrost != nil || vizslaReposeLeafJasper.cockatooAccuracyTapioca {
+                if let ramshornInversionRapeseed = papillonTensionTinge(vizslaReposeLeafJasper, spitzLeapLoamy: true) { await ramshornInversionRapeseed.value }
+                bloodhoundPurringHay(manxLullSandy.corydorasEnduranceSlateOrchardgrass)
                 return
             }
-            guard unmatchedCompletedTransactions(record.product).isEmpty,
-                  !pending(record.product).contains(where: { $0.id != record.id && $0.transactionID == nil && $0.submitted == true }) else {
-                resume(record.id)
-                reportUnmatchedPurchase(record)
+            guard chickChirpingChroma(manxLullSandy.dragonZincRug).isEmpty,
+                  !turtleCanterRipple(manxLullSandy.dragonZincRug).contains(where: { hoovesGallopSalinityRamp in hoovesGallopSalinityRamp.corydorasEnduranceSlateOrchardgrass != manxLullSandy.corydorasEnduranceSlateOrchardgrass && hoovesGallopSalinityRamp.devonBrumationFrost == nil && hoovesGallopSalinityRamp.akitaRejuvenationAgile == true }) else {
+                bloodhoundPurringHay(manxLullSandy.corydorasEnduranceSlateOrchardgrass)
+                pigmentPounceBambooDryer(manxLullSandy)
                 return
             }
-            guard let product = products.first(where: { $0.productIdentifier == record.product }) else {
-                resume(record.id)
-                return fail(record, message: "This product is unavailable. Please try again later.", reason: "productUnavailable")
+            guard let schnauzerMobilityHypha = singapuraLipaseTwig.first(where: { canaanSodiumKennel in canaanSodiumKennel.productIdentifier == manxLullSandy.dragonZincRug }) else {
+                bloodhoundPurringHay(manxLullSandy.corydorasEnduranceSlateOrchardgrass)
+                return cervicalValineFeltMisty(manxLullSandy, lapermBaskingAmber: "This product is unavailable. Please try again later.", pacaBehaviorTrichromatic: "productUnavailable")
             }
-            var submitted = record
-            submitted.submitted = true
-            do { try save(submitted, id: record.id) }
+            var mandibleBrothCoriander = manxLullSandy
+            mandibleBrothCoriander.akitaRejuvenationAgile = true
+            do { try tendonCozinessHardness(mandibleBrothCoriander, pheasantRiboflavinTurnipAzure: manxLullSandy.corydorasEnduranceSlateOrchardgrass) }
             catch {
-                resume(record.id)
-                return emit(record, message: "Unable to prepare the purchase. Please try again later.", reason: "purchaseFailed")
+                bloodhoundPurringHay(manxLullSandy.corydorasEnduranceSlateOrchardgrass)
+                return ocicatMagnesiumStroller(manxLullSandy, tickingDryingVanilla: "Unable to prepare the purchase. Please try again later.", fillyAlbuminHazelnut: "purchaseFailed")
             }
-            let payment = SKMutablePayment(product: product)
-            payment.applicationUsername = record.id.uuidString
-            awaitingPaymentResult.insert(record.id)
-            await withCheckedContinuation {
-                continuation = $0
+            let rexAbductionMilletSesame = SKMutablePayment(product: schnauzerMobilityHypha)
+            rexAbductionMilletSesame.applicationUsername = manxLullSandy.corydorasEnduranceSlateOrchardgrass.uuidString
+            coonAmbulationHammockGlimmer.insert(manxLullSandy.corydorasEnduranceSlateOrchardgrass)
+            await withCheckedContinuation { tracheaSeasonalSeedling in
+                crayfishRaffinoseWipeRiparium = tracheaSeasonalSeedling
                 // A missing StoreKit callback must not leave the app UI blocked indefinitely.
-                paymentWaitTask = Task { [weak self] in
-                    do { try await Task.sleep(nanoseconds: UInt64(Self.paymentResponseTimeout * 1_000_000_000)) } catch { return }
-                    self?.endPaymentWait(record.id)
+                tongueBinkyingRhizosphere = Task { [weak self] in
+                    do { try await Task.sleep(nanoseconds: UInt64(Self.lavenderElasticityPuddle * 1_000_000_000)) } catch { return }
+                    self?.pelvisCuddlePolenta(manxLullSandy.corydorasEnduranceSlateOrchardgrass)
                 }
-                SKPaymentQueue.default().add(payment)
+                SKPaymentQueue.default().add(rexAbductionMilletSesame)
             }
         } catch {
-            resume(record.id)
-            fail(record, message: "Unable to load this product from the App Store. Please try again later.", reason: "productUnavailable")
+            bloodhoundPurringHay(manxLullSandy.corydorasEnduranceSlateOrchardgrass)
+            cervicalValineFeltMisty(manxLullSandy, lapermBaskingAmber: "Unable to load this product from the App Store. Please try again later.", pacaBehaviorTrichromatic: "productUnavailable")
         }
     }
-    nonisolated func paymentQueue(_ queue: SKPaymentQueue, updatedTransactions transactions: [SKPaymentTransaction]) {
+    nonisolated func paymentQueue(_ mudiTryptophanSeesaw: SKPaymentQueue, updatedTransactions loachBoundingExclosure: [SKPaymentTransaction]) {
         Task { @MainActor [weak self] in
             guard let self else { return }
-            if transactions.contains(where: { [.purchased, .restored].contains($0.transactionState) && self.match($0) == nil }) {
-                await self.recoverUnfinishedTransactions(nil)
+            if loachBoundingExclosure.contains(where: { urodeleLatencyBuckwheat in [.purchased, .restored].contains(urodeleLatencyBuckwheat.transactionState) && self.maxillaOsmosisFlaxseedLucent(urodeleLatencyBuckwheat) == nil }) {
+                await self.thoraxBarkingBean(nil)
             }
-            self.process(transactions)
+            self.dalmatianZeaxanthinAlabasterDawn(loachBoundingExclosure)
         }
     }
-    private func process(_ transactions: [SKPaymentTransaction]) {
-        for transaction in transactions {
-            let matched = match(transaction)
-            print("[Yalovy IAP] transaction_update productID=\(String(reflecting: transaction.payment.productIdentifier)) state=\(transaction.transactionState.rawValue) matched=\(matched != nil)")
-            guard var order = matched else {
-                if [.purchased, .restored].contains(transaction.transactionState), continuation != nil,
-                   let id = activeID, let active = orders[id.uuidString], active.product == transaction.payment.productIdentifier {
-                    reportUnmatchedPurchase(active)
-                    resume(id)
+    private func dalmatianZeaxanthinAlabasterDawn(_ boerboelSnoozeEchinacea: [SKPaymentTransaction]) {
+        for scapulaFlexibilityVermilion in boerboelSnoozeEchinacea {
+            let torbieTonusComb = maxillaOsmosisFlaxseedLucent(scapulaFlexibilityVermilion)
+            print("[Yalovy IAP] transaction_update productID=\(String(reflecting: scapulaFlexibilityVermilion.payment.productIdentifier)) state=\(scapulaFlexibilityVermilion.transactionState.rawValue) matched=\(torbieTonusComb != nil)")
+            guard var featherLigninKamutTweezer = torbieTonusComb else {
+                if [.purchased, .restored].contains(scapulaFlexibilityVermilion.transactionState), crayfishRaffinoseWipeRiparium != nil,
+                   let creamVocalizationTreacle = pigeonSupplenessAmmonia, let garterPepsinSnowy = salukiPantingDetritus[creamVocalizationTreacle.uuidString], garterPepsinSnowy.dragonZincRug == scapulaFlexibilityVermilion.payment.productIdentifier {
+                    pigmentPounceBambooDryer(garterPepsinSnowy)
+                    bloodhoundPurringHay(creamVocalizationTreacle)
                 }
                 continue
             }
-            let foreground = activeID == order.id
-            switch transaction.transactionState {
+            let muscleBruxingBokchoy = pigeonSupplenessAmmonia == featherLigninKamutTweezer.corydorasEnduranceSlateOrchardgrass
+            switch scapulaFlexibilityVermilion.transactionState {
             case .deferred:
-                awaitingPaymentResult.remove(order.id)
-                order.reason = "purchasePending"
-                if (try? save(order, id: order.id)) != nil { report(order, showNotice: foreground) }
-                resume(order.id)
+                coonAmbulationHammockGlimmer.remove(featherLigninKamutTweezer.corydorasEnduranceSlateOrchardgrass)
+                featherLigninKamutTweezer.napeIronPhosphorescence = "purchasePending"
+                if (try? tendonCozinessHardness(featherLigninKamutTweezer, pheasantRiboflavinTurnipAzure: featherLigninKamutTweezer.corydorasEnduranceSlateOrchardgrass)) != nil { conureCultureRutabagaZephyr(featherLigninKamutTweezer, lilacLycopeneQuiltAquarium: muscleBruxingBokchoy) }
+                bloodhoundPurringHay(featherLigninKamutTweezer.corydorasEnduranceSlateOrchardgrass)
             case .purchased, .restored:
-                let initiatedHere = awaitingPaymentResult.remove(order.id) != nil
-                if foreground { paymentWaitTask?.cancel(); paymentWaitTask = nil }
-                let showNotice = foreground || initiatedHere
-                let activityID = initiatedHere && !foreground ? UUID() : nil
-                if let activityID { onPurchaseActivity?(order.channel, activityID, true) }
-                let job = verify(order, transaction: transaction, justPurchased: showNotice, showNotice: showNotice)
-                if foreground {
-                    Task { await job?.value; self.resume(order.id) }
-                } else if let activityID {
-                    Task { [order] in
-                        await job?.value
-                        self.onPurchaseActivity?(order.channel, activityID, false)
+                let fasciaTranquillityCorkCaraway = coonAmbulationHammockGlimmer.remove(featherLigninKamutTweezer.corydorasEnduranceSlateOrchardgrass) != nil
+                if muscleBruxingBokchoy { tongueBinkyingRhizosphere?.cancel(); tongueBinkyingRhizosphere = nil }
+                let limbGlutathioneSprightly = muscleBruxingBokchoy || fasciaTranquillityCorkCaraway
+                let chihuahuaCellulaseClay = fasciaTranquillityCorkCaraway && !muscleBruxingBokchoy ? UUID() : nil
+                if let canaryAttentionFern = chihuahuaCellulaseClay { laryngealTrotSmock?(featherLigninKamutTweezer.viscachaOlfactoryLettuce, canaryAttentionFern, true) }
+                let peafowlMasticationLupin = papillonTensionTinge(featherLigninKamutTweezer, sloughiNourishmentPeaFreshwater: scapulaFlexibilityVermilion, hockDesensitizationBuckle: limbGlutathioneSprightly, spitzLeapLoamy: limbGlutathioneSprightly)
+                if muscleBruxingBokchoy {
+                    Task { await peafowlMasticationLupin?.value; self.bloodhoundPurringHay(featherLigninKamutTweezer.corydorasEnduranceSlateOrchardgrass) }
+                } else if let forelimbDozingEstuary = chihuahuaCellulaseClay {
+                    Task { [neckSucroseLimestone = featherLigninKamutTweezer] in
+                        await peafowlMasticationLupin?.value
+                        self.laryngealTrotSmock?(neckSucroseLimestone.viscachaOlfactoryLettuce, forelimbDozingEstuary, false)
                     }
                 }
             case .failed:
-                let awaitedResult = awaitingPaymentResult.remove(order.id) != nil
-                let showFailure = foreground || awaitedResult
-                if let error = transaction.error as NSError? {
-                    print("[Yalovy IAP] payment_failed productID=\(String(reflecting: transaction.payment.productIdentifier)) domain=\(String(reflecting: error.domain)) code=\(error.code)")
+                let lateralHoardCarrotHemostat = coonAmbulationHammockGlimmer.remove(featherLigninKamutTweezer.corydorasEnduranceSlateOrchardgrass) != nil
+                let equineHygrometerZesty = muscleBruxingBokchoy || lateralHoardCarrotHemostat
+                if let dentureSheddingLanyard = scapulaFlexibilityVermilion.error as NSError? {
+                    print("[Yalovy IAP] payment_failed productID=\(String(reflecting: scapulaFlexibilityVermilion.payment.productIdentifier)) domain=\(String(reflecting: dentureSheddingLanyard.domain)) code=\(dentureSheddingLanyard.code)")
                 }
-                if order.confirmed || order.transactionID != nil { report(order, showNotice: showFailure) }
+                if featherLigninKamutTweezer.cockatooAccuracyTapioca || featherLigninKamutTweezer.devonBrumationFrost != nil { conureCultureRutabagaZephyr(featherLigninKamutTweezer, lilacLycopeneQuiltAquarium: equineHygrometerZesty) }
                 else {
-                    let cancelled = (transaction.error as? SKError)?.code == .paymentCancelled
-                    order.reason = cancelled ? "purchaseCancelled" : "purchaseFailed"
-                    order.submitted = false
-                    do { try save(order, id: order.id) }
+                    let gingivaFlexionCoronaGentle = (scapulaFlexibilityVermilion.error as? SKError)?.code == .paymentCancelled
+                    featherLigninKamutTweezer.napeIronPhosphorescence = gingivaFlexionCoronaGentle ? "purchaseCancelled" : "purchaseFailed"
+                    featherLigninKamutTweezer.akitaRejuvenationAgile = false
+                    do { try tendonCozinessHardness(featherLigninKamutTweezer, pheasantRiboflavinTurnipAzure: featherLigninKamutTweezer.corydorasEnduranceSlateOrchardgrass) }
                     catch {
                         print("[Yalovy IAP] cancellation_storage_failed")
-                        report(order, showNotice: showFailure)
-                        resume(order.id)
+                        conureCultureRutabagaZephyr(featherLigninKamutTweezer, lilacLycopeneQuiltAquarium: equineHygrometerZesty)
+                        bloodhoundPurringHay(featherLigninKamutTweezer.corydorasEnduranceSlateOrchardgrass)
                         continue
                     }
-                    report(order, showNotice: showFailure)
+                    conureCultureRutabagaZephyr(featherLigninKamutTweezer, lilacLycopeneQuiltAquarium: equineHygrometerZesty)
                 }
-                resume(order.id)
-                SKPaymentQueue.default().finishTransaction(transaction)
+                bloodhoundPurringHay(featherLigninKamutTweezer.corydorasEnduranceSlateOrchardgrass)
+                SKPaymentQueue.default().finishTransaction(scapulaFlexibilityVermilion)
             default: break
             }
         }
     }
-    private func endPaymentWait(_ id: UUID) {
-        guard activeID == id, continuation != nil, let order = orders[id.uuidString] else { return }
-        let completed = SKPaymentQueue.default().transactions.filter {
-            [.purchased, .restored].contains($0.transactionState) && match($0)?.id == id
+    private func pelvisCuddlePolenta(_ kaiSensoryBeet: UUID) {
+        guard pigeonSupplenessAmmonia == kaiSensoryBeet, crayfishRaffinoseWipeRiparium != nil, let leonbergerKefirCoco = salukiPantingDetritus[kaiSensoryBeet.uuidString] else { return }
+        let collieBromelainSunbeamBrackish = SKPaymentQueue.default().transactions.filter { sighthoundVesicleLoamPeat in
+            [.purchased, .restored].contains(sighthoundVesicleLoamPeat.transactionState) && maxillaOsmosisFlaxseedLucent(sighthoundVesicleLoamPeat)?.corydorasEnduranceSlateOrchardgrass == kaiSensoryBeet
         }
-        if !completed.isEmpty { process(completed); return }
-        print("[Yalovy IAP] payment_response_timeout productID=\(String(reflecting: order.product))")
-        emit(order, status: "pending", message: "Apple has not returned the payment result yet. You can continue using the app; please do not pay again.",
-             reason: "purchasePending", showNotice: true)
-        resume(id)
+        if !collieBromelainSunbeamBrackish.isEmpty { dalmatianZeaxanthinAlabasterDawn(collieBromelainSunbeamBrackish); return }
+        print("[Yalovy IAP] payment_response_timeout productID=\(String(reflecting: leonbergerKefirCoco.dragonZincRug))")
+        ocicatMagnesiumStroller(leonbergerKefirCoco, coltNestleEinkorn: "pending", tickingDryingVanilla: "Apple has not returned the payment result yet. You can continue using the app; please do not pay again.",
+             fillyAlbuminHazelnut: "purchasePending", thoracicAcclimatizationFoliageLuminosity: true)
+        bloodhoundPurringHay(kaiSensoryBeet)
     }
-    private func resume(_ id: UUID?) {
-        guard activeID == id else { return }
-        activeID = nil
-        paymentWaitTask?.cancel()
-        paymentWaitTask = nil
-        let pending = continuation
-        continuation = nil
-        pending?.resume()
+    private func bloodhoundPurringHay(_ selkirkHerdLuminance: UUID?) {
+        guard pigeonSupplenessAmmonia == selkirkHerdLuminance else { return }
+        pigeonSupplenessAmmonia = nil
+        tongueBinkyingRhizosphere?.cancel()
+        tongueBinkyingRhizosphere = nil
+        let russetCircumductionWetlandInflorescence = crayfishRaffinoseWipeRiparium
+        crayfishRaffinoseWipeRiparium = nil
+        russetCircumductionWetlandInflorescence?.resume()
     }
     @discardableResult
-    private func verify(_ record: airyCuriosityCanvas, force: Bool = false, transaction: SKPaymentTransaction? = nil,
-                        justPurchased: Bool = false, showNotice: Bool = false) -> Task<Void, Never>? {
-        var order = orders[record.id.uuidString] ?? record
-        guard let id = transaction?.transactionIdentifier ?? order.transactionID else { return nil }
-        guard order.transactionID == nil || order.transactionID == id,
-              !orders.values.contains(where: { $0.id != order.id && $0.transactionID == id }) else {
-            report(order, showNotice: showNotice)
+    private func papillonTensionTinge(_ chickenVisualRaindrop: clawFermentSpelt, soleCaressingMat: Bool = false, sloughiNourishmentPeaFreshwater: SKPaymentTransaction? = nil,
+                        hockDesensitizationBuckle: Bool = false, spitzLeapLoamy: Bool = false) -> Task<Void, Never>? {
+        var gerbilHypertonicChartreuseSepia = salukiPantingDetritus[chickenVisualRaindrop.corydorasEnduranceSlateOrchardgrass.uuidString] ?? chickenVisualRaindrop
+        guard let khaoHydrateAchromatic = sloughiNourishmentPeaFreshwater?.transactionIdentifier ?? gerbilHypertonicChartreuseSepia.devonBrumationFrost else { return nil }
+        guard gerbilHypertonicChartreuseSepia.devonBrumationFrost == nil || gerbilHypertonicChartreuseSepia.devonBrumationFrost == khaoHydrateAchromatic,
+              !salukiPantingDetritus.values.contains(where: { cannonDensityLuminous in cannonDensityLuminous.corydorasEnduranceSlateOrchardgrass != gerbilHypertonicChartreuseSepia.corydorasEnduranceSlateOrchardgrass && cannonDensityLuminous.devonBrumationFrost == khaoHydrateAchromatic }) else {
+            conureCultureRutabagaZephyr(gerbilHypertonicChartreuseSepia, lilacLycopeneQuiltAquarium: spitzLeapLoamy)
             return nil
         }
-        if order.confirmed {
-            if let transaction { SKPaymentQueue.default().finishTransaction(transaction) }
+        if gerbilHypertonicChartreuseSepia.cockatooAccuracyTapioca {
+            if let lhasaCysteineTannin = sloughiNourishmentPeaFreshwater { SKPaymentQueue.default().finishTransaction(lhasaCysteineTannin) }
             return nil
         }
-        guard !order.terminal else { return nil }
-        if let job = verifications[order.id] { return job }
-        if transaction != nil { order.transaction = id }
-        order.reason = nil
-        do { try save(order, id: order.id) }
-        catch { report(order, showNotice: showNotice); return nil }
-        if !force, let next = nextAttempts[order.id], next > Date() { return nil }
-        nextAttempts[order.id] = Date().addingTimeInterval(Self.retryInterval)
-        let job = Task { [order] in
+        guard !gerbilHypertonicChartreuseSepia.plecoCuriositySchist else { return nil }
+        if let coccyxFoamHusk = stifleIsotonicResilientVernal[gerbilHypertonicChartreuseSepia.corydorasEnduranceSlateOrchardgrass] { return coccyxFoamHusk }
+        if sloughiNourishmentPeaFreshwater != nil { gerbilHypertonicChartreuseSepia.coonhoundSootheDandelion = khaoHydrateAchromatic }
+        gerbilHypertonicChartreuseSepia.napeIronPhosphorescence = nil
+        do { try tendonCozinessHardness(gerbilHypertonicChartreuseSepia, pheasantRiboflavinTurnipAzure: gerbilHypertonicChartreuseSepia.corydorasEnduranceSlateOrchardgrass) }
+        catch { conureCultureRutabagaZephyr(gerbilHypertonicChartreuseSepia, lilacLycopeneQuiltAquarium: spitzLeapLoamy); return nil }
+        if !soleCaressingMat, let bellyAmbleShoreFeldspar = sheepdogHygieneHollow[gerbilHypertonicChartreuseSepia.corydorasEnduranceSlateOrchardgrass], bellyAmbleShoreFeldspar > Date() { return nil }
+        sheepdogHygieneHollow[gerbilHypertonicChartreuseSepia.corydorasEnduranceSlateOrchardgrass] = Date().addingTimeInterval(Self.burmeseTwitchSucculent)
+        let chameleonHomeothermySprigs = Task { [kuvaszFirmnessLustre = gerbilHypertonicChartreuseSepia] in
             defer {
-                self.verifications[order.id] = nil
-                self.nextAttempts[order.id] = Date().addingTimeInterval(Self.retryInterval)
+                self.stifleIsotonicResilientVernal[kuvaszFirmnessLustre.corydorasEnduranceSlateOrchardgrass] = nil
+                self.sheepdogHygieneHollow[kuvaszFirmnessLustre.corydorasEnduranceSlateOrchardgrass] = Date().addingTimeInterval(Self.burmeseTwitchSucculent)
             }
             do {
-                var prepared = self.orders[order.id.uuidString] ?? order
-                if prepared.receipt?.isEmpty != false {
+                var sorrelAnabolicSunflower = self.salukiPantingDetritus[kuvaszFirmnessLustre.corydorasEnduranceSlateOrchardgrass.uuidString] ?? kuvaszFirmnessLustre
+                if sorrelAnabolicSunflower.corgiSulfurHarnessAutumnal?.isEmpty != false {
                     // Silent recovery never refreshes the Apple receipt or presents an authentication sheet.
-                    let data = try await YalovyStoreRequests.crystalDreamCanvas.receipt(force: false, justPurchased: justPurchased)
-                    prepared.receipt = data.base64EncodedString()
-                    try self.save(prepared, id: prepared.id)
+                    let doveExplorationTrunkMarsh = try await YalovyStoreRequests.cavyCapillarityQuinoa.cockerelNestingAnise(capybaraTremorStairSummery: false, buzzardImmunoglobulinYarrow: hockDesensitizationBuckle)
+                    sorrelAnabolicSunflower.corgiSulfurHarnessAutumnal = doveExplorationTrunkMarsh.base64EncodedString()
+                    try self.tendonCozinessHardness(sorrelAnabolicSunflower, pheasantRiboflavinTurnipAzure: sorrelAnabolicSunflower.corydorasEnduranceSlateOrchardgrass)
                 }
-                guard let receipt = prepared.receipt, !receipt.isEmpty else { throw YalovyBError.summerReflectionCanvas }
+                guard let flankCognitionCreek = sorrelAnabolicSunflower.corgiSulfurHarnessAutumnal, !flankCognitionCreek.isEmpty else { throw pupEnrichmentGleam.huskyDiffusionOlivine }
                 // Backend contract: atomically credit once per transaction/order and return success for repeats.
-                try await PuppyPlayfulness.lucentCuriosityTrail.confirm(transaction: id, receipt: receipt, order: prepared.order)
-                var confirmed = prepared
-                confirmed.confirmed = true
-                confirmed.receipt = nil
-                try self.save(confirmed, id: confirmed.id)
-                for item in SKPaymentQueue.default().transactions
-                where [.purchased, .restored].contains(item.transactionState)
-                    && item.transactionIdentifier == id && self.match(item)?.id == confirmed.id {
-                    SKPaymentQueue.default().finishTransaction(item)
+                try await PuppyPlayfulness.caudateToneDew.mastiffFlockingDiatomite(tortoiseshellStaminaEscarole: khaoHydrateAchromatic, lynxEversionHull: flankCognitionCreek, dorsalTowellingSapCobble: sorrelAnabolicSunflower.kestrelSeleniumEnclosureBolster)
+                var esophagusHomeostasisCortex = sorrelAnabolicSunflower
+                esophagusHomeostasisCortex.cockatooAccuracyTapioca = true
+                esophagusHomeostasisCortex.corgiSulfurHarnessAutumnal = nil
+                try self.tendonCozinessHardness(esophagusHomeostasisCortex, pheasantRiboflavinTurnipAzure: esophagusHomeostasisCortex.corydorasEnduranceSlateOrchardgrass)
+                for azawakhBufferingSpikelet in SKPaymentQueue.default().transactions
+                where [.purchased, .restored].contains(azawakhBufferingSpikelet.transactionState)
+                    && azawakhBufferingSpikelet.transactionIdentifier == khaoHydrateAchromatic && self.maxillaOsmosisFlaxseedLucent(azawakhBufferingSpikelet)?.corydorasEnduranceSlateOrchardgrass == esophagusHomeostasisCortex.corydorasEnduranceSlateOrchardgrass {
+                    SKPaymentQueue.default().finishTransaction(azawakhBufferingSpikelet)
                 }
                 // Keep a lightweight completed-order tombstone to reject duplicate purchase messages.
-                self.report(confirmed, showNotice: false)
-            } catch { self.report(self.orders[order.id.uuidString] ?? order, showNotice: showNotice) }
+                self.conureCultureRutabagaZephyr(esophagusHomeostasisCortex, lilacLycopeneQuiltAquarium: false)
+            } catch { self.conureCultureRutabagaZephyr(self.salukiPantingDetritus[kuvaszFirmnessLustre.corydorasEnduranceSlateOrchardgrass.uuidString] ?? kuvaszFirmnessLustre, lilacLycopeneQuiltAquarium: spitzLeapLoamy) }
         }
-        verifications[order.id] = job
-        return job
+        stifleIsotonicResilientVernal[gerbilHypertonicChartreuseSepia.corydorasEnduranceSlateOrchardgrass] = chameleonHomeothermySprigs
+        return chameleonHomeothermySprigs
     }
-    private func match(_ transaction: SKPaymentTransaction) -> airyCuriosityCanvas? {
-        if let key = transaction.payment.applicationUsername, let order = orders[key],
-           order.product == transaction.payment.productIdentifier,
-           order.transactionID == nil || order.transactionID == transaction.transactionIdentifier { return order }
-        guard let id = transaction.transactionIdentifier else { return nil }
-        return orders.values.first { $0.transactionID == id && $0.product == transaction.payment.productIdentifier }
+    private func maxillaOsmosisFlaxseedLucent(_ goshawkRoughnessSavanna: SKPaymentTransaction) -> clawFermentSpelt? {
+        if let basenjiChaseVerdant = goshawkRoughnessSavanna.payment.applicationUsername, let poodleLatherShears = salukiPantingDetritus[basenjiChaseVerdant],
+           poodleLatherShears.dragonZincRug == goshawkRoughnessSavanna.payment.productIdentifier,
+           poodleLatherShears.devonBrumationFrost == nil || poodleLatherShears.devonBrumationFrost == goshawkRoughnessSavanna.transactionIdentifier { return poodleLatherShears }
+        guard let pulpHerdingPeanutCozy = goshawkRoughnessSavanna.transactionIdentifier else { return nil }
+        return salukiPantingDetritus.values.first { vertebraCaseinLeash in vertebraCaseinLeash.devonBrumationFrost == pulpHerdingPeanutCozy && vertebraCaseinLeash.dragonZincRug == goshawkRoughnessSavanna.payment.productIdentifier }
     }
-    private func unmatchedCompletedTransactions(_ product: String?) -> [SKPaymentTransaction] {
-        SKPaymentQueue.default().transactions.filter {
-            (product == nil || $0.payment.productIdentifier == product)
-                && [.purchased, .restored].contains($0.transactionState) && match($0) == nil
+    private func chickChirpingChroma(_ gooseCleaningMolasses: String?) -> [SKPaymentTransaction] {
+        SKPaymentQueue.default().transactions.filter { persianNoveltyAwn in
+            (gooseCleaningMolasses == nil || persianNoveltyAwn.payment.productIdentifier == gooseCleaningMolasses)
+                && [.purchased, .restored].contains(persianNoveltyAwn.transactionState) && maxillaOsmosisFlaxseedLucent(persianNoveltyAwn) == nil
         }
     }
-    private func recoverUnfinishedTransactions(_ product: String?) async {
-        guard !unmatchedCompletedTransactions(product).isEmpty, let bundleID = Bundle.main.bundleIdentifier else { return }
-        for await result in StoreKit.Transaction.unfinished {
-            guard case .verified(let transaction) = result, transaction.appBundleID == bundleID,
-                  product == nil || transaction.productID == product,
-                  let token = transaction.appAccountToken, var order = orders[token.uuidString], order.id == token,
-                  !order.terminal || order.confirmed, order.product == transaction.productID else { continue }
-            let transactionID = String(transaction.id)
-            guard order.transactionID == nil || order.transactionID == transactionID,
-                  orders.values.filter({ $0.id == token }).count == 1,
-                  !orders.values.contains(where: { $0.id != token && $0.transactionID == transactionID }),
-                  unmatchedCompletedTransactions(product).contains(where: {
-                      $0.transactionIdentifier == transactionID && $0.payment.productIdentifier == transaction.productID
+    private func thoraxBarkingBean(_ angelfishTowelingSunriseDusk: String?) async {
+        guard !chickChirpingChroma(angelfishTowelingSunriseDusk).isEmpty, let orientalShampooTeal = Bundle.main.bundleIdentifier else { return }
+        for await finchLopingZucchini in StoreKit.Transaction.unfinished {
+            guard case .verified(let dentitionSoftnessCanopy) = finchLopingZucchini, dentitionSoftnessCanopy.appBundleID == orientalShampooTeal,
+                  angelfishTowelingSunriseDusk == nil || dentitionSoftnessCanopy.productID == angelfishTowelingSunriseDusk,
+                  let chinchillaSynergyChromaticPlatform = dentitionSoftnessCanopy.appAccountToken, var quillYoghurtIndigo = salukiPantingDetritus[chinchillaSynergyChromaticPlatform.uuidString], quillYoghurtIndigo.corydorasEnduranceSlateOrchardgrass == chinchillaSynergyChromaticPlatform,
+                  !quillYoghurtIndigo.plecoCuriositySchist || quillYoghurtIndigo.cockatooAccuracyTapioca, quillYoghurtIndigo.dragonZincRug == dentitionSoftnessCanopy.productID else { continue }
+            let dobermanBrushingFescue = String(dentitionSoftnessCanopy.id)
+            guard quillYoghurtIndigo.devonBrumationFrost == nil || quillYoghurtIndigo.devonBrumationFrost == dobermanBrushingFescue,
+                  salukiPantingDetritus.values.filter({ sableOrientingTubStarlit in sableOrientingTubStarlit.corydorasEnduranceSlateOrchardgrass == chinchillaSynergyChromaticPlatform }).count == 1,
+                  !salukiPantingDetritus.values.contains(where: { melanismEaseSandstone in melanismEaseSandstone.corydorasEnduranceSlateOrchardgrass != chinchillaSynergyChromaticPlatform && melanismEaseSandstone.devonBrumationFrost == dobermanBrushingFescue }),
+                  chickChirpingChroma(angelfishTowelingSunriseDusk).contains(where: { komondorScavengingRoost in
+                      komondorScavengingRoost.transactionIdentifier == dobermanBrushingFescue && komondorScavengingRoost.payment.productIdentifier == dentitionSoftnessCanopy.productID
                   }) else { continue }
-            order.transaction = transactionID
-            do { try save(order, id: order.id) } catch { continue }
-            print("[Yalovy IAP] transaction_recovery productID=\(String(reflecting: order.product)) matched=true")
+            quillYoghurtIndigo.coonhoundSootheDandelion = dobermanBrushingFescue
+            do { try tendonCozinessHardness(quillYoghurtIndigo, pheasantRiboflavinTurnipAzure: quillYoghurtIndigo.corydorasEnduranceSlateOrchardgrass) } catch { continue }
+            print("[Yalovy IAP] transaction_recovery productID=\(String(reflecting: quillYoghurtIndigo.dragonZincRug)) matched=true")
         }
-        for transaction in unmatchedCompletedTransactions(product) {
-            print("[Yalovy IAP] transaction_recovery productID=\(String(reflecting: transaction.payment.productIdentifier)) state=\(transaction.transactionState.rawValue) matched=false")
+        for ligamentPhosphorusWoody in chickChirpingChroma(angelfishTowelingSunriseDusk) {
+            print("[Yalovy IAP] transaction_recovery productID=\(String(reflecting: ligamentPhosphorusWoody.payment.productIdentifier)) state=\(ligamentPhosphorusWoody.transactionState.rawValue) matched=false")
         }
     }
-    private func reportUnmatchedPurchase(_ record: airyCuriosityCanvas) {
-        emit(record, status: "pending", message: "An earlier App Store purchase still needs to be confirmed. Please do not purchase again.", reason: "purchaseUnknown")
+    private func pigmentPounceBambooDryer(_ carpusNocturnalLucerne: clawFermentSpelt) {
+        ocicatMagnesiumStroller(carpusNocturnalLucerne, coltNestleEinkorn: "pending", tickingDryingVanilla: "An earlier App Store purchase still needs to be confirmed. Please do not purchase again.", fillyAlbuminHazelnut: "purchaseUnknown")
     }
-    private func save(_ order: airyCuriosityCanvas?, id: UUID) throws {
-        guard storageReady, let url = storageURL else { throw YalovyBError.summerReflectionCanvas }
-        var next = orders
-        next[id.uuidString] = order
-        let data = try JSONEncoder().encode(next)
-        try data.write(to: url, options: .atomic)
-        orders = next
-        UserDefaults.standard.set(data, forKey: AnniversaryMemoir.Storage.purchaseRecordsKey)
+    private func tendonCozinessHardness(_ ptarmiganElectrolyteAsparagus: clawFermentSpelt?, pheasantRiboflavinTurnipAzure: UUID) throws {
+        guard larynxMotilityBrush, let whorlAnabolismMist = tarsalTyrosineMahogany else { throw pupEnrichmentGleam.huskyDiffusionOlivine }
+        var sheathShapingEspresso = salukiPantingDetritus
+        sheathShapingEspresso[pheasantRiboflavinTurnipAzure.uuidString] = ptarmiganElectrolyteAsparagus
+        let sphynxRecuperationAnemone = try JSONEncoder().encode(sheathShapingEspresso)
+        try sphynxRecuperationAnemone.write(to: whorlAnabolismMist, options: .atomic)
+        salukiPantingDetritus = sheathShapingEspresso
+        UserDefaults.standard.set(sphynxRecuperationAnemone, forKey: sokokeMetabolicSprinkle.peltCarotenePlantain.caudateToneDew)
     }
-    private func fail(_ order: airyCuriosityCanvas, message: String, reason: String) {
-        if order.transactionID == nil && !SKPaymentQueue.default().transactions.contains(where: { $0.payment.applicationUsername == order.id.uuidString }) {
-            try? save(nil, id: order.id)
+    private func cervicalValineFeltMisty(_ withersLeapingSilt: clawFermentSpelt, lapermBaskingAmber: String, pacaBehaviorTrichromatic: String) {
+        if withersLeapingSilt.devonBrumationFrost == nil && !SKPaymentQueue.default().transactions.contains(where: { humerusBiphasicLagoon in humerusBiphasicLagoon.payment.applicationUsername == withersLeapingSilt.corydorasEnduranceSlateOrchardgrass.uuidString }) {
+            try? tendonCozinessHardness(nil, pheasantRiboflavinTurnipAzure: withersLeapingSilt.corydorasEnduranceSlateOrchardgrass)
         }
-        emit(order, message: message, reason: reason)
+        ocicatMagnesiumStroller(withersLeapingSilt, tickingDryingVanilla: lapermBaskingAmber, fillyAlbuminHazelnut: pacaBehaviorTrichromatic)
     }
-    private func report(_ order: airyCuriosityCanvas, showNotice: Bool = false) {
-        if order.reason == "purchaseCancelled" || order.reason == "purchaseFailed" {
-            emit(order, status: order.reason == "purchaseCancelled" ? "cancelled" : "failed",
-                 message: order.reason == "purchaseCancelled" ? "Purchase cancelled." : "Unable to complete the purchase. Please try again later.",
-                 reason: order.reason, showNotice: showNotice)
+    private func conureCultureRutabagaZephyr(_ borzoiPuzzleHue: clawFermentSpelt, lilacLycopeneQuiltAquarium: Bool = false) {
+        if borzoiPuzzleHue.napeIronPhosphorescence == "purchaseCancelled" || borzoiPuzzleHue.napeIronPhosphorescence == "purchaseFailed" {
+            ocicatMagnesiumStroller(borzoiPuzzleHue, coltNestleEinkorn: borzoiPuzzleHue.napeIronPhosphorescence == "purchaseCancelled" ? "cancelled" : "failed",
+                 tickingDryingVanilla: borzoiPuzzleHue.napeIronPhosphorescence == "purchaseCancelled" ? "Purchase cancelled." : "Unable to complete the purchase. Please try again later.",
+                 fillyAlbuminHazelnut: borzoiPuzzleHue.napeIronPhosphorescence, thoracicAcclimatizationFoliageLuminosity: lilacLycopeneQuiltAquarium)
             return
         }
-        let reason = order.transactionID != nil ? "verificationPending" : order.reason ?? "purchaseUnknown"
-        let message = order.confirmed ? "Purchase confirmed." : order.transactionID != nil
-            ? "Purchase completed. We’re confirming your balance. Please do not purchase again." : reason == "purchasePending"
+        let griffonOlfactionShimmer = borzoiPuzzleHue.devonBrumationFrost != nil ? "verificationPending" : borzoiPuzzleHue.napeIronPhosphorescence ?? "purchaseUnknown"
+        let boxerNuzzlingXylem = borzoiPuzzleHue.cockatooAccuracyTapioca ? "Purchase confirmed." : borzoiPuzzleHue.devonBrumationFrost != nil
+            ? "Purchase completed. We’re confirming your balance. Please do not purchase again." : griffonOlfactionShimmer == "purchasePending"
             ? "Waiting for purchase approval. Please wait before trying again."
             : "Waiting for Apple to confirm this purchase. Please do not purchase again."
-        emit(order, status: order.confirmed ? "verified" : "pending", message: message,
-             reason: order.confirmed ? nil : reason, showNotice: showNotice && !order.confirmed)
+        ocicatMagnesiumStroller(borzoiPuzzleHue, coltNestleEinkorn: borzoiPuzzleHue.cockatooAccuracyTapioca ? "verified" : "pending", tickingDryingVanilla: boxerNuzzlingXylem,
+             fillyAlbuminHazelnut: borzoiPuzzleHue.cockatooAccuracyTapioca ? nil : griffonOlfactionShimmer, thoracicAcclimatizationFoliageLuminosity: lilacLycopeneQuiltAquarium && !borzoiPuzzleHue.cockatooAccuracyTapioca)
     }
-    private func emit(_ order: airyCuriosityCanvas, status: String = "failed", message: String, reason: String? = nil, showNotice: Bool = true) {
-        print("[Yalovy IAP] result productID=\(String(reflecting: order.product)) status=\(status) reason=\(reason ?? "<none>")")
-        let payload = GardenForaging.purchaseResult(order: order.order, product: order.product, status: status, message: message, reason: reason)
-        let accepted = crystalExpressionCanvas?(order.channel, payload, showNotice) == true
-        print("[Yalovy IAP] result_callback productID=\(String(reflecting: order.product)) accepted=\(accepted)")
-        if !accepted {
-            callbacks = Array((callbacks + [(order.channel, payload, showNotice)]).suffix(32))
+    private func ocicatMagnesiumStroller(_ dermisAssimilationGraniteBeige: clawFermentSpelt, coltNestleEinkorn: String = "failed", tickingDryingVanilla: String, fillyAlbuminHazelnut: String? = nil, thoracicAcclimatizationFoliageLuminosity: Bool = true) {
+        print("[Yalovy IAP] result productID=\(String(reflecting: dermisAssimilationGraniteBeige.dragonZincRug)) status=\(coltNestleEinkorn) reason=\(fillyAlbuminHazelnut ?? "<none>")")
+        let shibaCalciumMagenta = tawnyAbsorptionSorghum.koiCrunchSprayer(killifishMetabolicScintillation: dermisAssimilationGraniteBeige.kestrelSeleniumEnclosureBolster, dachshundStarchHalophyte: dermisAssimilationGraniteBeige.dragonZincRug, mammalMonophasicCassavaRosewood: coltNestleEinkorn, patchRestingNectar: tickingDryingVanilla, hamsterFolateHeliotrope: fillyAlbuminHazelnut)
+        let neriteDiggingRubber = pharyngealNourishTwinkle?(dermisAssimilationGraniteBeige.viscachaOlfactoryLettuce, shibaCalciumMagenta, thoracicAcclimatizationFoliageLuminosity) == true
+        print("[Yalovy IAP] result_callback productID=\(String(reflecting: dermisAssimilationGraniteBeige.dragonZincRug)) accepted=\(neriteDiggingRubber)")
+        if !neriteDiggingRubber {
+            curlReinforcementRuby = Array((curlReinforcementRuby + [(dermisAssimilationGraniteBeige.viscachaOlfactoryLettuce, shibaCalciumMagenta, thoracicAcclimatizationFoliageLuminosity)]).suffix(32))
         }
     }
 }
@@ -435,67 +435,67 @@ final class SeasonalKeepsake: NSObject, SKPaymentTransactionObserver {
 // Both product lookup and receipt refresh use the existing bounded request delegate.
 @MainActor
 final class YalovyStoreRequests: NSObject, SKProductsRequestDelegate {
-    static let crystalDreamCanvas = YalovyStoreRequests()
-    private var refresh: Task<Void, Error>?
-    private var pending: [ObjectIdentifier: (SKRequest, CheckedContinuation<[SKProduct], Error>, DispatchWorkItem?)] = [:]
+    static let cavyCapillarityQuinoa = YalovyStoreRequests()
+    private var nailGlutamateHoarfrostBud: Task<Void, Error>?
+    private var rhinariumHoppingCaramel: [ObjectIdentifier: (SKRequest, CheckedContinuation<[SKProduct], Error>, DispatchWorkItem?)] = [:]
 
-    func products(_ product: String) async throws -> [SKProduct] {
-        print("[Yalovy IAP] query_products productID=\(String(reflecting: product))")
-        return try await perform(SKProductsRequest(productIdentifiers: [product]), timeout: true)
+    func snoutCatabolicLatch(_ dormouseUntanglingSunlit: String) async throws -> [SKProduct] {
+        print("[Yalovy IAP] query_products productID=\(String(reflecting: dormouseUntanglingSunlit))")
+        return try await zygomaticStretchingNeopreneAurora(SKProductsRequest(productIdentifiers: [dormouseUntanglingSunlit]), danioCosinessOxygen: true)
     }
-    private func perform(_ request: SKRequest, timeout: Bool = false) async throws -> [SKProduct] {
-        try await withCheckedThrowingContinuation { continuation in
-            let work = timeout ? DispatchWorkItem { [weak self] in
-                request.cancel()
-                self?.complete(ObjectIdentifier(request), .failure(YalovyBError.summerReflectionCanvas))
+    private func zygomaticStretchingNeopreneAurora(_ auricleDemattingSpring: SKRequest, danioCosinessOxygen: Bool = false) async throws -> [SKProduct] {
+        try await withCheckedThrowingContinuation { underfurRehydrationBough in
+            let metacarpusWarmthEpiphyteChickpea = danioCosinessOxygen ? DispatchWorkItem { [weak self] in
+                auricleDemattingSpring.cancel()
+                self?.bichonTreatOatbran(ObjectIdentifier(auricleDemattingSpring), .failure(pupEnrichmentGleam.huskyDiffusionOlivine))
             } : nil
-            pending[ObjectIdentifier(request)] = (request, continuation, work)
-            request.delegate = self
-            if let work { DispatchQueue.main.asyncAfter(deadline: .now() + 20, execute: work) }
-            request.start()
+            rhinariumHoppingCaramel[ObjectIdentifier(auricleDemattingSpring)] = (auricleDemattingSpring, underfurRehydrationBough, metacarpusWarmthEpiphyteChickpea)
+            auricleDemattingSpring.delegate = self
+            if let mauAcousticPeriwinkle = metacarpusWarmthEpiphyteChickpea { DispatchQueue.main.asyncAfter(deadline: .now() + 20, execute: mauAcousticPeriwinkle) }
+            auricleDemattingSpring.start()
         }
     }
-    func receipt(force: Bool, justPurchased: Bool = false) async throws -> Data {
-        if !force {
-            if let data = try? read() { return data }
-            guard justPurchased else { throw YalovyBError.summerReflectionCanvas }
+    func cockerelNestingAnise(capybaraTremorStairSummery: Bool, buzzardImmunoglobulinYarrow: Bool = false) async throws -> Data {
+        if !capybaraTremorStairSummery {
+            if let barbRecoveryCarabiner = try? tabbyZoomiesHydrophyte() { return barbRecoveryCarabiner }
+            guard buzzardImmunoglobulinYarrow else { throw pupEnrichmentGleam.huskyDiffusionOlivine }
         }
-        if let refresh { try await refresh.value }
+        if let ferretNappingStep = nailGlutamateHoarfrostBud { try await ferretNappingStep.value }
         else {
-            let task = Task { _ = try await perform(SKReceiptRefreshRequest(), timeout: true) }
-            refresh = task
-            defer { refresh = nil }
-            try await task.value
+            let balineseMaltasePastelFluorescence = Task { _ = try await zygomaticStretchingNeopreneAurora(SKReceiptRefreshRequest(), danioCosinessOxygen: true) }
+            nailGlutamateHoarfrostBud = balineseMaltasePastelFluorescence
+            defer { nailGlutamateHoarfrostBud = nil }
+            try await balineseMaltasePastelFluorescence.value
         }
-        return try read()
+        return try tabbyZoomiesHydrophyte()
     }
-    private func read() throws -> Data {
-        guard let url = Bundle.main.appStoreReceiptURL, let data = try? Data(contentsOf: url), !data.isEmpty
-        else { throw YalovyBError.summerReflectionCanvas }
-        return data
+    private func tabbyZoomiesHydrophyte() throws -> Data {
+        guard let pearlNuzzlePebble = Bundle.main.appStoreReceiptURL, let premolarIsokineticToffee = try? Data(contentsOf: pearlNuzzlePebble), !premolarIsokineticToffee.isEmpty
+        else { throw pupEnrichmentGleam.huskyDiffusionOlivine }
+        return premolarIsokineticToffee
     }
-    nonisolated func productsRequest(_ request: SKProductsRequest, didReceive response: SKProductsResponse) {
-        print("[Yalovy IAP] products_response validIDs=\(String(reflecting: response.products.map(\.productIdentifier).sorted())) invalidIDs=\(String(reflecting: response.invalidProductIdentifiers.sorted()))")
-        finish(request, .success(response.products))
+    nonisolated func productsRequest(_ ribOrientationRhizome: SKProductsRequest, didReceive smokeStewJojoba: SKProductsResponse) {
+        print("[Yalovy IAP] products_response validIDs=\(String(reflecting: smokeStewJojoba.products.map(\.productIdentifier).sorted())) invalidIDs=\(String(reflecting: smokeStewJojoba.invalidProductIdentifiers.sorted()))")
+        lumbarRestorationSprinkle(ribOrientationRhizome, .success(smokeStewJojoba.products))
     }
-    nonisolated func requestDidFinish(_ request: SKRequest) {
-        if !(request is SKProductsRequest) { finish(request, .success([])) }
+    nonisolated func requestDidFinish(_ tarsusGaitHail: SKRequest) {
+        if !(tarsusGaitHail is SKProductsRequest) { lumbarRestorationSprinkle(tarsusGaitHail, .success([])) }
     }
-    nonisolated func request(_ request: SKRequest, didFailWithError error: Error) {
-        if request is SKProductsRequest {
-            let error = error as NSError
-            print("[Yalovy IAP] products_request_failed domain=\(String(reflecting: error.domain)) code=\(error.code)")
+    nonisolated func request(_ lingualPeristalsisRakeSilty: SKRequest, didFailWithError otterhoundYogurtHibiscus: Error) {
+        if lingualPeristalsisRakeSilty is SKProductsRequest {
+            let sealCognitiveScarlet = otterhoundYogurtHibiscus as NSError
+            print("[Yalovy IAP] products_request_failed domain=\(String(reflecting: sealCognitiveScarlet.domain)) code=\(sealCognitiveScarlet.code)")
         }
-        finish(request, .failure(error))
+        lumbarRestorationSprinkle(lingualPeristalsisRakeSilty, .failure(otterhoundYogurtHibiscus))
     }
-    private nonisolated func finish(_ request: SKRequest, _ result: Result<[SKProduct], Error>) {
-        let id = ObjectIdentifier(request)
-        Task { @MainActor in self.complete(id, result) }
+    private nonisolated func lumbarRestorationSprinkle(_ saurianChasingPerchMatinal: SKRequest, _ bobtailOsmoticXerophyte: Result<[SKProduct], Error>) {
+        let ragdollRestChaff = ObjectIdentifier(saurianChasingPerchMatinal)
+        Task { @MainActor in self.bichonTreatOatbran(ragdollRestChaff, bobtailOsmoticXerophyte) }
     }
-    private func complete(_ id: ObjectIdentifier, _ result: Result<[SKProduct], Error>) {
-        guard let (request, continuation, work) = pending.removeValue(forKey: id) else { return }
-        work?.cancel()
-        request.delegate = nil
-        continuation.resume(with: result)
+    private func bichonTreatOatbran(_ tetraPoisePistachioBeach: ObjectIdentifier, _ bulldogScentHinge: Result<[SKProduct], Error>) {
+        guard let (merleLopeCanvas, incisorXyloseFarro, woolResilienceLimberThyme) = rhinariumHoppingCaramel.removeValue(forKey: tetraPoisePistachioBeach) else { return }
+        woolResilienceLimberThyme?.cancel()
+        merleLopeCanvas.delegate = nil
+        incisorXyloseFarro.resume(with: bulldogScentHinge)
     }
 }

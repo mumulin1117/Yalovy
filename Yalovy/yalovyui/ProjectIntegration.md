@@ -31,7 +31,7 @@ H5 的启动重试、注册表单、活体运行时、结果轮询、错误 UI�
 
 ## 迁移顺序
 
-1. 携带完整 `RegistrationWelcome` 文件夹及当前接入依赖。Xcode 继续将整个文件夹复制为同名资源目录；仅拷贝两个 Registration Swift 文件不足以包含 B 长连接、支付、推送、设备号和加载能力。
+1. 将已生成的 `registrationPortrait.png` 加入 Copy Bundle Resources，携带现有 `YearlyGrowthMosaic.swift` 及当前接入依赖。App 直接加载并解密还原此 PNG，不需要资源生成工具或构建脚本。`RegistrationWelcome` 源文件仅供维护，不加入 App 资源；后续修改 H5 时需同步更新 PNG。仅拷贝两个 Registration Swift 文件不足以包含资源、B 长连接、支付、推送、设备号和加载能力。
 2. 在 `AnniversaryMemoir` 填写目标项目的正式登录注册与 B 接口及字段，核对 App ID、版本规则、B 消息、订阅就绪通知和验单配置。原生环境上下文仍是 App 内唯一 API 配置来源。
 3. 连接目标项目主页控制器及 A 资源入口，按目标 store 核对 `yalovy-project.js`。如果 store 的字段、方法或框架发生变化，需要适配 `yalovy-journal-session.js`，不能只更换 store ID。
 4. 核对主题、同名资源、Xcode Bundle ID、相机/麦克风权限、签名、推送及真实内购商品配置。设备号继续通过目标 App 的 Keychain 实现，迁移现有 App 时不修改旧持久化键。
@@ -54,6 +54,7 @@ App 启动及回到前台会恢复订单；运行于前台时，失败订单约 
 在项目根目录执行：
 
 ```sh
+bash Yalovy/yalovyui/Verification/RunRegistrationArchiveChecks.sh
 bash Yalovy/yalovyui/Verification/RunEnvironmentChecks.sh
 bash Yalovy/yalovyui/Verification/RunStorePurchaseChecks.sh
 node Yalovy/yalovyui/Verification/ApiChecks.cjs
@@ -66,6 +67,8 @@ node Yalovy/yalovyui/Verification/LoadingChecks.cjs
 
 StorePurchaseChecks 编译实际内购源码，以离线框架/后台替身验证原子持久化、旧数据迁移、重启补单、按订单防重、首次验单等待、静默定时重试和交易完成顺序，不会发起真实购买。
 
-另完成 Debug/Release 编译，核对 App 内资源包含 `AboutYalo/yalovy-project.js`。真机验收覆盖冷启动及弱网重试、登录/注册/活体、欢迎与准则按钮、进入 A 主页、退出、B 长连接、内购取消/结果回传和待验单恢复；编译与离线检查不能替代这些后台及设备验收。
+资源检查使用实际解包器，逐文件比较已生成 PNG 与 RegistrationWelcome 源文件，并检查原 A 资源、缓存复用及必需入口，不生成或修改资源。
+
+另完成 Debug/Release 编译，核对 App 只携带 `registrationPortrait.png`，运行时还原后包含 `AboutYalo/yalovy-project.js`。真机验收覆盖冷启动及弱网重试、登录/注册/活体、欢迎与准则按钮、进入 A 主页、退出、B 长连接、内购取消/结果回传和待验单恢复；编译与离线检查不能替代这些后台及设备验收。
 
 详细协议见 `RegistrationIntegration.md`，环境说明见 `EnvironmentConfiguration.md`，接入清单和验证记录见 `RegistrationIntegration.json`。

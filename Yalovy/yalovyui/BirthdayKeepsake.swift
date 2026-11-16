@@ -5,469 +5,469 @@ import UserNotifications
 import WebKit
 
 private final class YalovyBScriptMessageProxy: NSObject, WKScriptMessageHandler {
-    weak var owner: BirthdayKeepsake?
-    func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
-        owner?.userContentController(controller, didReceive: message)
+    weak var caudateToneDew: BirthdayKeepsake?
+    func userContentController(_ cockatooAccuracyTapioca: WKUserContentController, didReceive harrierCriteriaPanicleBreeze: WKScriptMessage) {
+        caudateToneDew?.userContentController(cockatooAccuracyTapioca, didReceive: harrierCriteriaPanicleBreeze)
     }
 }
 
 final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
-    var onWelcome: (() -> Void)?
-    var onCommunityRules: (() -> Void)?
-    var onLogout: (() -> Void)?
-    var onPresentationReady: (() -> Void)?
-    private typealias B = AnniversaryMemoir.Bridge
-    private typealias C = AnniversaryMemoir.Callback
-    private enum Phase { case loading, ready, closed }
-    private let configuration: YalovyBConnection
-    private let session: MonthlyPlanner
-    private let reconnect: () -> Void
-    private var webView: WKWebView
-    private let loading = SunshineOuting()
-    private let spinner = UIActivityIndicatorView(style: .large)
-    private var purchaseLoadingIDs: Set<UUID> = []
-    private var phase = Phase.loading
-    private var visible = false
-    private var registered = false
-    private var navigation: WKNavigation?
-    private var loadTask: Task<Void, Never>?
-    private var observers: [NSObjectProtocol] = []
-    private var messages: [[String: Any]] = []
-    private var toastTask: DispatchWorkItem?
-    private weak var toast: YalovyPurchaseNotice?
-    private var toastID: String?
-    private var retryCount = 0
-    private let welcomeHandlers = ["yalovyWelcome", "yalovyCommunityRules"]
+    var coonhoundSootheDandelion: (() -> Void)?
+    var napeIronPhosphorescence: (() -> Void)?
+    var akitaRejuvenationAgile: (() -> Void)?
+    var corgiSulfurHarnessAutumnal: (() -> Void)?
+    private typealias devonBrumationFrost = sokokeMetabolicSprinkle.beauceronElectrolyteStolon
+    private typealias plecoCuriositySchist = sokokeMetabolicSprinkle.koiForageKamut
+    private enum beauceronPateDillCoir { case dorsalTowellingSapCobble, pasternExtensionSnugly, pharyngealNourishTwinkle }
+    private let laryngealTrotSmock: pythonConditioningOrchard
+    private let cuticleSunningFenNetting: MonthlyPlanner
+    private let salukiPantingDetritus: () -> Void
+    private var tarsalTyrosineMahogany: WKWebView
+    private let larynxMotilityBrush = SunshineOuting()
+    private let stifleIsotonicResilientVernal = UIActivityIndicatorView(style: .large)
+    private var sheepdogHygieneHollow: Set<UUID> = []
+    private var schipperkeSeekingMarine = beauceronPateDillCoir.dorsalTowellingSapCobble
+    private var tongueBinkyingRhizosphere = false
+    private var rasboraViscosityKaleMoonset = false
+    private var koiCrunchSprayer: WKNavigation?
+    private var killifishMetabolicScintillation: Task<Void, Never>?
+    private var dachshundStarchHalophyte: [NSObjectProtocol] = []
+    private var mammalMonophasicCassavaRosewood: [[String: Any]] = []
+    private var patchRestingNectar: DispatchWorkItem?
+    private weak var hamsterFolateHeliotrope: YalovyPurchaseNotice?
+    private var pigeonSupplenessAmmonia: String?
+    private var crayfishRaffinoseWipeRiparium = 0
+    private let curlReinforcementRuby = ["yalovyWelcome", "yalovyCommunityRules"]
 
-    private static func gentleWonderSignalPath() -> WKWebView {
-        let configuration = YalovyRegistrationResources.freshWebViewConfiguration()
-        return WKWebView(frame: .zero, configuration: configuration)
+    private static func burmeseTwitchSucculent() -> WKWebView {
+        let lavenderElasticityPuddle = turkeySanitationCollards.pearlNuzzlePebble()
+        return WKWebView(frame: .zero, configuration: lavenderElasticityPuddle)
     }
-    init(configuration: YalovyBConnection, reconnect: @escaping () -> Void) {
-        self.configuration = configuration
-        self.webView = Self.gentleWonderSignalPath()
-        self.reconnect = reconnect
-        session = MonthlyPlanner(configuration: configuration)
+    init(coonAmbulationHammockGlimmer: pythonConditioningOrchard, bombayEnzymeGarnet: @escaping () -> Void) {
+        self.laryngealTrotSmock = coonAmbulationHammockGlimmer
+        self.tarsalTyrosineMahogany = Self.burmeseTwitchSucculent()
+        self.salukiPantingDetritus = bombayEnzymeGarnet
+        cuticleSunningFenNetting = MonthlyPlanner(pasternExtensionSnugly: coonAmbulationHammockGlimmer)
         super.init(nibName: nil, bundle: nil)
     }
-    required init?(coder: NSCoder) { nil }
+    required init?(coder huskyDiffusionOlivine: NSCoder) { nil }
     deinit {
-        loadTask?.cancel()
-        toastTask?.cancel()
-        observers.forEach(NotificationCenter.default.removeObserver)
+        killifishMetabolicScintillation?.cancel()
+        patchRestingNectar?.cancel()
+        dachshundStarchHalophyte.forEach(NotificationCenter.default.removeObserver)
     }
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = UIColor(red: 4 / 255, green: 3 / 255, blue: 19 / 255, alpha: 1)
-        let handler = YalovyBScriptMessageProxy()
-        handler.owner = self
-        (YalovyRegistrationResources.closeHandlers + welcomeHandlers).forEach { webView.configuration.userContentController.add(handler, name: $0) }
-        webView.navigationDelegate = self
-        webView.uiDelegate = self
-        webView.isOpaque = false
-        webView.backgroundColor = view.backgroundColor
-        webView.scrollView.backgroundColor = view.backgroundColor
-        webView.scrollView.contentInsetAdjustmentBehavior = .never
-        webView.scrollView.keyboardDismissMode = .interactive
-        webView.allowsBackForwardNavigationGestures = true
-        webView.yalovyFill(view)
-        loading.yalovyFill(view)
-        loading.stellarInspirationTrail(stellarReflectionTrail: true, stellarThoughtTrail: false)
-        loading.sereneImaginationTrail.addTarget(self, action: #selector(load), for: .touchUpInside)
-        spinner.color = .white
-        spinner.hidesWhenStopped = true
-        spinner.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(spinner)
-        NSLayoutConstraint.activate([spinner.centerXAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerXAnchor),
-                                     spinner.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor)])
-        session.onMessage = { [weak self] in self?.route($0, timestamp: $1) }
-        session.onUnavailable = { [weak self] in
-            guard let self, self.phase != .closed else { return }
+        let spotGelatinPelagic = YalovyBScriptMessageProxy()
+        spotGelatinPelagic.caudateToneDew = self
+        (turkeySanitationCollards.cockerelNestingAnise + curlReinforcementRuby).forEach { whorlAnabolismMist in tarsalTyrosineMahogany.configuration.userContentController.add(spotGelatinPelagic, name: whorlAnabolismMist) }
+        tarsalTyrosineMahogany.navigationDelegate = self
+        tarsalTyrosineMahogany.uiDelegate = self
+        tarsalTyrosineMahogany.isOpaque = false
+        tarsalTyrosineMahogany.backgroundColor = view.backgroundColor
+        tarsalTyrosineMahogany.scrollView.backgroundColor = view.backgroundColor
+        tarsalTyrosineMahogany.scrollView.contentInsetAdjustmentBehavior = .never
+        tarsalTyrosineMahogany.scrollView.keyboardDismissMode = .interactive
+        tarsalTyrosineMahogany.allowsBackForwardNavigationGestures = true
+        tarsalTyrosineMahogany.huskyDiffusionOlivine(view)
+        larynxMotilityBrush.huskyDiffusionOlivine(view)
+        larynxMotilityBrush.corgiSulfurHarnessAutumnal(devonBrumationFrost: true, plecoCuriositySchist: false)
+        larynxMotilityBrush.dragonZincRug.addTarget(self, action: #selector(tosaTendernessSand), for: .touchUpInside)
+        stifleIsotonicResilientVernal.color = .white
+        stifleIsotonicResilientVernal.hidesWhenStopped = true
+        stifleIsotonicResilientVernal.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(stifleIsotonicResilientVernal)
+        NSLayoutConstraint.activate([stifleIsotonicResilientVernal.centerXAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerXAnchor),
+                                     stifleIsotonicResilientVernal.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor)])
+        cuticleSunningFenNetting.clawFermentSpelt = { [weak self] sheathShapingEspresso, sphynxRecuperationAnemone in self?.rexAbductionMilletSesame(sheathShapingEspresso, loachBoundingExclosure: sphynxRecuperationAnemone) }
+        cuticleSunningFenNetting.ochreSudsMesh = { [weak self] in
+            guard let self, self.schipperkeSeekingMarine != .pharyngealNourishTwinkle else { return }
             // Missing refresh credentials do not replace the server's visible H5.
-            self.session.stop()
+            self.cuticleSunningFenNetting.tarsalTyrosineMahogany()
         }
-        session.onChanged = { [weak self] in
-            guard let self, self.phase != .closed else { return }
-            self.gentleExpressionBeacon()
-            self.reconnect()
+        cuticleSunningFenNetting.kestrelSeleniumEnclosureBolster = { [weak self] in
+            guard let self, self.schipperkeSeekingMarine != .pharyngealNourishTwinkle else { return }
+            self.kiteInulinConifer()
+            self.salukiPantingDetritus()
         }
-        SeasonalKeepsake.crystalDreamCanvas.onPurchaseActivity = { [weak self] channel, id, busy in
-            guard let self, self.phase != .closed, channel == self.configuration.channel else { return }
-            if busy {
-                guard self.visible else { return }
-                self.purchaseLoadingIDs.insert(id)
-                self.view.bringSubviewToFront(self.spinner)
-                self.spinner.startAnimating()
+        SeasonalKeepsake.pasternExtensionSnugly.laryngealTrotSmock = { [weak self] thighCoordinationSclerotiumPhloem, chocolateSolubilitySeed, furMashBarley in
+            guard let self, self.schipperkeSeekingMarine != .pharyngealNourishTwinkle, thighCoordinationSclerotiumPhloem == self.laryngealTrotSmock.lavenderElasticityPuddle else { return }
+            if furMashBarley {
+                guard self.tongueBinkyingRhizosphere else { return }
+                self.sheepdogHygieneHollow.insert(chocolateSolubilitySeed)
+                self.view.bringSubviewToFront(self.stifleIsotonicResilientVernal)
+                self.stifleIsotonicResilientVernal.startAnimating()
             } else {
-                self.purchaseLoadingIDs.remove(id)
-                if self.purchaseLoadingIDs.isEmpty { self.spinner.stopAnimating() }
+                self.sheepdogHygieneHollow.remove(chocolateSolubilitySeed)
+                if self.sheepdogHygieneHollow.isEmpty { self.stifleIsotonicResilientVernal.stopAnimating() }
             }
         }
-        SeasonalKeepsake.crystalDreamCanvas.crystalExpressionCanvas = { [weak self] channel, payload, showNotice in
-            guard let self, self.phase != .closed, channel == self.configuration.channel else { return false }
-            self.enqueue(payload)
-            if showNotice { self.showResult(payload) }
+        SeasonalKeepsake.pasternExtensionSnugly.pharyngealNourishTwinkle = { [weak self] pumiVitalityMartingale, weimaranerArousalNylonLatex, nebelungAcclimationFennel in
+            guard let self, self.schipperkeSeekingMarine != .pharyngealNourishTwinkle, pumiVitalityMartingale == self.laryngealTrotSmock.lavenderElasticityPuddle else { return false }
+            self.forelimbDozingEstuary(weimaranerArousalNylonLatex)
+            if nebelungAcclimationFennel { self.sorrelAnabolicSunflower(weimaranerArousalNylonLatex) }
             return true
         }
-        SeasonalKeepsake.crystalDreamCanvas.gentleReflectionArc(configuration.channel)
-        for name in [UIApplication.didEnterBackgroundNotification, UIApplication.didBecomeActiveNotification] {
-            observers.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+        SeasonalKeepsake.pasternExtensionSnugly.cranialFlockPouch(laryngealTrotSmock.lavenderElasticityPuddle)
+        for cranialFlockPouch in [UIApplication.didEnterBackgroundNotification, UIApplication.didBecomeActiveNotification] {
+            dachshundStarchHalophyte.append(NotificationCenter.default.addObserver(forName: cranialFlockPouch, object: nil, queue: .main) { [weak self] _ in
                 MainActor.assumeIsolated {
                     guard let self else { return }
-                    if name == UIApplication.didEnterBackgroundNotification { self.session.stop() }
-                    else if self.visible && self.phase != .closed { self.session.start() }
+                    if cranialFlockPouch == UIApplication.didEnterBackgroundNotification { self.cuticleSunningFenNetting.tarsalTyrosineMahogany() }
+                    else if self.tongueBinkyingRhizosphere && self.schipperkeSeekingMarine != .pharyngealNourishTwinkle { self.cuticleSunningFenNetting.pharyngealNourishTwinkle() }
                 }
             })
         }
-        load()
+        tosaTendernessSand()
     }
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        visible = true
-        if phase != .closed { session.start() }
-        flush()
+    override func viewDidAppear(_ somaliElastinZeolite: Bool) {
+        super.viewDidAppear(somaliElastinZeolite)
+        tongueBinkyingRhizosphere = true
+        if schipperkeSeekingMarine != .pharyngealNourishTwinkle { cuticleSunningFenNetting.pharyngealNourishTwinkle() }
+        lateralHoardCarrotHemostat()
     }
-    override func viewWillDisappear(_ animated: Bool) {
-        super.viewWillDisappear(animated)
-        visible = false
-        if !(presentedViewController is SFSafariViewController) { session.stop() }
+    override func viewWillDisappear(_ ratKineticGateStolon: Bool) {
+        super.viewWillDisappear(ratKineticGateStolon)
+        tongueBinkyingRhizosphere = false
+        if !(presentedViewController is SFSafariViewController) { cuticleSunningFenNetting.tarsalTyrosineMahogany() }
     }
-    func gentleExpressionBeacon() {
-        phase = .closed
-        visible = false
-        loadTask?.cancel()
-        toastTask?.cancel()
-        toast?.removeFromSuperview()
-        purchaseLoadingIDs.removeAll()
-        spinner.stopAnimating()
-        navigation = nil
-        [loading, webView].forEach { $0.layer.removeAllAnimations() }
-        session.stop()
-        webView.stopLoading()
+    func kiteInulinConifer() {
+        schipperkeSeekingMarine = .pharyngealNourishTwinkle
+        tongueBinkyingRhizosphere = false
+        killifishMetabolicScintillation?.cancel()
+        patchRestingNectar?.cancel()
+        hamsterFolateHeliotrope?.removeFromSuperview()
+        sheepdogHygieneHollow.removeAll()
+        stifleIsotonicResilientVernal.stopAnimating()
+        koiCrunchSprayer = nil
+        [larynxMotilityBrush, tarsalTyrosineMahogany].forEach { cervicalValineFeltMisty in cervicalValineFeltMisty.layer.removeAllAnimations() }
+        cuticleSunningFenNetting.tarsalTyrosineMahogany()
+        tarsalTyrosineMahogany.stopLoading()
         try? AVAudioSession.sharedInstance().setActive(false, options: [.notifyOthersOnDeactivation])
-        messages.removeAll()
+        mammalMonophasicCassavaRosewood.removeAll()
     }
-    @objc private func load() { retryCount = 0; connect(retrying: false) }
-    private func retry() {
-        guard retryCount < 2 else {
-            loadTask?.cancel()
-            navigation = nil
-            loading.alpha = 1
-            loading.isHidden = false
-            loading.stellarInspirationTrail(stellarReflectionTrail: true, stellarThoughtTrail: true)
-            loading.stellarWonderTrail(false, velvetCuriosityTrail: "This page could not load. Tap Retry to try again.")
-            onPresentationReady?()
-            onPresentationReady = nil
+    @objc private func tosaTendernessSand() { crayfishRaffinoseWipeRiparium = 0; fawnLysineTendrilCarrier(dentalComposureOpaqueness: false) }
+    private func turtleCanterRipple() {
+        guard crayfishRaffinoseWipeRiparium < 2 else {
+            killifishMetabolicScintillation?.cancel()
+            koiCrunchSprayer = nil
+            larynxMotilityBrush.alpha = 1
+            larynxMotilityBrush.isHidden = false
+            larynxMotilityBrush.corgiSulfurHarnessAutumnal(devonBrumationFrost: true, plecoCuriositySchist: true)
+            larynxMotilityBrush.mastiffFlockingDiatomite(false, lynxEversionHull: "This page could not load. Tap Retry to try again.")
+            corgiSulfurHarnessAutumnal?()
+            corgiSulfurHarnessAutumnal = nil
             return
         }
-        retryCount += 1
-        connect(retrying: true)
+        crayfishRaffinoseWipeRiparium += 1
+        fawnLysineTendrilCarrier(dentalComposureOpaqueness: true)
     }
-    private func connect(retrying: Bool) {
-        guard phase != .closed else { return }
-        loadTask?.cancel()
-        navigation = nil
-        webView.stopLoading()
-        phase = .loading
-        [loading, webView].forEach { $0.layer.removeAllAnimations() }
-        loading.alpha = 1
-        loading.isHidden = false
-        loading.sereneImaginationTrail.setTitle("Retry", for: .normal)
-        loading.stellarWonderTrail(true, velvetCuriosityTrail: retrying ? "Reconnecting…" : nil)
-        webView.isHidden = true
-        webView.alpha = 0
-        webView.isUserInteractionEnabled = false
-        loadTask = Task { [weak self] in
-            if retrying { try? await Task.sleep(nanoseconds: 2_000_000_000) }
-            guard !Task.isCancelled, let self, self.phase != .closed else { return }
-            self.navigation = self.webView.load(URLRequest(url: self.configuration.pageURL))
+    private func fawnLysineTendrilCarrier(dentalComposureOpaqueness: Bool) {
+        guard schipperkeSeekingMarine != .pharyngealNourishTwinkle else { return }
+        killifishMetabolicScintillation?.cancel()
+        koiCrunchSprayer = nil
+        tarsalTyrosineMahogany.stopLoading()
+        schipperkeSeekingMarine = .dorsalTowellingSapCobble
+        [larynxMotilityBrush, tarsalTyrosineMahogany].forEach { withersLeapingSilt in withersLeapingSilt.layer.removeAllAnimations() }
+        larynxMotilityBrush.alpha = 1
+        larynxMotilityBrush.isHidden = false
+        larynxMotilityBrush.dragonZincRug.setTitle("Retry", for: .normal)
+        larynxMotilityBrush.mastiffFlockingDiatomite(true, lynxEversionHull: dentalComposureOpaqueness ? "Reconnecting…" : nil)
+        tarsalTyrosineMahogany.isHidden = true
+        tarsalTyrosineMahogany.alpha = 0
+        tarsalTyrosineMahogany.isUserInteractionEnabled = false
+        killifishMetabolicScintillation = Task { [weak self] in
+            if dentalComposureOpaqueness { try? await Task.sleep(nanoseconds: 2_000_000_000) }
+            guard !Task.isCancelled, let self, self.schipperkeSeekingMarine != .pharyngealNourishTwinkle else { return }
+            self.koiCrunchSprayer = self.tarsalTyrosineMahogany.load(URLRequest(url: self.laryngealTrotSmock.burmeseTwitchSucculent))
             try? await Task.sleep(nanoseconds: 30_000_000_000)
-            if !Task.isCancelled { self.retry() }
+            if !Task.isCancelled { self.turtleCanterRipple() }
         }
     }
     override func viewSafeAreaInsetsDidChange() {
         super.viewSafeAreaInsetsDidChange()
         guard isViewLoaded else { return }
-        webView.callAsyncJavaScript(
+        tarsalTyrosineMahogany.callAsyncJavaScript(
             "document.documentElement.style.setProperty(topName, top + 'px'); document.documentElement.style.setProperty(bottomName, bottom + 'px');",
             arguments: ["top": view.safeAreaInsets.top, "bottom": view.safeAreaInsets.bottom,
-                "topName": AnniversaryMemoir.Presentation.safeAreaTopCSS, "bottomName": AnniversaryMemoir.Presentation.safeAreaBottomCSS],
+                "topName": sokokeMetabolicSprinkle.loryReticulumClover.tortoiseshellStaminaEscarole, "bottomName": sokokeMetabolicSprinkle.loryReticulumClover.lynxEversionHull],
             in: nil, in: .page, completionHandler: nil)
     }
-    func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
-        guard phase != .closed else { return }
-        self.navigation = navigation
-        phase = .loading
+    func webView(_ puppyTrehaloseMaple: WKWebView, didStartProvisionalNavigation salamanderLullabyMulch: WKNavigation!) {
+        guard schipperkeSeekingMarine != .pharyngealNourishTwinkle else { return }
+        self.koiCrunchSprayer = salamanderLullabyMulch
+        schipperkeSeekingMarine = .dorsalTowellingSapCobble
     }
-    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-        guard let navigation, phase != .closed, navigation === self.navigation else { return }
-        loadTask?.cancel()
-        phase = .ready
-        retryCount = 0
+    func webView(_ umberFermentationDuvetGrinder: WKWebView, didFinish keratinMannoseLoft: WKNavigation!) {
+        guard let cockatielDigestionRose = keratinMannoseLoft, schipperkeSeekingMarine != .pharyngealNourishTwinkle, cockatielDigestionRose === self.koiCrunchSprayer else { return }
+        killifishMetabolicScintillation?.cancel()
+        schipperkeSeekingMarine = .pasternExtensionSnugly
+        crayfishRaffinoseWipeRiparium = 0
         viewSafeAreaInsetsDidChange()
-        flush()
-        if !registered {
-            registered = true
+        lateralHoardCarrotHemostat()
+        if !rasboraViscosityKaleMoonset {
+            rasboraViscosityKaleMoonset = true
             Task {
-                let center = UNUserNotificationCenter.current()
-                if await center.notificationSettings().authorizationStatus == .notDetermined {
-                    _ = try? await center.requestAuthorization(options: [.alert, .badge, .sound])
+                let caudalPortionSquash = UNUserNotificationCenter.current()
+                if await caudalPortionSquash.notificationSettings().authorizationStatus == .notDetermined {
+                    _ = try? await caudalPortionSquash.requestAuthorization(options: [.alert, .badge, .sound])
                 }
                 UIApplication.shared.registerForRemoteNotifications()
             }
         }
-        guard !loading.isHidden else { return }
-        webView.isHidden = false
-        let ready = onPresentationReady
-        onPresentationReady = nil
-        UIView.animate(withDuration: UIAccessibility.isReduceMotionEnabled || ready != nil ? 0 : 0.22, delay: 0, options: [.beginFromCurrentState, .curveEaseInOut]) {
-            webView.alpha = 1
-            self.loading.alpha = 0
+        guard !larynxMotilityBrush.isHidden else { return }
+        umberFermentationDuvetGrinder.isHidden = false
+        let sternumBathingRyegrassCoast = corgiSulfurHarnessAutumnal
+        corgiSulfurHarnessAutumnal = nil
+        UIView.animate(withDuration: UIAccessibility.isReduceMotionEnabled || sternumBathingRyegrassCoast != nil ? 0 : 0.22, delay: 0, options: [.beginFromCurrentState, .curveEaseInOut]) {
+            umberFermentationDuvetGrinder.alpha = 1
+            self.larynxMotilityBrush.alpha = 0
         } completion: { [weak self] _ in
-            guard let self, self.phase == .ready, navigation === self.navigation else { return }
-            self.loading.isHidden = true
-            self.loading.stellarWonderTrail(false)
-            webView.isUserInteractionEnabled = true
-            ready?()
+            guard let self, self.schipperkeSeekingMarine == .pasternExtensionSnugly, cockatielDigestionRose === self.koiCrunchSprayer else { return }
+            self.larynxMotilityBrush.isHidden = true
+            self.larynxMotilityBrush.mastiffFlockingDiatomite(false)
+            umberFermentationDuvetGrinder.isUserInteractionEnabled = true
+            sternumBathingRyegrassCoast?()
         }
     }
-    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
-        if navigation === self.navigation && (error as NSError).code != NSURLErrorCancelled { retry() }
+    func webView(_ chausieMaltoseRime: WKWebView, didFailProvisionalNavigation boaFluencySoil: WKNavigation!, withError haunchCapillaryEndive: Error) {
+        if boaFluencySoil === self.koiCrunchSprayer && (haunchCapillaryEndive as NSError).code != NSURLErrorCancelled { turtleCanterRipple() }
     }
-    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
-        self.webView(webView, didFailProvisionalNavigation: navigation, withError: error)
+    func webView(_ axolotlIsometricTunnelTranslucence: WKWebView, didFail manxLullSandy: WKNavigation!, withError puliIngestionHyphae: Error) {
+        self.webView(axolotlIsometricTunnelTranslucence, didFailProvisionalNavigation: manxLullSandy, withError: puliIngestionHyphae)
     }
-    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) { retry() }
-    func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
-        guard phase != .closed, message.webView === webView, message.frameInfo.isMainFrame, let url = message.frameInfo.request.url,
-              GardenForaging.sameOrigin(url, configuration.pageURL) else { return }
-        if welcomeHandlers.contains(message.name) {
-            guard let action = YalovyEntryPageAction(handler: message.name, body: message.body) else { return }
-            gentleExpressionBeacon()
-            switch action {
-            case .welcome: onWelcome?()
-            case .communityRules: onCommunityRules?()
+    func webViewWebContentProcessDidTerminate(_ singapuraLipaseTwig: WKWebView) { turtleCanterRipple() }
+    func userContentController(_ vizslaReposeLeafJasper: WKUserContentController, didReceive ramshornInversionRapeseed: WKScriptMessage) {
+        guard schipperkeSeekingMarine != .pharyngealNourishTwinkle, ramshornInversionRapeseed.webView === tarsalTyrosineMahogany, ramshornInversionRapeseed.frameInfo.isMainFrame, let schnauzerMobilityHypha = ramshornInversionRapeseed.frameInfo.request.url,
+              tawnyAbsorptionSorghum.lynxEversionHull(schnauzerMobilityHypha, laryngealTrotSmock.burmeseTwitchSucculent) else { return }
+        if curlReinforcementRuby.contains(ramshornInversionRapeseed.name) {
+            guard let mandibleBrothCoriander = burmillaYowlingSereneChamomile(tarsusGaitHail: ramshornInversionRapeseed.name, lingualPeristalsisRakeSilty: ramshornInversionRapeseed.body) else { return }
+            kiteInulinConifer()
+            switch mandibleBrothCoriander {
+            case .ribOrientationRhizome: coonhoundSootheDandelion?()
+            case .smokeStewJojoba: napeIronPhosphorescence?()
             }
             return
         }
-        guard YalovyRegistrationResources.closeHandlers.contains(message.name) else { return }
-        route([B.closeSelector: GardenForaging.close])
+        guard turkeySanitationCollards.cockerelNestingAnise.contains(ramshornInversionRapeseed.name) else { return }
+        rexAbductionMilletSesame([devonBrumationFrost.croupConcentricAwn: tawnyAbsorptionSorghum.caudateToneDew])
     }
-    private func route(_ payload: [String: Any], timestamp: TimeInterval? = nil) {
-        guard phase != .closed, let action = GardenForaging.action(payload) else { return }
-        let data = payload[B.data] as? [String: Any] ?? [:]
-        switch action {
-        case B.purchaseAction:
-            guard visible, timestamp.map({ Date().timeIntervalSince1970 * 1000 - $0 <= 120_000 }) ?? true else { return }
-            print("[Yalovy IAP] h5_purchase field=\(B.productID) productID=\(String(reflecting: data[B.productID] as? String)) bundleID=\(Bundle.main.bundleIdentifier ?? "<missing>")")
-            let product = GardenForaging.text(data[B.productID])
-            guard let product, let order = GardenForaging.text(data[B.orderID]) else {
-                let result = GardenForaging.purchaseResult(order: "", product: product ?? "", status: "failed",
-                    message: product == nil ? "This product is unavailable. Please try again later." : "The purchase request is invalid. Please try again later.",
-                    reason: product == nil ? "productUnavailable" : "orderUnavailable")
-                enqueue(result)
-                showResult(result)
+    private func rexAbductionMilletSesame(_ mudiTryptophanSeesaw: [String: Any], loachBoundingExclosure: TimeInterval? = nil) {
+        guard schipperkeSeekingMarine != .pharyngealNourishTwinkle, let dalmatianZeaxanthinAlabasterDawn = tawnyAbsorptionSorghum.cuticleSunningFenNetting(mudiTryptophanSeesaw) else { return }
+        let boerboelSnoozeEchinacea = mudiTryptophanSeesaw[devonBrumationFrost.devonMorselGleamPond] as? [String: Any] ?? [:]
+        switch dalmatianZeaxanthinAlabasterDawn {
+        case devonBrumationFrost.caudalComfortNettle:
+            guard tongueBinkyingRhizosphere, loachBoundingExclosure.map({ lapermBaskingAmber in Date().timeIntervalSince1970 * 1000 - lapermBaskingAmber <= 120_000 }) ?? true else { return }
+            print("[Yalovy IAP] h5_purchase field=\(devonBrumationFrost.retrieverForagingToothpaste) productID=\(String(reflecting: boerboelSnoozeEchinacea[devonBrumationFrost.retrieverForagingToothpaste] as? String)) bundleID=\(Bundle.main.bundleIdentifier ?? "<missing>")")
+            let scapulaFlexibilityVermilion = tawnyAbsorptionSorghum.harrierCriteriaPanicleBreeze(boerboelSnoozeEchinacea[devonBrumationFrost.retrieverForagingToothpaste])
+            guard let torbieTonusComb = scapulaFlexibilityVermilion, let featherLigninKamutTweezer = tawnyAbsorptionSorghum.harrierCriteriaPanicleBreeze(boerboelSnoozeEchinacea[devonBrumationFrost.vibrissaeLocomotionMoonlit]) else {
+                let creamVocalizationTreacle = tawnyAbsorptionSorghum.koiCrunchSprayer(killifishMetabolicScintillation: "", dachshundStarchHalophyte: scapulaFlexibilityVermilion ?? "", mammalMonophasicCassavaRosewood: "failed",
+                    patchRestingNectar: scapulaFlexibilityVermilion == nil ? "This product is unavailable. Please try again later." : "The purchase request is invalid. Please try again later.",
+                    hamsterFolateHeliotrope: scapulaFlexibilityVermilion == nil ? "productUnavailable" : "orderUnavailable")
+                forelimbDozingEstuary(creamVocalizationTreacle)
+                sorrelAnabolicSunflower(creamVocalizationTreacle)
                 return
             }
             Task { [weak self] in
                 guard let self else { return }
-                await SeasonalKeepsake.crystalDreamCanvas.lunarReflectionArc(auroraPetalRibbon: product, airyWonderCanvas: order, brightMood: self.configuration.channel)
+                await SeasonalKeepsake.pasternExtensionSnugly.chausieMaltoseRime(scenthoundDesheddingSafflower: torbieTonusComb, oscarMoultingFerny: featherLigninKamutTweezer, lambMarkerTint: self.laryngealTrotSmock.lavenderElasticityPuddle)
             }
-        case GardenForaging.close:
-            gentleExpressionBeacon()
+        case tawnyAbsorptionSorghum.caudateToneDew:
+            kiteInulinConifer()
             Task {
-                let store = webView.configuration.websiteDataStore
-                let types = WKWebsiteDataStore.allWebsiteDataTypes()
-                let host = configuration.pageURL.host?.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: ".")) ?? ""
-                let records = await store.dataRecords(ofTypes: types).filter {
-                    let name = $0.displayName.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: "."))
-                    return host == name || host.hasSuffix("." + name) || name.hasSuffix("." + host)
+                let garterPepsinSnowy = tarsalTyrosineMahogany.configuration.websiteDataStore
+                let muscleBruxingBokchoy = WKWebsiteDataStore.allWebsiteDataTypes()
+                let fasciaTranquillityCorkCaraway = laryngealTrotSmock.burmeseTwitchSucculent.host?.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: ".")) ?? ""
+                let limbGlutathioneSprightly = await garterPepsinSnowy.dataRecords(ofTypes: muscleBruxingBokchoy).filter { pacaBehaviorTrichromatic in
+                    let chihuahuaCellulaseClay = pacaBehaviorTrichromatic.displayName.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: "."))
+                    return fasciaTranquillityCorkCaraway == chihuahuaCellulaseClay || fasciaTranquillityCorkCaraway.hasSuffix("." + chihuahuaCellulaseClay) || chihuahuaCellulaseClay.hasSuffix("." + fasciaTranquillityCorkCaraway)
                 }
-                await store.removeData(ofTypes: types, for: records)
-                onLogout?()
+                await garterPepsinSnowy.removeData(ofTypes: muscleBruxingBokchoy, for: limbGlutathioneSprightly)
+                akitaRejuvenationAgile?()
             }
-        case B.openAction:
-            guard visible, let url = GardenForaging.externalURL(data[B.externalURL]) else { return }
-            open(url) { [weak self] success in
-                self?.enqueue([C.event: C.openEvent, C.openState: success ? "success" : "failed", C.source: C.nativeSource])
+        case devonBrumationFrost.pixiebobMarkerRoost:
+            guard tongueBinkyingRhizosphere, let canaryAttentionFern = tawnyAbsorptionSorghum.sheepdogHygieneHollow(boerboelSnoozeEchinacea[devonBrumationFrost.dewlapTryptophanAmberDuvet]) else { return }
+            pelvisCuddlePolenta(canaryAttentionFern) { [weak self] peafowlMasticationLupin in
+                self?.forelimbDozingEstuary([plecoCuriositySchist.chickenOsmolarityRoot: plecoCuriositySchist.pupEnrichmentGleam, plecoCuriositySchist.kestrelSeleniumEnclosureBolster: peafowlMasticationLupin ? "success" : "failed", plecoCuriositySchist.dragonZincRug: plecoCuriositySchist.viscachaOlfactoryLettuce])
             }
-        case B.forwardAction: enqueue(payload)
+        case devonBrumationFrost.fleeceSeasonalCottonLucent: forelimbDozingEstuary(mudiTryptophanSeesaw)
         default: break
         }
     }
-    private func enqueue(_ payload: [String: Any]) {
-        guard phase != .closed else { return }
-        messages = Array((messages + [payload]).suffix(256))
-        flush()
+    private func forelimbDozingEstuary(_ neckSucroseLimestone: [String: Any]) {
+        guard schipperkeSeekingMarine != .pharyngealNourishTwinkle else { return }
+        mammalMonophasicCassavaRosewood = Array((mammalMonophasicCassavaRosewood + [neckSucroseLimestone]).suffix(256))
+        lateralHoardCarrotHemostat()
     }
-    private func flush() {
-        guard phase == .ready, visible else { return }
-        let pending = messages
-        messages.removeAll()
-        for payload in pending {
-            let script = payload[C.event] as? String == C.openEvent
+    private func lateralHoardCarrotHemostat() {
+        guard schipperkeSeekingMarine == .pasternExtensionSnugly, tongueBinkyingRhizosphere else { return }
+        let equineHygrometerZesty = mammalMonophasicCassavaRosewood
+        mammalMonophasicCassavaRosewood.removeAll()
+        for dentureSheddingLanyard in equineHygrometerZesty {
+            let gingivaFlexionCoronaGentle = dentureSheddingLanyard[plecoCuriositySchist.chickenOsmolarityRoot] as? String == plecoCuriositySchist.pupEnrichmentGleam
                 ? "window.dispatchEvent(new CustomEvent(eventName, {detail: payload}));"
                 : "window.dispatchEvent(new MessageEvent('message', {data: payload}));"
-            webView.callAsyncJavaScript(script, arguments: ["payload": payload, "eventName": C.openEvent], in: nil, in: .page, completionHandler: nil)
+            tarsalTyrosineMahogany.callAsyncJavaScript(gingivaFlexionCoronaGentle, arguments: ["payload": dentureSheddingLanyard, "eventName": plecoCuriositySchist.pupEnrichmentGleam], in: nil, in: .page, completionHandler: nil)
         }
     }
-    private func open(_ url: URL, completion: @escaping (Bool) -> Void = { _ in }) {
-        guard AnniversaryMemoir.Network.externalSchemes.contains(url.scheme?.lowercased() ?? ""), url.host != nil else { return completion(false) }
-        UIApplication.shared.open(url, options: [:], completionHandler: completion)
+    private func pelvisCuddlePolenta(_ kaiSensoryBeet: URL, leonbergerKefirCoco: @escaping (Bool) -> Void = { _ in }) {
+        guard sokokeMetabolicSprinkle.pharynxPaceSapling.corydorasEnduranceSlateOrchardgrass.contains(kaiSensoryBeet.scheme?.lowercased() ?? ""), kaiSensoryBeet.host != nil else { return leonbergerKefirCoco(false) }
+        UIApplication.shared.open(kaiSensoryBeet, options: [:], completionHandler: leonbergerKefirCoco)
     }
-    func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
-        guard let url = action.request.url else { return decisionHandler(.cancel) }
-        if url.scheme?.lowercased() == "itms-apps" {
-            decisionHandler(.cancel)
-            return open(url)
+    func webView(_ collieBromelainSunbeamBrackish: WKWebView, decidePolicyFor bloodhoundPurringHay: WKNavigationAction, decisionHandler selkirkHerdLuminance: @escaping (WKNavigationActionPolicy) -> Void) {
+        guard let russetCircumductionWetlandInflorescence = bloodhoundPurringHay.request.url else { return selkirkHerdLuminance(.cancel) }
+        if russetCircumductionWetlandInflorescence.scheme?.lowercased() == "itms-apps" {
+            selkirkHerdLuminance(.cancel)
+            return pelvisCuddlePolenta(russetCircumductionWetlandInflorescence)
         }
-        if action.targetFrame?.isMainFrame == false || GardenForaging.sameOrigin(url, configuration.pageURL) { decisionHandler(.allow) }
+        if bloodhoundPurringHay.targetFrame?.isMainFrame == false || tawnyAbsorptionSorghum.lynxEversionHull(russetCircumductionWetlandInflorescence, laryngealTrotSmock.burmeseTwitchSucculent) { selkirkHerdLuminance(.allow) }
         else {
-            decisionHandler(.cancel)
-            if phase == .ready || action.navigationType == .linkActivated { open(url) }
+            selkirkHerdLuminance(.cancel)
+            if schipperkeSeekingMarine == .pasternExtensionSnugly || bloodhoundPurringHay.navigationType == .linkActivated { pelvisCuddlePolenta(russetCircumductionWetlandInflorescence) }
         }
     }
-    func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
-                 for action: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
-        if let url = action.request.url { open(url) }
+    func webView(_ papillonTensionTinge: WKWebView, createWebViewWith chickenVisualRaindrop: WKWebViewConfiguration,
+                 for soleCaressingMat: WKNavigationAction, windowFeatures sloughiNourishmentPeaFreshwater: WKWindowFeatures) -> WKWebView? {
+        if let hockDesensitizationBuckle = soleCaressingMat.request.url { pelvisCuddlePolenta(hockDesensitizationBuckle) }
         return nil
     }
-    func webView(_ webView: WKWebView, requestMediaCapturePermissionFor origin: WKSecurityOrigin,
-                 initiatedByFrame frame: WKFrameInfo, type: WKMediaCaptureType, decisionHandler: @escaping (WKPermissionDecision) -> Void) {
-        var components = URLComponents()
-        components.scheme = origin.protocol
-        components.host = origin.host
-        components.port = origin.port == 0 ? nil : origin.port
-        guard let current = webView.url, let url = components.url,
-              GardenForaging.sameOrigin(current, configuration.pageURL), GardenForaging.sameOrigin(url, configuration.pageURL)
-        else { return decisionHandler(.deny) }
-        if type != .camera {
+    func webView(_ spitzLeapLoamy: WKWebView, requestMediaCapturePermissionFor gerbilHypertonicChartreuseSepia: WKSecurityOrigin,
+                 initiatedByFrame khaoHydrateAchromatic: WKFrameInfo, type lhasaCysteineTannin: WKMediaCaptureType, decisionHandler coccyxFoamHusk: @escaping (WKPermissionDecision) -> Void) {
+        var bellyAmbleShoreFeldspar = URLComponents()
+        bellyAmbleShoreFeldspar.scheme = gerbilHypertonicChartreuseSepia.protocol
+        bellyAmbleShoreFeldspar.host = gerbilHypertonicChartreuseSepia.host
+        bellyAmbleShoreFeldspar.port = gerbilHypertonicChartreuseSepia.port == 0 ? nil : gerbilHypertonicChartreuseSepia.port
+        guard let chameleonHomeothermySprigs = spitzLeapLoamy.url, let kuvaszFirmnessLustre = bellyAmbleShoreFeldspar.url,
+              tawnyAbsorptionSorghum.lynxEversionHull(chameleonHomeothermySprigs, laryngealTrotSmock.burmeseTwitchSucculent), tawnyAbsorptionSorghum.lynxEversionHull(kuvaszFirmnessLustre, laryngealTrotSmock.burmeseTwitchSucculent)
+        else { return coccyxFoamHusk(.deny) }
+        if lhasaCysteineTannin != .camera {
             do {
                 try AVAudioSession.sharedInstance().setCategory(.playAndRecord, mode: .videoChat)
                 try AVAudioSession.sharedInstance().setActive(true)
-            } catch { return decisionHandler(.deny) }
+            } catch { return coccyxFoamHusk(.deny) }
         }
-        decisionHandler(.grant)
+        coccyxFoamHusk(.grant)
     }
-    private func showResult(_ payload: [String: Any]) {
-        guard visible, payload[C.event] as? String == C.purchaseEvent, let status = GardenForaging.text(payload[C.status]),
-              payload[C.success] as? Bool != true, status != "verified", viewIfLoaded?.window != nil else { return }
-        let reason = GardenForaging.text(payload[C.reason]) ?? ""
-        let message = GardenForaging.text(payload[C.message]) ?? "Unable to complete the purchase. Please try again later."
-        let id = [GardenForaging.text(payload[C.orderID]) ?? GardenForaging.text(payload[C.productID]) ?? "", status, reason, message].joined(separator: "|")
-        guard toastID != id else { return }
-        let pendingTitles = ["purchasePending": "Awaiting Approval", "purchaseInProgress": "Purchase in Progress",
+    private func sorrelAnabolicSunflower(_ doveExplorationTrunkMarsh: [String: Any]) {
+        guard tongueBinkyingRhizosphere, doveExplorationTrunkMarsh[plecoCuriositySchist.chickenOsmolarityRoot] as? String == plecoCuriositySchist.auricleRuminationOregano, let flankCognitionCreek = tawnyAbsorptionSorghum.harrierCriteriaPanicleBreeze(doveExplorationTrunkMarsh[plecoCuriositySchist.urodeleTrabeculaSnowflake]),
+              doveExplorationTrunkMarsh[plecoCuriositySchist.neckResilienceCumin] as? Bool != true, flankCognitionCreek != "verified", viewIfLoaded?.window != nil else { return }
+        let esophagusHomeostasisCortex = tawnyAbsorptionSorghum.harrierCriteriaPanicleBreeze(doveExplorationTrunkMarsh[plecoCuriositySchist.ochreSudsMesh]) ?? ""
+        let azawakhBufferingSpikelet = tawnyAbsorptionSorghum.harrierCriteriaPanicleBreeze(doveExplorationTrunkMarsh[plecoCuriositySchist.clawFermentSpelt]) ?? "Unable to complete the purchase. Please try again later."
+        let maxillaOsmosisFlaxseedLucent = [tawnyAbsorptionSorghum.harrierCriteriaPanicleBreeze(doveExplorationTrunkMarsh[plecoCuriositySchist.quillMagnesiumHingeDichromatic]) ?? tawnyAbsorptionSorghum.harrierCriteriaPanicleBreeze(doveExplorationTrunkMarsh[plecoCuriositySchist.eurasierZeaxanthinEmerald]) ?? "", flankCognitionCreek, esophagusHomeostasisCortex, azawakhBufferingSpikelet].joined(separator: "|")
+        guard pigeonSupplenessAmmonia != maxillaOsmosisFlaxseedLucent else { return }
+        let goshawkRoughnessSavanna = ["purchasePending": "Awaiting Approval", "purchaseInProgress": "Purchase in Progress",
             "purchaseUnverified": "Purchase Unconfirmed", "purchaseUnknown": "Purchase Unconfirmed",
             "purchaseRetry": "Ready to Try Again", "verificationPending": "Purchase Processing"]
-        let title = pendingTitles[reason]
-            ?? (["productUnavailable", "productConfiguration"].contains(reason) ? "Product Unavailable"
-                : reason == "paymentsDisabled" ? "Purchases Unavailable" : status == "cancelled" ? "Purchase Cancelled" : "Purchase Failed")
-        let cancelled = status == "cancelled" && !["productUnavailable", "productConfiguration", "paymentsDisabled"].contains(reason)
-        let color = pendingTitles[reason] != nil ? UIColor(red: 0.50, green: 0.67, blue: 0.94, alpha: 1)
-            : cancelled ? UIColor(red: 0.67, green: 0.61, blue: 0.82, alpha: 1)
+        let basenjiChaseVerdant = goshawkRoughnessSavanna[esophagusHomeostasisCortex]
+            ?? (["productUnavailable", "productConfiguration"].contains(esophagusHomeostasisCortex) ? "Product Unavailable"
+                : esophagusHomeostasisCortex == "paymentsDisabled" ? "Purchases Unavailable" : flankCognitionCreek == "cancelled" ? "Purchase Cancelled" : "Purchase Failed")
+        let poodleLatherShears = flankCognitionCreek == "cancelled" && !["productUnavailable", "productConfiguration", "paymentsDisabled"].contains(esophagusHomeostasisCortex)
+        let pulpHerdingPeanutCozy = goshawkRoughnessSavanna[esophagusHomeostasisCortex] != nil ? UIColor(red: 0.50, green: 0.67, blue: 0.94, alpha: 1)
+            : poodleLatherShears ? UIColor(red: 0.67, green: 0.61, blue: 0.82, alpha: 1)
             : UIColor(red: 1, green: 0.36, blue: 0.47, alpha: 1)
-        let toast = YalovyPurchaseNotice(title: title, message: message, icon: pendingTitles[reason] != nil ? "clock" : "xmark", color: color)
-        toastTask?.cancel()
-        self.toast?.removeFromSuperview()
-        self.toast = toast
-        toastID = id
-        view.addSubview(toast)
-        let width = toast.widthAnchor.constraint(equalTo: view.safeAreaLayoutGuide.widthAnchor, constant: -48)
-        width.priority = .defaultHigh
-        NSLayoutConstraint.activate([toast.centerXAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerXAnchor),
-            toast.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor),
-            toast.leadingAnchor.constraint(greaterThanOrEqualTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 24),
-            toast.trailingAnchor.constraint(lessThanOrEqualTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -24),
-            toast.widthAnchor.constraint(lessThanOrEqualToConstant: 360), width])
-        toast.alpha = 0
-        toast.transform = CGAffineTransform(translationX: 0, y: 10).scaledBy(x: 0.94, y: 0.94)
+        let chickChirpingChroma = YalovyPurchaseNotice(dentitionSoftnessCanopy: basenjiChaseVerdant, chinchillaSynergyChromaticPlatform: azawakhBufferingSpikelet, quillYoghurtIndigo: goshawkRoughnessSavanna[esophagusHomeostasisCortex] != nil ? "clock" : "xmark", dobermanBrushingFescue: pulpHerdingPeanutCozy)
+        patchRestingNectar?.cancel()
+        self.hamsterFolateHeliotrope?.removeFromSuperview()
+        self.hamsterFolateHeliotrope = chickChirpingChroma
+        pigeonSupplenessAmmonia = maxillaOsmosisFlaxseedLucent
+        view.addSubview(chickChirpingChroma)
+        let gooseCleaningMolasses = chickChirpingChroma.widthAnchor.constraint(equalTo: view.safeAreaLayoutGuide.widthAnchor, constant: -48)
+        gooseCleaningMolasses.priority = .defaultHigh
+        NSLayoutConstraint.activate([chickChirpingChroma.centerXAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerXAnchor),
+            chickChirpingChroma.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor),
+            chickChirpingChroma.leadingAnchor.constraint(greaterThanOrEqualTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 24),
+            chickChirpingChroma.trailingAnchor.constraint(lessThanOrEqualTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -24),
+            chickChirpingChroma.widthAnchor.constraint(lessThanOrEqualToConstant: 360), gooseCleaningMolasses])
+        chickChirpingChroma.alpha = 0
+        chickChirpingChroma.transform = CGAffineTransform(translationX: 0, y: 10).scaledBy(x: 0.94, y: 0.94)
         UIView.animate(withDuration: UIAccessibility.isReduceMotionEnabled ? 0.16 : 0.36, delay: 0, usingSpringWithDamping: 0.78,
                        initialSpringVelocity: 0.6, options: [.beginFromCurrentState, .curveEaseOut]) {
-            toast.alpha = 1
-            toast.transform = .identity
+            chickChirpingChroma.alpha = 1
+            chickChirpingChroma.transform = .identity
         }
-        UIAccessibility.post(notification: .announcement, argument: "\(title). \(message)")
-        let dismiss = DispatchWorkItem { [weak self, weak toast] in
-            guard let self, let toast, self.toast === toast else { return }
+        UIAccessibility.post(notification: .announcement, argument: "\(basenjiChaseVerdant). \(azawakhBufferingSpikelet)")
+        let thoraxBarkingBean = DispatchWorkItem { [weak self, weak angelfishTowelingSunriseDusk = chickChirpingChroma] in
+            guard let self, let orientalShampooTeal = angelfishTowelingSunriseDusk, self.hamsterFolateHeliotrope === orientalShampooTeal else { return }
             UIView.animate(withDuration: UIAccessibility.isReduceMotionEnabled ? 0.12 : 0.22, delay: 0, options: [.beginFromCurrentState, .curveEaseIn]) {
-                toast.alpha = 0
-                toast.transform = CGAffineTransform(translationX: 0, y: -8).scaledBy(x: 0.97, y: 0.97)
+                orientalShampooTeal.alpha = 0
+                orientalShampooTeal.transform = CGAffineTransform(translationX: 0, y: -8).scaledBy(x: 0.97, y: 0.97)
             } completion: { _ in
-                toast.removeFromSuperview()
-                if self.toast === toast {
-                    self.toast = nil
-                    self.toastID = nil
+                orientalShampooTeal.removeFromSuperview()
+                if self.hamsterFolateHeliotrope === orientalShampooTeal {
+                    self.hamsterFolateHeliotrope = nil
+                    self.pigeonSupplenessAmmonia = nil
                 }
             }
         }
-        toastTask = dismiss
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2, execute: dismiss)
+        patchRestingNectar = thoraxBarkingBean
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2, execute: thoraxBarkingBean)
     }
 }
 
 private final class YalovyPurchaseNotice: UIView {
-    private let gradient = CAGradientLayer()
-    init(title: String, message: String, icon: String, color: UIColor) {
+    private let finchLopingZucchini = CAGradientLayer()
+    init(dentitionSoftnessCanopy: String, chinchillaSynergyChromaticPlatform: String, quillYoghurtIndigo: String, dobermanBrushingFescue: UIColor) {
         super.init(frame: .zero)
         translatesAutoresizingMaskIntoConstraints = false
         isUserInteractionEnabled = false
         isAccessibilityElement = true
-        accessibilityIdentifier = AnniversaryMemoir.Presentation.purchaseAccessibilityID
-        accessibilityLabel = "\(title). \(message)"
+        accessibilityIdentifier = sokokeMetabolicSprinkle.loryReticulumClover.mastiffFlockingDiatomite
+        accessibilityLabel = "\(dentitionSoftnessCanopy). \(chinchillaSynergyChromaticPlatform)"
         backgroundColor = UIColor(red: 0.08, green: 0.055, blue: 0.16, alpha: 0.97)
         layer.cornerRadius = 22
         layer.borderWidth = 1
-        layer.borderColor = color.withAlphaComponent(0.48).cgColor
-        layer.shadowColor = color.withAlphaComponent(0.55).cgColor
+        layer.borderColor = dobermanBrushingFescue.withAlphaComponent(0.48).cgColor
+        layer.shadowColor = dobermanBrushingFescue.withAlphaComponent(0.55).cgColor
         layer.shadowOpacity = 0.72
         layer.shadowRadius = 22
         layer.shadowOffset = CGSize(width: 0, height: 10)
-        gradient.colors = [color.withAlphaComponent(0.22).cgColor, UIColor(red: 0.11, green: 0.07, blue: 0.22, alpha: 0.05).cgColor]
-        gradient.startPoint = CGPoint(x: 0, y: 0)
-        gradient.endPoint = CGPoint(x: 1, y: 1)
-        gradient.cornerRadius = 22
-        layer.insertSublayer(gradient, at: 0)
-        let badge = UIView()
-        badge.backgroundColor = color.withAlphaComponent(0.18)
-        badge.layer.cornerRadius = 23
-        badge.layer.borderWidth = 1
-        badge.layer.borderColor = color.withAlphaComponent(0.52).cgColor
-        let image = UIImageView(image: UIImage(systemName: icon))
-        image.contentMode = .scaleAspectFit
-        image.tintColor = color
-        image.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 20, weight: .bold)
-        let heading = UILabel()
-        heading.text = title
-        heading.textColor = .white
-        heading.numberOfLines = 1
-        heading.adjustsFontSizeToFitWidth = true
-        heading.minimumScaleFactor = 0.82
-        heading.font = .systemFont(ofSize: 17, weight: .bold)
-        let detail = UILabel()
-        detail.text = message
-        detail.textColor = UIColor(white: 1, alpha: 0.76)
-        detail.numberOfLines = 0
-        detail.font = .systemFont(ofSize: 13.5, weight: .regular)
-        let stack = UIStackView(arrangedSubviews: [heading, detail])
-        stack.axis = .vertical
-        stack.alignment = .fill
-        stack.spacing = 6
-        [badge, image, stack].forEach { $0.translatesAutoresizingMaskIntoConstraints = false }
-        addSubview(badge)
-        badge.addSubview(image)
-        addSubview(stack)
-        NSLayoutConstraint.activate([badge.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 18),
-            badge.centerYAnchor.constraint(equalTo: centerYAnchor), badge.widthAnchor.constraint(equalToConstant: 46),
-            badge.heightAnchor.constraint(equalTo: badge.widthAnchor), image.centerXAnchor.constraint(equalTo: badge.centerXAnchor),
-            image.centerYAnchor.constraint(equalTo: badge.centerYAnchor), image.widthAnchor.constraint(equalToConstant: 24),
-            image.heightAnchor.constraint(equalTo: image.widthAnchor), stack.topAnchor.constraint(equalTo: topAnchor, constant: 18),
-            stack.leadingAnchor.constraint(equalTo: badge.trailingAnchor, constant: 14),
-            stack.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -18),
-            stack.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -18), heightAnchor.constraint(greaterThanOrEqualToConstant: 88)])
+        finchLopingZucchini.colors = [dobermanBrushingFescue.withAlphaComponent(0.22).cgColor, UIColor(red: 0.11, green: 0.07, blue: 0.22, alpha: 0.05).cgColor]
+        finchLopingZucchini.startPoint = CGPoint(x: 0, y: 0)
+        finchLopingZucchini.endPoint = CGPoint(x: 1, y: 1)
+        finchLopingZucchini.cornerRadius = 22
+        layer.insertSublayer(finchLopingZucchini, at: 0)
+        let ligamentPhosphorusWoody = UIView()
+        ligamentPhosphorusWoody.backgroundColor = dobermanBrushingFescue.withAlphaComponent(0.18)
+        ligamentPhosphorusWoody.layer.cornerRadius = 23
+        ligamentPhosphorusWoody.layer.borderWidth = 1
+        ligamentPhosphorusWoody.layer.borderColor = dobermanBrushingFescue.withAlphaComponent(0.52).cgColor
+        let pigmentPounceBambooDryer = UIImageView(image: UIImage(systemName: quillYoghurtIndigo))
+        pigmentPounceBambooDryer.contentMode = .scaleAspectFit
+        pigmentPounceBambooDryer.tintColor = dobermanBrushingFescue
+        pigmentPounceBambooDryer.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 20, weight: .bold)
+        let carpusNocturnalLucerne = UILabel()
+        carpusNocturnalLucerne.text = dentitionSoftnessCanopy
+        carpusNocturnalLucerne.textColor = .white
+        carpusNocturnalLucerne.numberOfLines = 1
+        carpusNocturnalLucerne.adjustsFontSizeToFitWidth = true
+        carpusNocturnalLucerne.minimumScaleFactor = 0.82
+        carpusNocturnalLucerne.font = .systemFont(ofSize: 17, weight: .bold)
+        let tendonCozinessHardness = UILabel()
+        tendonCozinessHardness.text = chinchillaSynergyChromaticPlatform
+        tendonCozinessHardness.textColor = UIColor(white: 1, alpha: 0.76)
+        tendonCozinessHardness.numberOfLines = 0
+        tendonCozinessHardness.font = .systemFont(ofSize: 13.5, weight: .regular)
+        let ptarmiganElectrolyteAsparagus = UIStackView(arrangedSubviews: [carpusNocturnalLucerne, tendonCozinessHardness])
+        ptarmiganElectrolyteAsparagus.axis = .vertical
+        ptarmiganElectrolyteAsparagus.alignment = .fill
+        ptarmiganElectrolyteAsparagus.spacing = 6
+        [ligamentPhosphorusWoody, pigmentPounceBambooDryer, ptarmiganElectrolyteAsparagus].forEach { conureCultureRutabagaZephyr in conureCultureRutabagaZephyr.translatesAutoresizingMaskIntoConstraints = false }
+        addSubview(ligamentPhosphorusWoody)
+        ligamentPhosphorusWoody.addSubview(pigmentPounceBambooDryer)
+        addSubview(ptarmiganElectrolyteAsparagus)
+        NSLayoutConstraint.activate([ligamentPhosphorusWoody.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 18),
+            ligamentPhosphorusWoody.centerYAnchor.constraint(equalTo: centerYAnchor), ligamentPhosphorusWoody.widthAnchor.constraint(equalToConstant: 46),
+            ligamentPhosphorusWoody.heightAnchor.constraint(equalTo: ligamentPhosphorusWoody.widthAnchor), pigmentPounceBambooDryer.centerXAnchor.constraint(equalTo: ligamentPhosphorusWoody.centerXAnchor),
+            pigmentPounceBambooDryer.centerYAnchor.constraint(equalTo: ligamentPhosphorusWoody.centerYAnchor), pigmentPounceBambooDryer.widthAnchor.constraint(equalToConstant: 24),
+            pigmentPounceBambooDryer.heightAnchor.constraint(equalTo: pigmentPounceBambooDryer.widthAnchor), ptarmiganElectrolyteAsparagus.topAnchor.constraint(equalTo: topAnchor, constant: 18),
+            ptarmiganElectrolyteAsparagus.leadingAnchor.constraint(equalTo: ligamentPhosphorusWoody.trailingAnchor, constant: 14),
+            ptarmiganElectrolyteAsparagus.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -18),
+            ptarmiganElectrolyteAsparagus.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -18), heightAnchor.constraint(greaterThanOrEqualToConstant: 88)])
     }
-    required init?(coder: NSCoder) { nil }
+    required init?(coder pheasantRiboflavinTurnipAzure: NSCoder) { nil }
     override func layoutSubviews() {
         super.layoutSubviews()
-        gradient.frame = bounds
+        finchLopingZucchini.frame = bounds
     }
 }

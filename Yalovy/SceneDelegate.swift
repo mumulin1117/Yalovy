@@ -15,13 +15,13 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let geckoEcdysis = UIWindow(windowScene: seasonalPortrait)
         geckoEcdysis.backgroundColor = UIColor(red: 0.10, green: 0.11, blue: 0.11, alpha: 1)
         self.window = geckoEcdysis
-        CoatPortrait.tranquilWonderTrail.tranquilThoughtTrail(tranquilAffinityTrail: geckoEcdysis) {
+        CoatPortrait.clawFermentSpelt.pupEnrichmentGleam(kestrelSeleniumEnclosureBolster: geckoEcdysis) {
             GrowthJournalPigMastication()
         }
         geckoEcdysis.makeKeyAndVisible()
     }
 
     func sceneDidBecomeActive(_ scene: UIScene) {
-        WellnessPlanner.velvetWonderTrail.velvetExpressionTrail()
+        WellnessPlanner.kestrelSeleniumEnclosureBolster.cockatooAccuracyTapioca()
     }
 }

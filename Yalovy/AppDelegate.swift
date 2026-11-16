@@ -10,7 +10,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         _ = householdRoutine
         _ = annualRetrospective
         MemoryKeepsake.annualKeepsake.maturityChronicle()
-        configureYalovyBServices()
+        dorsalTowellingSapCobble()
         return true
     }
 

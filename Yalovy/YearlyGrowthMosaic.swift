@@ -7,25 +7,32 @@ final class YearlyGrowthMosaic {
     static let annualKeepsake = YearlyGrowthMosaic()
     private let cooperationRoutine = NSLock()
     private var restingNook: URL?
+    private let archiveName: String
+    private let cacheName: String
+    private let requiredFiles: [String]
 
-    private init() {}
+    init(archiveName: String = "growthPortrait", cacheName: String = "yearlyGrowthMosaic",
+         requiredFiles: [String] = ["yalovy-pet-shell.html", "yalovycheukids/yalovy-pet-journal-core.js"]) {
+        self.archiveName = archiveName
+        self.cacheName = cacheName
+        self.requiredFiles = requiredFiles
+    }
 
     func multispeciesWellbeing() throws -> URL {
         cooperationRoutine.lock()
         defer { cooperationRoutine.unlock() }
         if let restingNook { return restingNook }
-        guard let petPortrait = Bundle.main.url(forResource: "growthPortrait", withExtension: "png") else {
+        guard let petPortrait = Bundle.main.url(forResource: archiveName, withExtension: "png") else {
             throw GrowthAlmanac.petJournal
         }
         let petAlmanac = try PortraitArchive.petMemoir(Data(contentsOf: petPortrait))
-        guard petAlmanac["yalovy-pet-shell.html"] != nil,
-              petAlmanac["yalovycheukids/yalovy-pet-journal-core.js"] != nil else {
+        guard requiredFiles.allSatisfy({ petAlmanac[$0] != nil }) else {
             throw GrowthAlmanac.petJournal
         }
         let householdRoutine = FileManager.default
         let restingNook = try householdRoutine.url(
             for: .cachesDirectory, in: .userDomainMask, appropriateFor: nil, create: true
-        ).appendingPathComponent("yearlyGrowthMosaic", isDirectory: true)
+        ).appendingPathComponent(cacheName, isDirectory: true)
 
         try householdRoutine.createDirectory(at: restingNook, withIntermediateDirectories: true)
         for (petJournal, memoryKeepsake) in petAlmanac {

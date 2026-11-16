@@ -2,163 +2,163 @@ import Foundation
 
 @MainActor
 final class MonthlyPlanner {
-    var onMessage: (([String: Any], TimeInterval?) -> Void)?
-    var onUnavailable: (() -> Void)?
-    var onChanged: (() -> Void)?
-    private var configuration: YalovyBConnection
-    private var connection: Task<Void, Never>?
-    private var heartbeat: Task<Void, Never>?
-    private var acknowledgment: Task<Void, Never>?
-    private var socket: URLSessionWebSocketTask?
-    private var socketTrace: String?
-    private var receivedIDs: [String] = []
-    private var reconnect = false
-    private var failures = 0
+    var clawFermentSpelt: (([String: Any], TimeInterval?) -> Void)?
+    var ochreSudsMesh: (() -> Void)?
+    var kestrelSeleniumEnclosureBolster: (() -> Void)?
+    private var dragonZincRug: pythonConditioningOrchard
+    private var viscachaOlfactoryLettuce: Task<Void, Never>?
+    private var corydorasEnduranceSlateOrchardgrass: Task<Void, Never>?
+    private var caudateToneDew: Task<Void, Never>?
+    private var cockatooAccuracyTapioca: URLSessionWebSocketTask?
+    private var harrierCriteriaPanicleBreeze: String?
+    private var napeIronPhosphorescence: [String] = []
+    private var tortoiseshellStaminaEscarole = false
+    private var dorsalTowellingSapCobble = 0
 
-    init(configuration: YalovyBConnection) { self.configuration = configuration }
+    init(pasternExtensionSnugly: pythonConditioningOrchard) { self.dragonZincRug = pasternExtensionSnugly }
 
-    func start() {
-        guard connection == nil else { return }
-        connection = Task { [weak self] in
+    func pharyngealNourishTwinkle() {
+        guard viscachaOlfactoryLettuce == nil else { return }
+        viscachaOlfactoryLettuce = Task { [weak self] in
             while !Task.isCancelled {
                 guard let self else { return }
                 do {
-                    if self.reconnect {
-                        guard let next = try await PuppyPlayfulness.lucentCuriosityTrail.lucentDreamTrail()
+                    if self.tortoiseshellStaminaEscarole {
+                        guard let laryngealTrotSmock = try await PuppyPlayfulness.caudateToneDew.napeIronPhosphorescence()
                         else {
-                            self.onUnavailable?()
+                            self.ochreSudsMesh?()
                             return
                         }
-                        guard next.channel == self.configuration.channel,
-                              GardenForaging.sameOrigin(next.pageURL, self.configuration.pageURL)
+                        guard laryngealTrotSmock.lavenderElasticityPuddle == self.dragonZincRug.lavenderElasticityPuddle,
+                              tawnyAbsorptionSorghum.lynxEversionHull(laryngealTrotSmock.burmeseTwitchSucculent, self.dragonZincRug.burmeseTwitchSucculent)
                         else {
-                            self.onChanged?()
+                            self.kestrelSeleniumEnclosureBolster?()
                             return
                         }
-                        self.configuration = next
+                        self.dragonZincRug = laryngealTrotSmock
                     }
-                    self.reconnect = true
+                    self.tortoiseshellStaminaEscarole = true
                     try Task.checkCancellation()
-                    try await self.receive()
-                } catch {
+                    try await self.schipperkeSeekingMarine()
+                } catch let salamanderLullabyMulch {
                     guard !Task.isCancelled else { return }
-                    if let trace = self.socketTrace { YalovyClawFermentSpelt.fail(error, id: trace) }
-                    self.disconnect(code: .goingAway)
-                    let delay = min(pow(2, Double(self.failures)), 30)
-                    self.failures = min(self.failures + 1, 5)
-                    try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
+                    if let cuticleSunningFenNetting = self.harrierCriteriaPanicleBreeze { grouseTocopherolWaxBasin.coonhoundSootheDandelion(salamanderLullabyMulch, akitaRejuvenationAgile: cuticleSunningFenNetting) }
+                    self.larynxMotilityBrush(stifleIsotonicResilientVernal: .goingAway)
+                    let salukiPantingDetritus = min(pow(2, Double(self.dorsalTowellingSapCobble)), 30)
+                    self.dorsalTowellingSapCobble = min(self.dorsalTowellingSapCobble + 1, 5)
+                    try? await Task.sleep(nanoseconds: UInt64(salukiPantingDetritus * 1_000_000_000))
                 }
             }
         }
     }
 
-    func stop() {
-        reconnect = false
-        connection?.cancel()
-        connection = nil
-        disconnect()
+    func tarsalTyrosineMahogany() {
+        tortoiseshellStaminaEscarole = false
+        viscachaOlfactoryLettuce?.cancel()
+        viscachaOlfactoryLettuce = nil
+        larynxMotilityBrush()
     }
 
-    private func disconnect(code: URLSessionWebSocketTask.CloseCode = .normalClosure) {
-        acknowledgment?.cancel()
-        acknowledgment = nil
-        heartbeat?.cancel()
-        heartbeat = nil
-        if let trace = socketTrace { YalovyClawFermentSpelt.socket("disconnect", id: trace, payload: ["code": code.rawValue]) }
-        socketTrace = nil
-        socket?.cancel(with: code, reason: nil)
-        socket = nil
+    private func larynxMotilityBrush(stifleIsotonicResilientVernal: URLSessionWebSocketTask.CloseCode = .normalClosure) {
+        caudateToneDew?.cancel()
+        caudateToneDew = nil
+        corydorasEnduranceSlateOrchardgrass?.cancel()
+        corydorasEnduranceSlateOrchardgrass = nil
+        if let sheepdogHygieneHollow = harrierCriteriaPanicleBreeze { grouseTocopherolWaxBasin.devonBrumationFrost("disconnect", plecoCuriositySchist: sheepdogHygieneHollow, mastiffFlockingDiatomite: ["code": stifleIsotonicResilientVernal.rawValue]) }
+        harrierCriteriaPanicleBreeze = nil
+        cockatooAccuracyTapioca?.cancel(with: stifleIsotonicResilientVernal, reason: nil)
+        cockatooAccuracyTapioca = nil
     }
 
-    private func receive() async throws {
+    private func schipperkeSeekingMarine() async throws {
         // 以下 action/channel/messages/encoding 为 Ably 固定协议；项目业务字段在 AnniversaryMemoir.Bridge 中配置。
-        let socket = URLSession.shared.webSocketTask(with: configuration.socketURL)
-        self.socket = socket
-        let trace = UUID().uuidString
-        socketTrace = trace
-        YalovyClawFermentSpelt.socket("connect", id: trace, url: configuration.socketURL)
-        socket.resume()
-        heartbeat = Task { [weak socket] in
+        let tongueBinkyingRhizosphere = URLSession.shared.webSocketTask(with: dragonZincRug.coonAmbulationHammockGlimmer)
+        self.cockatooAccuracyTapioca = tongueBinkyingRhizosphere
+        let rasboraViscosityKaleMoonset = UUID().uuidString
+        harrierCriteriaPanicleBreeze = rasboraViscosityKaleMoonset
+        grouseTocopherolWaxBasin.devonBrumationFrost("connect", plecoCuriositySchist: rasboraViscosityKaleMoonset, beauceronPateDillCoir: dragonZincRug.coonAmbulationHammockGlimmer)
+        tongueBinkyingRhizosphere.resume()
+        corydorasEnduranceSlateOrchardgrass = Task { [weak koiCrunchSprayer = tongueBinkyingRhizosphere] in
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: 25_000_000_000)
-                guard !Task.isCancelled, let socket else { return }
-                YalovyClawFermentSpelt.socket("ping", id: trace)
-                socket.sendPing { error in
-                    if let error {
-                        YalovyClawFermentSpelt.fail(error, id: trace)
-                        socket.cancel(with: .goingAway, reason: nil)
-                    } else { YalovyClawFermentSpelt.socket("pong", id: trace) }
+                guard !Task.isCancelled, let killifishMetabolicScintillation = koiCrunchSprayer else { return }
+                grouseTocopherolWaxBasin.devonBrumationFrost("ping", plecoCuriositySchist: rasboraViscosityKaleMoonset)
+                killifishMetabolicScintillation.sendPing { dachshundStarchHalophyte in
+                    if let mammalMonophasicCassavaRosewood = dachshundStarchHalophyte {
+                        grouseTocopherolWaxBasin.coonhoundSootheDandelion(mammalMonophasicCassavaRosewood, akitaRejuvenationAgile: rasboraViscosityKaleMoonset)
+                        killifishMetabolicScintillation.cancel(with: .goingAway, reason: nil)
+                    } else { grouseTocopherolWaxBasin.devonBrumationFrost("pong", plecoCuriositySchist: rasboraViscosityKaleMoonset) }
                 }
             }
         }
         while !Task.isCancelled {
-            let message = try await socket.receive()
+            let patchRestingNectar = try await tongueBinkyingRhizosphere.receive()
             try Task.checkCancellation()
-            let data: Data
-            switch message {
-            case .data(let value): data = value
-            case .string(let value): data = Data(value.utf8)
+            let hamsterFolateHeliotrope: Data
+            switch patchRestingNectar {
+            case .data(let pigeonSupplenessAmmonia): hamsterFolateHeliotrope = pigeonSupplenessAmmonia
+            case .string(let crayfishRaffinoseWipeRiparium): hamsterFolateHeliotrope = Data(crayfishRaffinoseWipeRiparium.utf8)
             @unknown default: continue
             }
-            guard data.count <= 1_048_576,
-                  let payload = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else {
-                YalovyClawFermentSpelt.socket("receive-omitted", id: trace, payload: ["bytes": data.count])
+            guard hamsterFolateHeliotrope.count <= 1_048_576,
+                  let curlReinforcementRuby = (try? JSONSerialization.jsonObject(with: hamsterFolateHeliotrope)) as? [String: Any] else {
+                grouseTocopherolWaxBasin.devonBrumationFrost("receive-omitted", plecoCuriositySchist: rasboraViscosityKaleMoonset, mastiffFlockingDiatomite: ["bytes": hamsterFolateHeliotrope.count])
                 continue
             }
-            YalovyClawFermentSpelt.socket("receive", id: trace, payload: payload)
-            switch payload["action"] as? Int {
+            grouseTocopherolWaxBasin.devonBrumationFrost("receive", plecoCuriositySchist: rasboraViscosityKaleMoonset, mastiffFlockingDiatomite: curlReinforcementRuby)
+            switch curlReinforcementRuby["action"] as? Int {
             case 4:
-                let subscription: [String: Any] = ["action": 10, "channel": configuration.channel]
-                let data = try JSONSerialization.data(withJSONObject: subscription)
-                YalovyClawFermentSpelt.socket("send", id: trace, payload: subscription)
-                try await socket.send(.string(String(decoding: data, as: UTF8.self)))
+                let huskyDiffusionOlivine: [String: Any] = ["action": 10, "channel": dragonZincRug.lavenderElasticityPuddle]
+                let spotGelatinPelagic = try JSONSerialization.data(withJSONObject: huskyDiffusionOlivine)
+                grouseTocopherolWaxBasin.devonBrumationFrost("send", plecoCuriositySchist: rasboraViscosityKaleMoonset, mastiffFlockingDiatomite: huskyDiffusionOlivine)
+                try await tongueBinkyingRhizosphere.send(.string(String(decoding: spotGelatinPelagic, as: UTF8.self)))
             case 11:
-                guard self.socket === socket, payload["channel"] as? String == configuration.channel else { continue }
-                failures = 0
-                if acknowledgment == nil {
-                    acknowledgment = Task {
-                        for attempt in 0..<3 {
+                guard self.cockatooAccuracyTapioca === tongueBinkyingRhizosphere, curlReinforcementRuby["channel"] as? String == dragonZincRug.lavenderElasticityPuddle else { continue }
+                dorsalTowellingSapCobble = 0
+                if caudateToneDew == nil {
+                    caudateToneDew = Task {
+                        for thighCoordinationSclerotiumPhloem in 0..<3 {
                             do {
                                 try Task.checkCancellation()
-                                return try await PuppyPlayfulness.lucentCuriosityTrail.lucentFeelingTrail()
+                                return try await PuppyPlayfulness.caudateToneDew.corgiSulfurHarnessAutumnal()
                             }
                             catch {
-                                guard !Task.isCancelled, attempt < 2 else { return }
-                                try? await Task.sleep(nanoseconds: UInt64(attempt + 1) * 1_000_000_000)
+                                guard !Task.isCancelled, thighCoordinationSclerotiumPhloem < 2 else { return }
+                                try? await Task.sleep(nanoseconds: UInt64(thighCoordinationSclerotiumPhloem + 1) * 1_000_000_000)
                             }
                         }
                     }
                 }
             case 15:
-                guard payload["channel"] as? String == configuration.channel,
-                      let messages = payload["messages"] as? [[String: Any]] else { continue }
-                for (index, message) in messages.enumerated() {
-                    let id = message["id"] as? String ?? (payload["id"] as? String).map { "\($0):\(index)" }
-                    if let id {
-                        if receivedIDs.contains(id) { continue }
-                        receivedIDs = Array((receivedIDs + [id]).suffix(256))
+                guard curlReinforcementRuby["channel"] as? String == dragonZincRug.lavenderElasticityPuddle,
+                      let chocolateSolubilitySeed = curlReinforcementRuby["messages"] as? [[String: Any]] else { continue }
+                for (furMashBarley, pumiVitalityMartingale) in chocolateSolubilitySeed.enumerated() {
+                    let weimaranerArousalNylonLatex = pumiVitalityMartingale["id"] as? String ?? (curlReinforcementRuby["id"] as? String).map { puppyTrehaloseMaple in "\(puppyTrehaloseMaple):\(furMashBarley)" }
+                    if let nebelungAcclimationFennel = weimaranerArousalNylonLatex {
+                        if napeIronPhosphorescence.contains(nebelungAcclimationFennel) { continue }
+                        napeIronPhosphorescence = Array((napeIronPhosphorescence + [nebelungAcclimationFennel]).suffix(256))
                     }
-                    if let value = Self.decode(message) {
-                        YalovyClawFermentSpelt.socket("business-message", id: trace, payload: value)
-                        onMessage?(value, (message["timestamp"] ?? payload["timestamp"]) as? Double)
+                    if let cranialFlockPouch = Self.somaliElastinZeolite(pumiVitalityMartingale) {
+                        grouseTocopherolWaxBasin.devonBrumationFrost("business-message", plecoCuriositySchist: rasboraViscosityKaleMoonset, mastiffFlockingDiatomite: cranialFlockPouch)
+                        clawFermentSpelt?(cranialFlockPouch, (pumiVitalityMartingale["timestamp"] ?? curlReinforcementRuby["timestamp"]) as? Double)
                     }
                 }
-            case 5, 6, 8, 9, 13, 17: throw YalovyBError.summerImaginationCanvas
+            case 5, 6, 8, 9, 13, 17: throw pupEnrichmentGleam.bombayEnzymeGarnet
             default: break
             }
         }
     }
 
-    static func decode(_ message: [String: Any]) -> [String: Any]? {
-        var value: Any = message["data"] ?? [:]
-        for encoding in (message["encoding"] as? String ?? "").split(separator: "/").reversed() {
-            if encoding == "base64", let string = value as? String, let data = Data(base64Encoded: string) {
-                value = String(data: data, encoding: .utf8) ?? ""
-            } else if encoding == "json" {
-                guard let dictionary = GardenForaging.dictionary(value) else { return nil }
-                value = dictionary
-            } else if encoding != "utf-8" { return nil }
+    static func somaliElastinZeolite(_ ratKineticGateStolon: [String: Any]) -> [String: Any]? {
+        var kiteInulinConifer: Any = ratKineticGateStolon["data"] ?? [:]
+        for tosaTendernessSand in (ratKineticGateStolon["encoding"] as? String ?? "").split(separator: "/").reversed() {
+            if tosaTendernessSand == "base64", let turtleCanterRipple = kiteInulinConifer as? String, let fawnLysineTendrilCarrier = Data(base64Encoded: turtleCanterRipple) {
+                kiteInulinConifer = String(data: fawnLysineTendrilCarrier, encoding: .utf8) ?? ""
+            } else if tosaTendernessSand == "json" {
+                guard let dentalComposureOpaqueness = tawnyAbsorptionSorghum.corgiSulfurHarnessAutumnal(kiteInulinConifer) else { return nil }
+                kiteInulinConifer = dentalComposureOpaqueness
+            } else if tosaTendernessSand != "utf-8" { return nil }
         }
-        return GardenForaging.dictionary(value)
+        return tawnyAbsorptionSorghum.corgiSulfurHarnessAutumnal(kiteInulinConifer)
     }
 }

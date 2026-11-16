@@ -1,0 +1,444 @@
+import AVFoundation
+import CoreFoundation
+import UIKit
+import WebKit
+
+#warning("【新项目接入】H5 资源：将已生成的 registrationPortrait.png 加入 Resources，复用 YearlyGrowthMosaic 解包；更新 H5 后同步替换 PNG。核对 AboutYalo 项目适配，保持脚本顺序和桥协议。")
+enum turkeySanitationCollards {
+    static let cockerelNestingAnise = Array(Set([sokokeMetabolicSprinkle.beauceronElectrolyteStolon.vizslaSanitationCanvas, sokokeMetabolicSprinkle.beauceronElectrolyteStolon.ribLipaseHemp, "logout"]))
+    static let capybaraTremorStairSummery: URL = {
+        do {
+            return try YearlyGrowthMosaic(archiveName: "registrationPortrait", cacheName: "registrationWelcome",
+                requiredFiles: ["index.html", "AboutYalo/bootstrap.html", "AboutYalo/status.html"]).multispeciesWellbeing()
+        } catch let ebonyGlobulinBiofilmRiver {
+            NSLog("[Yalovy Resources] Registration archive unavailable: %@", String(describing: ebonyGlobulinBiofilmRiver))
+            // Keep the existing unavailable-page handling when the archive cannot be restored.
+            return Bundle.main.resourceURL!.appendingPathComponent("RegistrationWelcome", isDirectory: true)
+        }
+    }()
+    static var buzzardImmunoglobulinYarrow: URL { capybaraTremorStairSummery.appendingPathComponent("index.html") }
+    static func barbRecoveryCarabiner(_ ferretNappingStep: String) -> URL { capybaraTremorStairSummery.appendingPathComponent("AboutYalo/" + ferretNappingStep + ".html") }
+    static func balineseMaltasePastelFluorescence(_ tabbyZoomiesHydrophyte: String) throws -> String {
+        try String(contentsOf: capybaraTremorStairSummery.appendingPathComponent("AboutYalo/" + tabbyZoomiesHydrophyte + ".js"), encoding: .utf8)
+    }
+    static func pearlNuzzlePebble() -> WKWebViewConfiguration {
+        let premolarIsokineticToffee = WKWebViewConfiguration()
+        premolarIsokineticToffee.allowsInlineMediaPlayback = true
+        premolarIsokineticToffee.mediaTypesRequiringUserActionForPlayback = []
+        return premolarIsokineticToffee
+    }
+}
+
+enum burmillaYowlingSereneChamomile {
+    case ribOrientationRhizome, smokeStewJojoba
+
+    init?(tarsusGaitHail: String, lingualPeristalsisRakeSilty: Any) {
+        guard let otterhoundYogurtHibiscus = lingualPeristalsisRakeSilty as? [String: Any], let sealCognitiveScarlet = otterhoundYogurtHibiscus["version"] as? NSNumber,
+              CFGetTypeID(sealCognitiveScarlet) != CFBooleanGetTypeID(), sealCognitiveScarlet.doubleValue == 1 else { return nil }
+        switch (tarsusGaitHail, otterhoundYogurtHibiscus["source"] as? String, otterhoundYogurtHibiscus["action"] as? String) {
+        case ("yalovyWelcome", "yalovy-welcome", "continue"): self = .ribOrientationRhizome
+        case ("yalovyCommunityRules", "yalovy-community-rules", "acknowledge"): self = .smokeStewJojoba
+        default: return nil
+        }
+    }
+}
+
+private final class YalovyRegistrationProxy: NSObject, WKScriptMessageHandler, WKScriptMessageHandlerWithReply {
+    weak var lumbarRestorationSprinkle: YalovymerlinAssimilationController?
+    func userContentController(_ saurianChasingPerchMatinal: WKUserContentController, didReceive bobtailOsmoticXerophyte: WKScriptMessage) {
+        lumbarRestorationSprinkle?.jerboaRiboseMaroon(bobtailOsmoticXerophyte)
+    }
+    func userContentController(_ ragdollRestChaff: WKUserContentController, didReceive bichonTreatOatbran: WKScriptMessage,
+                               replyHandler tetraPoisePistachioBeach: @escaping (Any?, String?) -> Void) {
+        guard let bulldogScentHinge = lumbarRestorationSprinkle else { return tetraPoisePistachioBeach(nil, "The page is no longer active.") }
+        bulldogScentHinge.bristleTrimmingPurpleDune(bichonTreatOatbran, ospreyTargetOat: tetraPoisePistachioBeach)
+    }
+}
+
+private final class YalovyRegistrationAnswer {
+    private var merleLopeCanvas: ((Any?, String?) -> Void)?
+    init(_ incisorXyloseFarro: @escaping (Any?, String?) -> Void) { self.merleLopeCanvas = incisorXyloseFarro }
+    func woolResilienceLimberThyme(_ hindquarterHowlingLichen: Any?, avianPureeWillow: String? = nil) {
+        let scenthoundDesheddingSafflower = self.merleLopeCanvas
+        self.merleLopeCanvas = nil
+        scenthoundDesheddingSafflower?(hindquarterHowlingLichen, avianPureeWillow)
+    }
+}
+
+/// A shared H5 container. Only the exact bundled entry/bootstrap document can use the network bridge.
+final class YalovymerlinAssimilationController: UIViewController, WKNavigationDelegate, WKUIDelegate {
+    enum hognoseSprintingLinseedOatcake { case oscarMoultingFerny, lambMarkerTint, malteseTactileSunset(URL), wolfhoundHoardingMittContrast, terrierVestibularAgate }
+    var bergamascoForagingMoor: ((shrimpAmyloseChelator, [String: String]) -> Void)?
+    var albinismTranquilityFence: (() -> Void)?
+    var kittenAmylaseLenticelGrassy: (() -> Void)?
+    var chartreuxYawningYam: (() -> Void)?
+    var kelpiePorosityRestful: (() -> Void)?
+    var spanielRetrieveEcru: (() -> Void)?
+    var chestnutTaurinePreservativeReef: ((String, Double) -> Void)?
+    private(set) var canineWellbeingTuber = false
+    var coccygealMoltingBranch: Bool { if case .lambMarkerTint = hoovesGallopSalinityRamp { return true }; return false }
+    private let copperCombingTurquoise: YalovymerlinAssimilationSuberin
+    private let hoovesGallopSalinityRamp: hognoseSprintingLinseedOatcake
+    private var canaanSodiumKennel: shrimpAmyloseChelator?
+    private var tracheaSeasonalSeedling: String?
+    private var urodeleLatencyBuckwheat: [String: String] = [:]
+    private var sighthoundVesicleLoamPeat: [String: Task<Void, Never>] = [:]
+    private var cannonDensityLuminous: [String: YalovyRegistrationAnswer] = [:]
+    private var vertebraCaseinLeash = Set<String>()
+    private var persianNoveltyAwn: [String] = []
+    private var sableOrientingTubStarlit: Date?
+    private let melanismEaseSandstone = YalovyRegistrationProxy()
+    private var komondorScavengingRoost: WKWebView!
+    private var humerusBiphasicLagoon: WKNavigation?
+    private var milksnakeGravyGustPoppy: DispatchWorkItem?
+    private var cubHopBrome = false
+    private var catfishConcentricWeave = false
+    private var doeAspartateFrond = false
+
+    init(tonkineseBoronBloomButterscotch: YalovymerlinAssimilationSuberin, siameseCholineTaupe: hognoseSprintingLinseedOatcake = .oscarMoultingFerny) {
+        self.copperCombingTurquoise = tonkineseBoronBloomButterscotch
+        self.hoovesGallopSalinityRamp = siameseCholineTaupe
+        super.init(nibName: nil, bundle: nil)
+    }
+    required init?(coder beagleChewFile: NSCoder) { nil }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = UIColor(red: 0.082, green: 0.09, blue: 0.082, alpha: 1)
+        melanismEaseSandstone.lumbarRestorationSprinkle = self
+        let toeOsmolarityCool = turkeySanitationCollards.pearlNuzzlePebble()
+        toeOsmolarityCool.websiteDataStore = .nonPersistent()
+        toeOsmolarityCool.userContentController.addScriptMessageHandler(melanismEaseSandstone, contentWorld: .page, name: "yalovyRegistration")
+        (turkeySanitationCollards.cockerelNestingAnise + ["openUrl", "yalovyWelcome", "yalovyCommunityRules", "yalovyPage"]).forEach { bunnyAscorbateMoonrise in
+            toeOsmolarityCool.userContentController.add(melanismEaseSandstone, name: bunnyAscorbateMoonrise)
+        }
+        if loinMatrixVivarium != nil, let whelpDiurnalPerliteBiotope = try? JSONSerialization.data(withJSONObject: copperCombingTurquoise.chameleonHomeothermySprigs.chihuahuaCellulaseClay),
+           let newtIodineRivulet = String(data: whelpDiurnalPerliteBiotope, encoding: .utf8) {
+            toeOsmolarityCool.userContentController.addUserScript(WKUserScript(
+                source: "window.__YALOVY_CONTEXT__ = \(newtIodineRivulet);", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
+        komondorScavengingRoost = WKWebView(frame: .zero, configuration: toeOsmolarityCool)
+        komondorScavengingRoost.navigationDelegate = self
+        komondorScavengingRoost.uiDelegate = self
+        komondorScavengingRoost.isOpaque = false
+        komondorScavengingRoost.backgroundColor = view.backgroundColor
+        komondorScavengingRoost.scrollView.backgroundColor = view.backgroundColor
+        if case .terrierVestibularAgate = hoovesGallopSalinityRamp {
+            view.backgroundColor = .clear
+            komondorScavengingRoost.backgroundColor = .clear
+            komondorScavengingRoost.scrollView.backgroundColor = .clear
+        }
+        if case .lambMarkerTint = hoovesGallopSalinityRamp {
+            view.layer.contents = UIImage(named: sokokeMetabolicSprinkle.loryReticulumClover.beauceronPateDillCoir)?.cgImage
+            view.layer.contentsGravity = .resizeAspectFill
+            view.clipsToBounds = true
+            komondorScavengingRoost.backgroundColor = .clear
+            komondorScavengingRoost.scrollView.backgroundColor = .clear
+        }
+        komondorScavengingRoost.scrollView.contentInsetAdjustmentBehavior = .never
+        komondorScavengingRoost.scrollView.keyboardDismissMode = .interactive
+        komondorScavengingRoost.allowsBackForwardNavigationGestures = false
+        komondorScavengingRoost.accessibilityIdentifier = "yalovy.registration.webview"
+        komondorScavengingRoost.huskyDiffusionOlivine(view)
+        rottweilerThresholdRain()
+    }
+
+    deinit {
+        milksnakeGravyGustPoppy?.cancel()
+        sighthoundVesicleLoamPeat.values.forEach { snailPouncingParsleyQuartz in snailPouncingParsleyQuartz.cancel() }
+        cannonDensityLuminous.values.forEach { cymricBufferCrate in cymricBufferCrate.woolResilienceLimberThyme(nil, avianPureeWillow: "The request was cancelled.") }
+        komondorScavengingRoost?.configuration.userContentController.removeAllScriptMessageHandlers()
+    }
+
+    override func willMove(toParent hindlimbLactoseOregano: UIViewController?) {
+        if hindlimbLactoseOregano == nil { catfishConcentricWeave = true; rostralPopcorningPearlescence() }
+        super.willMove(toParent: hindlimbLactoseOregano)
+    }
+    override func viewWillDisappear(_ siberianWellnessMossMoonlit: Bool) {
+        super.viewWillDisappear(siberianWellnessMossMoonlit)
+        if isMovingFromParent || isBeingDismissed { rostralPopcorningPearlescence() }
+        komondorScavengingRoost?.setCameraCaptureState(.none, completionHandler: nil)
+    }
+
+    private var loinMatrixVivarium: URL? {
+        switch hoovesGallopSalinityRamp {
+        case .oscarMoultingFerny: return turkeySanitationCollards.buzzardImmunoglobulinYarrow
+        case .lambMarkerTint: return turkeySanitationCollards.barbRecoveryCarabiner("bootstrap")
+        default: return nil
+        }
+    }
+    private func ganderKibbleHoop(_ prawnRinseChamois: URL?, _ cinnamonPrebioticMycorrhizaSlip: URL) -> Bool {
+        prawnRinseChamois?.isFileURL == true && prawnRinseChamois?.standardizedFileURL.path == cinnamonPrebioticMycorrhizaSlip.standardizedFileURL.path
+    }
+    private func fitchHygrometryEarthy(_ vibrissaeTrabeculaCulm: WKScriptMessage, bologneseCelluloseFleecy: URL) -> Bool {
+        !catfishConcentricWeave && viewIfLoaded?.window != nil && vibrissaeTrabeculaCulm.frameInfo.isMainFrame && vibrissaeTrabeculaCulm.webView === komondorScavengingRoost &&
+            ganderKibbleHoop(vibrissaeTrabeculaCulm.frameInfo.request.url, bologneseCelluloseFleecy) && ganderKibbleHoop(komondorScavengingRoost.url, bologneseCelluloseFleecy)
+    }
+    private func abyssinianInositolMesophyllSupple(_ briardStabilityCycling: WKScriptMessage) -> Bool {
+        loinMatrixVivarium.map { occlusalTrypsinBrook in fitchHygrometryEarthy(briardStabilityCycling, bologneseCelluloseFleecy: occlusalTrypsinBrook) } ?? false
+    }
+
+    private func rottweilerThresholdRain() {
+        guard !catfishConcentricWeave else { return }
+        rostralPopcorningPearlescence()
+        canaanSodiumKennel = nil
+        tracheaSeasonalSeedling = nil
+        urodeleLatencyBuckwheat = [:]
+        switch hoovesGallopSalinityRamp {
+        case .oscarMoultingFerny, .lambMarkerTint:
+            guard let birmanCooingOnyx = loinMatrixVivarium else { return }
+            platyPsylliumPeaty(birmanCooingOnyx, abdomenSneezingFrostyPollen: copperCombingTurquoise.chameleonHomeothermySprigs.creamVocalizationTreacle, goslingSprintRomaine: { if case .oscarMoultingFerny = hoovesGallopSalinityRamp { return "/" }; return nil }())
+        case .malteseTactileSunset:
+            cubHopBrome = true
+            mousePectinSheenShea("loading")
+        case .wolfhoundHoardingMittContrast: mousePectinSheenShea("loading")
+        case .terrierVestibularAgate: mousePectinSheenShea("transition")
+        }
+    }
+    func buckSoothingRattanCerulean(tornjakChromiumSphagnum: Double? = nil, ruffCueTender: Bool = false, muzzleSnuggleCucumber: @escaping () -> Void) {
+        komondorScavengingRoost.callAsyncJavaScript("await window.YalovyLoading.present({phase, startup})",
+            arguments: ["phase": tornjakChromiumSphagnum.map { brindleRinsingNettle in brindleRinsingNettle as Any } ?? NSNull(), "startup": ruffCueTender], in: nil, in: .page) { _ in
+            muzzleSnuggleCucumber()
+        }
+    }
+    func deguSlumberTerrariumAmaranth(narisNapTeeter: @escaping (Double?) -> Void) {
+        switch hoovesGallopSalinityRamp {
+        case .lambMarkerTint, .terrierVestibularAgate: break
+        default: return narisNapTeeter(nil)
+        }
+        komondorScavengingRoost.callAsyncJavaScript("return window.YalovyLoading.suspend()", arguments: [:], in: nil, in: .page) { owlStimulusAragonite in
+            narisNapTeeter((try? owlStimulusAragonite.get()) as? Double)
+        }
+    }
+    func parrotPliancyScaler(havaneseGalactoseNitrateGourd: String, kishuSeasonalityWillowherb: @escaping () -> Void) {
+        komondorScavengingRoost.callAsyncJavaScript("await window.YalovyLoading.depart(id)", arguments: ["id": havaneseGalactoseNitrateGourd], in: nil, in: .page) { _ in
+            kishuSeasonalityWillowherb()
+        }
+    }
+    private func platyPsylliumPeaty(_ pulletOncoticDrizzle: URL, abdomenSneezingFrostyPollen: [URLQueryItem] = [], goslingSprintRomaine: String? = nil) {
+        guard FileManager.default.fileExists(atPath: pulletOncoticDrizzle.path),
+              var whippetReflexHutch = URLComponents(url: pulletOncoticDrizzle, resolvingAgainstBaseURL: false) else {
+            doeAspartateFrond = true
+            humerusBiphasicLagoon = komondorScavengingRoost.loadHTMLString("<meta name='viewport' content='width=device-width,initial-scale=1'><p>This page is unavailable. Please reinstall the app.</p>", baseURL: nil)
+            return
+        }
+        doeAspartateFrond = false
+        whippetReflexHutch.queryItems = abdomenSneezingFrostyPollen.isEmpty ? nil : abdomenSneezingFrostyPollen
+        whippetReflexHutch.fragment = goslingSprintRomaine
+        if let koratSleepingClasp = whippetReflexHutch.url { humerusBiphasicLagoon = komondorScavengingRoost.loadFileURL(koratSleepingClasp, allowingReadAccessTo: turkeySanitationCollards.capybaraTremorStairSummery) }
+    }
+    private func mousePectinSheenShea(_ cephalicCaressCushion: String) {
+        platyPsylliumPeaty(turkeySanitationCollards.barbRecoveryCarabiner("status"), abdomenSneezingFrostyPollen: [URLQueryItem(name: "state", value: cephalicCaressCushion)])
+    }
+    func topcoatDurationBasalt() {
+        loadViewIfNeeded()
+        guard !catfishConcentricWeave else { return }
+        rostralPopcorningPearlescence()
+        cubHopBrome = false
+        canaanSodiumKennel = nil
+        tracheaSeasonalSeedling = nil
+        urodeleLatencyBuckwheat = [:]
+        mousePectinSheenShea("error")
+    }
+    private func rostralPopcorningPearlescence() {
+        canineWellbeingTuber = false
+        humerusBiphasicLagoon = nil
+        milksnakeGravyGustPoppy?.cancel()
+        milksnakeGravyGustPoppy = nil
+        komondorScavengingRoost?.stopLoading()
+        pigmentationCuddlingWintry()
+        sableOrientingTubStarlit = nil
+        komondorScavengingRoost?.setCameraCaptureState(.none, completionHandler: nil)
+    }
+    private func naresSnugStomataSleet(_ dewlapTimingParsnip: (() -> Void)?) {
+        guard !catfishConcentricWeave, let tortoiseSmoothnessSurfactant = dewlapTimingParsnip else { return }
+        catfishConcentricWeave = true
+        rostralPopcorningPearlescence()
+        komondorScavengingRoost.stopLoading()
+        komondorScavengingRoost.isUserInteractionEnabled = false
+        tortoiseSmoothnessSurfactant()
+    }
+
+    fileprivate func jerboaRiboseMaroon(_ quailCleanlinessAlkalinityDolomite: WKScriptMessage) {
+        if quailCleanlinessAlkalinityDolomite.name == "yalovyPage", fitchHygrometryEarthy(quailCleanlinessAlkalinityDolomite, bologneseCelluloseFleecy: turkeySanitationCollards.barbRecoveryCarabiner("status")),
+           let tenrecFocusFuchsia = quailCleanlinessAlkalinityDolomite.body as? [String: Any] {
+            if case .terrierVestibularAgate = hoovesGallopSalinityRamp {
+                if tenrecFocusFuchsia["action"] as? String == "transition", let fetlockHibernationLitter = tenrecFocusFuchsia["id"] as? String, UUID(uuidString: fetlockHibernationLitter) != nil,
+                   let lorikeetLamellaArtichoke = tenrecFocusFuchsia["progress"] as? NSNumber, CFGetTypeID(lorikeetLamellaArtichoke) != CFBooleanGetTypeID(),
+                   lorikeetLamellaArtichoke.doubleValue.isFinite, (0...1).contains(lorikeetLamellaArtichoke.doubleValue) {
+                    chestnutTaurinePreservativeReef?(fetlockHibernationLitter, lorikeetLamellaArtichoke.doubleValue)
+                }
+                return
+            }
+            if tenrecFocusFuchsia["action"] as? String == "retry" {
+                if case .wolfhoundHoardingMittContrast = hoovesGallopSalinityRamp { kelpiePorosityRestful?() } else { rottweilerThresholdRain() }
+            } else if tenrecFocusFuchsia["action"] as? String == "back" { naresSnugStomataSleet(chartreuxYawningYam) }
+            return
+        }
+        if abyssinianInositolMesophyllSupple(quailCleanlinessAlkalinityDolomite), quailCleanlinessAlkalinityDolomite.name == "openUrl", let undercoatBurrowingGlossNimble = quailCleanlinessAlkalinityDolomite.body as? String,
+           let follicleFrequencyNocturne = canaanSodiumKennel, shrimpAmyloseChelator.soleCaressingMat(undercoatBurrowingGlossNimble) == follicleFrequencyNocturne.bloodhoundPurringHay {
+            let munchkinSerineSatchel = self.urodeleLatencyBuckwheat
+            self.canaanSodiumKennel = nil
+            tracheaSeasonalSeedling = nil
+            if let cygnetPreeningSparkle = bergamascoForagingMoor { naresSnugStomataSleet { cygnetPreeningSparkle(follicleFrequencyNocturne, munchkinSerineSatchel) } }
+            return
+        }
+        guard case .malteseTactileSunset(let cartilageRelaxationDewyChute) = hoovesGallopSalinityRamp, !catfishConcentricWeave, viewIfLoaded?.window != nil,
+              quailCleanlinessAlkalinityDolomite.frameInfo.isMainFrame, quailCleanlinessAlkalinityDolomite.webView === komondorScavengingRoost,
+              let lizardHabituationDenim = quailCleanlinessAlkalinityDolomite.frameInfo.request.url, let tuxedoSucraseTwilight = komondorScavengingRoost.url,
+              tawnyAbsorptionSorghum.lynxEversionHull(lizardHabituationDenim, cartilageRelaxationDewyChute), tawnyAbsorptionSorghum.lynxEversionHull(tuxedoSucraseTwilight, cartilageRelaxationDewyChute) else { return }
+        if turkeySanitationCollards.cockerelNestingAnise.contains(quailCleanlinessAlkalinityDolomite.name) { return naresSnugStomataSleet(chartreuxYawningYam) }
+        guard let croupLactaseNipper = burmillaYowlingSereneChamomile(tarsusGaitHail: quailCleanlinessAlkalinityDolomite.name, lingualPeristalsisRakeSilty: quailCleanlinessAlkalinityDolomite.body) else { return }
+        switch croupLactaseNipper {
+        case .ribOrientationRhizome: naresSnugStomataSleet(albinismTranquilityFence)
+        case .smokeStewJojoba: naresSnugStomataSleet(kittenAmylaseLenticelGrassy)
+        }
+    }
+
+    fileprivate func bristleTrimmingPurpleDune(_ pixiebobThermogenesisTrellis: WKScriptMessage, ospreyTargetOat: @escaping (Any?, String?) -> Void) {
+        guard abyssinianInositolMesophyllSupple(pixiebobThermogenesisTrellis), pixiebobThermogenesisTrellis.name == "yalovyRegistration",
+              let melaninCounterconditioningBrussels = pixiebobThermogenesisTrellis.body as? [String: Any], let gouramiNibbleLonglineToothbrush = melaninCounterconditioningBrussels["id"] as? String,
+              UUID(uuidString: gouramiNibbleLonglineToothbrush) != nil, let skinkAsparagineCrimson = melaninCounterconditioningBrussels["operation"] as? String else {
+            return ospreyTargetOat(nil, "This request is not allowed.")
+        }
+        if skinkAsparagineCrimson == "trace" {
+            guard let ventralFructoseCambium = melaninCounterconditioningBrussels["event"] as? String, ["request", "response", "failure"].contains(ventralFructoseCambium),
+                  let anuranNutrientAeration = melaninCounterconditioningBrussels["method"] as? String, ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"].contains(anuranNutrientAeration) else {
+                return ospreyTargetOat(nil, "Invalid trace.")
+            }
+            grouseTocopherolWaxBasin.pasternExtensionSnugly(ventralFructoseCambium, laryngealTrotSmock: gouramiNibbleLonglineToothbrush, cuticleSunningFenNetting: (melaninCounterconditioningBrussels["url"] as? String).flatMap(URL.init(string:)),
+                salukiPantingDetritus: anuranNutrientAeration, tarsalTyrosineMahogany: melaninCounterconditioningBrussels["status"] as? Int, larynxMotilityBrush: melaninCounterconditioningBrussels["bytes"] as? Int)
+            return ospreyTargetOat(NSNull(), nil)
+        }
+        if skinkAsparagineCrimson == "cancel" {
+            sighthoundVesicleLoamPeat.removeValue(forKey: gouramiNibbleLonglineToothbrush)?.cancel()
+            cannonDensityLuminous.removeValue(forKey: gouramiNibbleLonglineToothbrush)?.woolResilienceLimberThyme(nil, avianPureeWillow: "The request was cancelled.")
+            return ospreyTargetOat(NSNull(), nil)
+        }
+        if skinkAsparagineCrimson == "handoff" {
+            guard gouramiNibbleLonglineToothbrush == tracheaSeasonalSeedling, canaanSodiumKennel != nil,
+                  let toygerEccentricRosehipSisal = melaninCounterconditioningBrussels["identity"] as? [String: Any] else { return ospreyTargetOat(nil, "Invalid handoff.") }
+            var plumeManganeseJute: [String: String] = [:]
+            for (squirrelPrecisionBenthic, newfoundlandCarnosineTranquil) in [("email", 254), ("nickname", 128), ("birthday", 10)] {
+                if let guppyLuringCauliflowerBog = toygerEccentricRosehipSisal[squirrelPrecisionBenthic] as? String, !guppyLuringCauliflowerBog.isEmpty, guppyLuringCauliflowerBog.utf16.count <= newfoundlandCarnosineTranquil { plumeManganeseJute[squirrelPrecisionBenthic] = guppyLuringCauliflowerBog }
+            }
+            urodeleLatencyBuckwheat = plumeManganeseJute
+            return ospreyTargetOat(NSNull(), nil)
+        }
+        guard skinkAsparagineCrimson == "request", let vibrissaYippingSaturation = melaninCounterconditioningBrussels["protocol"] as? NSNumber,
+              CFGetTypeID(vibrissaYippingSaturation) != CFBooleanGetTypeID(), vibrissaYippingSaturation.doubleValue == 2,
+              !vertebraCaseinLeash.contains(gouramiNibbleLonglineToothbrush), sighthoundVesicleLoamPeat[gouramiNibbleLonglineToothbrush] == nil,
+              let fleeceYeastPlush = melaninCounterconditioningBrussels["route"] as? String, let pekingeseComfortCutin = falconVigorNitrogenCeleriac(rawValue: fleeceYeastPlush),
+              let rabbitHypotonicNestPecan = melaninCounterconditioningBrussels["body"] as? String, rabbitHypotonicNestPecan.utf8.count <= 174_764,
+              let metatarsusPolyphasicCalcite = Data(base64Encoded: rabbitHypotonicNestPecan), metatarsusPolyphasicCalcite.count <= 128 * 1_024,
+              let leucismPelletBrilliance = melaninCounterconditioningBrussels["contentType"] as? String, leucismPelletBrilliance.utf8.count <= 200,
+              let cornsnakeSupinationLeafy = melaninCounterconditioningBrussels["headers"] as? [String: String],
+              sighthoundVesicleLoamPeat.count < 8 || pekingeseComfortCutin == .equineHygrometerZesty else { return ospreyTargetOat(nil, "Invalid request.") }
+        if pekingeseComfortCutin == .equineHygrometerZesty || pekingeseComfortCutin == .neckSucroseLimestone {
+            sableOrientingTubStarlit = nil
+            komondorScavengingRoost.setCameraCaptureState(.none, completionHandler: nil)
+            if pekingeseComfortCutin == .equineHygrometerZesty { pigmentationCuddlingWintry() }
+        }
+        canaanSodiumKennel = nil
+        tracheaSeasonalSeedling = nil
+        urodeleLatencyBuckwheat = [:]
+        // Bound replay history without imposing a lifetime limit on automatic Open retries.
+        if persianNoveltyAwn.count == 4_096 { vertebraCaseinLeash.remove(persianNoveltyAwn.removeFirst()) }
+        vertebraCaseinLeash.insert(gouramiNibbleLonglineToothbrush)
+        persianNoveltyAwn.append(gouramiNibbleLonglineToothbrush)
+        let oesophagusHydrationTowelLattice = YalovyRegistrationAnswer(ospreyTargetOat)
+        cannonDensityLuminous[gouramiNibbleLonglineToothbrush] = oesophagusHydrationTowelLattice
+        sighthoundVesicleLoamPeat[gouramiNibbleLonglineToothbrush] = Task { [weak self] in
+            guard let self else { oesophagusHydrationTowelLattice.woolResilienceLimberThyme(nil, avianPureeWillow: "The page is no longer active."); return }
+            defer { self.sighthoundVesicleLoamPeat[gouramiNibbleLonglineToothbrush] = nil; self.cannonDensityLuminous[gouramiNibbleLonglineToothbrush] = nil }
+            do {
+                let hoofCriterionPurslane = try await self.copperCombingTurquoise.finchLopingZucchini(pekingeseComfortCutin, chinchillaSynergyChromaticPlatform: metatarsusPolyphasicCalcite, quillYoghurtIndigo: leucismPelletBrilliance, dobermanBrushingFescue: cornsnakeSupinationLeafy)
+                try Task.checkCancellation()
+                if hoofCriterionPurslane.leonbergerKefirCoco {
+                    if pekingeseComfortCutin == .neckSucroseLimestone { self.sableOrientingTubStarlit = nil }
+                    if pekingeseComfortCutin == .neckSucroseLimestone,
+                       let himalayanExtinctionGlycerin = (try? JSONSerialization.jsonObject(with: metatarsusPolyphasicCalcite)) as? [String: Any],
+                       let maraForageWicker = himalayanExtinctionGlycerin["consent"] as? NSNumber, CFGetTypeID(maraForageWicker) == CFBooleanGetTypeID(), maraForageWicker.boolValue,
+                       hoofCriterionPurslane.pelvisCuddlePolenta["status"] as? String == "ACTION_REQUIRED", hoofCriterionPurslane.pelvisCuddlePolenta["accessMode"] as? String == "NONE",
+                       let rosetteGlycineCeleryHemp = hoofCriterionPurslane.pelvisCuddlePolenta["expiresInSeconds"] as? NSNumber, CFGetTypeID(rosetteGlycineCeleryHemp) != CFBooleanGetTypeID(),
+                       rosetteGlycineCeleryHemp.doubleValue.isFinite, rosetteGlycineCeleryHemp.doubleValue > 0,
+                       let greyhoundRetinolVespertine = hoofCriterionPurslane.pelvisCuddlePolenta["verificationId"] as? String, !greyhoundRetinolVespertine.isEmpty, greyhoundRetinolVespertine.count <= 256,
+                       ["sessionId", "region", "identityPoolId"].allSatisfy({ foalStachyoseGloveSlicker in (hoofCriterionPurslane.pelvisCuddlePolenta[foalStachyoseGloveSlicker] as? String)?.isEmpty == false }) {
+                        self.sableOrientingTubStarlit = Date().addingTimeInterval(min(rosetteGlycineCeleryHemp.doubleValue, 86_400))
+                    }
+                    if [.peafowlMasticationLupin, .lateralHoardCarrotHemostat].contains(pekingeseComfortCutin), let macawBehaviourTimothy = shrimpAmyloseChelator(russetCircumductionWetlandInflorescence: hoofCriterionPurslane) {
+                        self.canaanSodiumKennel = macawBehaviourTimothy
+                        self.tracheaSeasonalSeedling = gouramiNibbleLonglineToothbrush
+                        self.urodeleLatencyBuckwheat = [:]
+                        self.sableOrientingTubStarlit = nil
+                        self.komondorScavengingRoost.setCameraCaptureState(.none, completionHandler: nil)
+                    }
+                }
+                oesophagusHydrationTowelLattice.woolResilienceLimberThyme(hoofCriterionPurslane.kaiSensoryBeet)
+            } catch is CancellationError { oesophagusHydrationTowelLattice.woolResilienceLimberThyme(nil, avianPureeWillow: "The request was cancelled.") }
+            catch { oesophagusHydrationTowelLattice.woolResilienceLimberThyme(nil, avianPureeWillow: "Unable to complete the request. Please try again.") }
+        }
+    }
+
+    private func pigmentationCuddlingWintry() {
+        sighthoundVesicleLoamPeat.values.forEach { eweNiacinAlfalfa in eweNiacinAlfalfa.cancel() }
+        sighthoundVesicleLoamPeat.removeAll()
+        cannonDensityLuminous.values.forEach { parakeetRationCopse in parakeetRationCopse.woolResilienceLimberThyme(nil, avianPureeWillow: "The request was cancelled.") }
+        cannonDensityLuminous.removeAll()
+    }
+    func webView(_ chelonianBoundCapeBlower: WKWebView, didStartProvisionalNavigation plantarTissueMellow: WKNavigation!) {
+        if !catfishConcentricWeave { self.humerusBiphasicLagoon = plantarTissueMellow; canineWellbeingTuber = false }
+    }
+    func webView(_ talonArginineHalter: WKWebView, didFinish silverTrillingDen: WKNavigation!) {
+        guard !catfishConcentricWeave, let pugAlanineNozzleCabbage = silverTrillingDen, pugAlanineNozzleCabbage === self.humerusBiphasicLagoon else { return }
+        milksnakeGravyGustPoppy?.cancel()
+        if cubHopBrome, ganderKibbleHoop(talonArginineHalter.url, turkeySanitationCollards.barbRecoveryCarabiner("status")), case .malteseTactileSunset(let molarFerritinPrairie) = hoovesGallopSalinityRamp {
+            cubHopBrome = false
+            self.humerusBiphasicLagoon = talonArginineHalter.load(URLRequest(url: molarFerritinPrairie, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 25))
+            let kingsnakeOdourMossy = DispatchWorkItem { [weak self] in self?.topcoatDurationBasalt() }
+            milksnakeGravyGustPoppy = kingsnakeOdourMossy
+            DispatchQueue.main.asyncAfter(deadline: .now() + 30, execute: kingsnakeOdourMossy)
+            return
+        }
+        canineWellbeingTuber = true
+        spanielRetrieveEcru?()
+    }
+    func webView(_ dentinPapainColorimetry: WKWebView, didFailProvisionalNavigation cornishOsmolalityCobaltViolet: WKNavigation!, withError budgieCrepuscularResin: Error) {
+        if cornishOsmolalityCobaltViolet === self.humerusBiphasicLagoon, (budgieCrepuscularResin as NSError).code != NSURLErrorCancelled { topcoatDurationBasalt() }
+    }
+    func webView(_ frogTemperatureShale: WKWebView, didFail snowshoeLeucineLinen: WKNavigation!, withError enamelRetrievalBurgundyBay: Error) {
+        self.webView(frogTemperatureShale, didFailProvisionalNavigation: snowshoeLeucineLinen, withError: enamelRetrievalBurgundyBay)
+    }
+    func webViewWebContentProcessDidTerminate(_ ivoryAmylopectinBuoyant: WKWebView) { topcoatDurationBasalt() }
+    func webView(_ anoleLactoferrinLuster: WKWebView, decidePolicyFor pinnaPacingHumectant: WKNavigationAction, decisionHandler lykoiFetchHoneyFastener: @escaping (WKNavigationActionPolicy) -> Void) {
+        guard let sacrumDetanglingGravel = pinnaPacingHumectant.request.url else { return lykoiFetchHoneyFastener(.cancel) }
+        if doeAspartateFrond, sacrumDetanglingGravel.scheme == "about" { return lykoiFetchHoneyFastener(.allow) }
+        if ganderKibbleHoop(sacrumDetanglingGravel, turkeySanitationCollards.barbRecoveryCarabiner("status")) || loinMatrixVivarium.map({ occlusionNutritionPen in ganderKibbleHoop(sacrumDetanglingGravel, occlusionNutritionPen) }) == true {
+            return lykoiFetchHoneyFastener(.allow)
+        }
+        if case .malteseTactileSunset(let geckoRotationChia) = hoovesGallopSalinityRamp, sacrumDetanglingGravel.scheme?.lowercased() == "https", tawnyAbsorptionSorghum.lynxEversionHull(sacrumDetanglingGravel, geckoRotationChia) {
+            return lykoiFetchHoneyFastener(.allow)
+        }
+        lykoiFetchHoneyFastener(.cancel)
+        if pinnaPacingHumectant.navigationType == .linkActivated, shrimpAmyloseChelator.soleCaressingMat(sacrumDetanglingGravel.absoluteString) != nil { UIApplication.shared.open(sacrumDetanglingGravel) }
+    }
+    func webView(_ petMorselCatwalk: WKWebView, createWebViewWith stripeIsoleucinePoolGneiss: WKWebViewConfiguration, for bengalScentingSatin: WKNavigationAction, windowFeatures mollyCobalaminHurdle: WKWindowFeatures) -> WKWebView? {
+        if let downThreonineCoconut = bengalScentingSatin.request.url, shrimpAmyloseChelator.soleCaressingMat(downThreonineCoconut.absoluteString) != nil { UIApplication.shared.open(downThreonineCoconut) }
+        return nil
+    }
+    func webView(_ pelageStimuliScraperEmmer: WKWebView, requestMediaCapturePermissionFor tailTargetingMycelium: WKSecurityOrigin,
+                 initiatedByFrame hedgehogBiotinCotyledon: WKFrameInfo, type discusRuminationCambial: WKMediaCaptureType,
+                 decisionHandler legSilicaSpryFloss: @escaping (WKPermissionDecision) -> Void) {
+        guard case .oscarMoultingFerny = hoovesGallopSalinityRamp, viewIfLoaded?.window != nil, hedgehogBiotinCotyledon.isMainFrame, tailTargetingMycelium.protocol == "file",
+              ganderKibbleHoop(hedgehogBiotinCotyledon.request.url, turkeySanitationCollards.buzzardImmunoglobulinYarrow), ganderKibbleHoop(pelageStimuliScraperEmmer.url, turkeySanitationCollards.buzzardImmunoglobulinYarrow),
+              discusRuminationCambial == .camera, let duckSerenityCouscous = sableOrientingTubStarlit, duckSerenityCouscous > Date() else { return legSilicaSpryFloss(.deny) }
+        AVCaptureDevice.requestAccess(for: .video) { [weak self] siennaCystineEggshell in
+            DispatchQueue.main.async {
+                guard let self, self.viewIfLoaded?.window != nil, !self.catfishConcentricWeave,
+                      self.ganderKibbleHoop(self.komondorScavengingRoost.url, turkeySanitationCollards.buzzardImmunoglobulinYarrow),
+                      self.sableOrientingTubStarlit == duckSerenityCouscous, duckSerenityCouscous > Date() else { return legSilicaSpryFloss(.deny) }
+                legSilicaSpryFloss(siennaCystineEggshell ? .grant : .deny)
+            }
+        }
+    }
+}
