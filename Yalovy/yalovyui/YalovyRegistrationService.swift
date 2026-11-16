@@ -345,6 +345,7 @@ final class YalovyRegistrationService {
         let encoded = try JSONSerialization.data(withJSONObject: body)
         _ = try request(.open, body: encoded) // Reject invalid local configuration before retrying network failures.
         while true {
+            
             try Task.checkCancellation()
             do {
                 let reply = try await send(.open, body: encoded)
