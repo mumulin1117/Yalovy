@@ -14,7 +14,7 @@
       "assets/face-runtime.js": "73ff8b22a1e4abd51a632ebed971f1ce58b24482368107938c18810ef07da44f",
       "assets/face-runtime.css": "3d6e8b7ba05dbe37f1caeed27ff194c09a7b4b0e8483bc89edb3de6e33052e19"
     },
-    "files": 40,
+    "files": 42,
     "originalSourceBuild": "Not available; supplied compiled module is unchanged."
   },
   "api": {
@@ -106,12 +106,12 @@
     "login": "Original v2 isNewUser branch and retry policy remain intact.",
     "camera": "Only explicit Boolean consent and complete successful ACTION_REQUIRED/NONE session open a bounded camera window.",
     "decline": "Original code=42216 and reason/verificationId fields; no added ID, destination handoff or authenticated state.",
-    "rulesAndRecovery": "Unchanged AboutYalo journal-session adapter and Host/Journal/B implementation."
+    "rulesAndRecovery": "Original account/rules/recovery behavior; project display defaults isolated, same documentEnd session injection and handoff."
   },
   "preserved": {
     "paletteAndLogo": true,
     "legalContent": true,
-    "loadingPetStatusAndJournalFiles": "byte identical to the pre-migration project",
+    "loadingPetStatusAndJournalFiles": "Loading/pet/status bytes unchanged; journal adapter reads identical defaults from AboutYalo/yalovy-project.js.",
     "loadingFiles": [
       "loading.js",
       "pet-runner.js",
@@ -125,7 +125,7 @@
     "protectedNonUIStateFiles": 241,
     "protectedCodeChanges": 0,
     "volatileUIState": "Xcode .xcuserstate excluded; user state is not restored or edited.",
-    "environmentScope": "Only app yalovyui updated. External dist 2 copies remain supplied artifacts; compiled module/UI/AWS runtime/loading/journal bytes preserved."
+    "environmentScope": "Only app yalovyui reorganized. External dist 2, compiled module/UI, AWS runtime and loading bytes unchanged; journal project defaults moved without changing their values."
   },
   "verification": {
     "apiHelperAssertions": 27,
@@ -219,6 +219,34 @@
       "scope": "Only YalovyAPITrace; canonical classes and environment-derived aliases, legacy aliases removed. B roomId sensitive object redaction added. Transport section byte-identical to pre-cleanup source.",
       "realAPIRequests": 0,
       "deviceInstall": false
+    },
+    "projectOrganization": {
+      "date": "2026-11-13",
+      "normalAssertions": 196,
+      "testAssertions": 228,
+      "nativeTransportAssertions": 192,
+      "h5APIAssertions": 90,
+      "startupRetryAssertions": 74,
+      "loadingAssertions": 106,
+      "testEntryAssertions": 43,
+      "scriptChecks": "passed: original default flows and alternate project configuration",
+      "debugBuild": "passed: signed generic iOS",
+      "releaseBuild": "passed: generic iOS, signing disabled",
+      "bundledResourcesPerBuild": 42,
+      "allBundleCopiesMatch": true,
+      "compiledModuleAndRuntime": "unchanged; existing digest assertions passed",
+      "logs": "/tmp/yalovy-portable-organize-7ok_6eda",
+      "realAPIRequests": 0,
+      "physicalDeviceInstall": false,
+      "purchase": false
     }
+  },
+  "portability": {
+    "guide": "ProjectIntegration.md",
+    "projectDisplayConfiguration": "RegistrationWelcome/AboutYalo/yalovy-project.js",
+    "environmentConfiguration": "AnniversaryMemoir.swift",
+    "nativeEntryAdapter": "CoatPortrait.journalEntry() and the existing A controller factory",
+    "h5Injection": "Project configuration and the existing session adapter run synchronously in the same documentEnd WKUserScript.",
+    "sharedNativeConfiguration": "Context identity/query/headers, fresh WebView playback configuration and Host loading/navigation actions."
   }
 }

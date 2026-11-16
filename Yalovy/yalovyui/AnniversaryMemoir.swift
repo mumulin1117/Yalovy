@@ -68,15 +68,17 @@ private struct YalovyBEnvironmentConfiguration {
 
 /// 启动、登录注册与 B 协议共用一处环境选择。
 enum AnniversaryMemoir {
+    #warning("【新项目接入】环境：核对 isDebug 的目标环境及测试入口适配脚本；此开关独立于 Xcode Debug/Release，当前值保持不变。")
     enum Environment {
         // true = test-12211337 + 测试 B；false = 现有正式接口 + normal B。
         // 此开关独立于 Xcode Debug / Release，修改后重新编译运行。
-        static let isDebug = true
+        static let isDebug = false
         static var apiBaseURL: URL { AnniversaryMemoir.current.baseURL }
         static var entryPageAdapterScript: String? { isDebug ? "yalovy-test-entry" : nil }
     }
 
     // test-12211337.txt Revision 1；沿用当前仅活体 H5，不增加照片上传流程。
+
     private static let test = YalovyBEnvironmentConfiguration(
         registration: YalovyRegistrationEnvironmentConfiguration(
             baseURL: URL(string: "https://getaway.d9venk431vi8tyj0ubz5.shop")!,
@@ -140,6 +142,7 @@ enum AnniversaryMemoir {
         )
     )
     // 保留当前正式 v2 契约：原路径、原 Header、原 JSON 字节，不做别名转换。
+    #warning("【新项目接入】normal：核对正式 registration 和 B 的整套配置；空映射仅适用于原字段契约，openPath 仍用于订阅就绪通知，商品 ID 由对应后台下发。")
     private static let normal = YalovyBEnvironmentConfiguration(
         registration: YalovyRegistrationEnvironmentConfiguration(
             baseURL: URL(string: "https://yalovymuse.online")!, appID: "39400055", version: "1.0.0",
@@ -149,12 +152,12 @@ enum AnniversaryMemoir {
         openPath: "/yalovy/houette/start",
         receiptVerificationPath: "/yalovy/houette/check",
         requestFields: YalovyBRequestFieldMapping(
-            deviceID: "deviceNo",
-            appVersion: "appVersion",
-            pushToken: "pushToken",
-            acknowledgment: "roomPushMsgType",
-            transactionID: "transactionId",
-            receipt: "payload",
+            deviceID: "markerFluency",
+            appVersion: "lengthMeasure",
+            pushToken: "circumferenceGauge",
+            acknowledgment: "inhibitionPractice",
+            transactionID: "colorSaturation",
+            receipt: "silhouetteFraming",
             orderID: "callbackResult"
         ),
         incomingMessages: YalovyBIncomingMessageMapping(
@@ -163,9 +166,9 @@ enum AnniversaryMemoir {
             closeSelector: "growthAlmanac",
             openSelector: "growthAlmanac",
             forwardSelector: "growthAlmanac",
-            productID: "batchNo",
-            orderID: "orderCode",
-            externalURL: "openUrl",
+            productID: "nutrientMatrix",
+            orderID: "growthTrajectory",
+            externalURL: "coatSheen",
             directCloseHandler: "Close"
         ),
         outgoingMessages: YalovyBOutgoingMessageMapping(
@@ -182,11 +185,11 @@ enum AnniversaryMemoir {
             nativeSource: "native"
         ),
         events: YalovyBEventNames(
-            purchase: "pay",
-            close: "logout",
-            open: "openBrowser",
+            purchase: "coatSoftness",
+            close: "fitnessBaseline",
+            open: "assimilationRate",
             purchaseResult: "payResult",
-            forward: "linkSuccessMessage"
+            forward: "Wellbeing"
         )
     )
     private static var current: YalovyBEnvironmentConfiguration { Environment.isDebug ? test : normal }
@@ -279,6 +282,7 @@ enum AnniversaryMemoir {
         static let externalSchemes = ["https", "http", "itms-apps"]
     }
 
+    #warning("【新项目接入】持久化：核对订单/推送缓存、Bundle ID 兜底与 Keychain 命名空间；同一已发布 App 必须保留历史键及 suffix，不清空订单或重新生成设备号。")
     enum Storage {
         // 【历史数据】正式订单继续读取旧键；测试订单单独保存，绝不向测试接口提交正式补单。
         static let legacySharedStateKey = "yalovy.b.purchases"
@@ -296,6 +300,7 @@ enum AnniversaryMemoir {
         static let deviceIDSuffix = "-yalovy"
     }
 
+    #warning("【新项目接入】品牌资源：核对 Assets 名称、RegistrationWelcome 主题/图片和 B H5 配套的安全区 CSS 变量；替换品牌时保留资源引用与消息协议。")
     enum Presentation {
         // 【新项目必核对】本地 Assets.xcassets 必须包含以下资源。
         static let loadingBackground = "fallbackBackground"
@@ -310,6 +315,7 @@ enum AnniversaryMemoir {
 import UIKit
 import UserNotifications
 
+#warning("【新项目接入】工程集成：目标 AppDelegate 需接入 configureYalovyBServices、APNs/前台回调；核对 Bundle ID、签名、推送、内购商品及相机/麦克风权限，详见 ProjectIntegration.md。")
 extension AppDelegate: UNUserNotificationCenterDelegate {
     func configureYalovyBServices() {
         SeasonalKeepsake.crystalDreamCanvas.gentleMood()

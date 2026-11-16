@@ -1,0 +1,655 @@
+import Foundation
+
+// Offline substitutes only at framework/storage/backend boundaries. The runner
+// inserts the complete production source below; no purchase logic is copied.
+enum AnniversaryMemoir {
+    enum Storage { static let purchaseRecordsKey = "fixture.orders" }
+}
+final class UserDefaults {
+    static let standard = UserDefaults()
+    var values: [String: Data] = [:]
+    func data(forKey key: String) -> Data? { values[key] }
+    func set(_ data: Data, forKey key: String) { values[key] = data }
+}
+final class Bundle {
+    static let main = Bundle()
+    var bundleIdentifier: String? = "com.fixture.yalovy"
+    var appStoreReceiptURL: URL?
+}
+// Storage paths are isolated; Foundation still performs the real atomic writes
+// and reads, including persistence across fresh manager instances.
+final class FileManager {
+    static let `default` = FileManager()
+    var root = Foundation.FileManager.default.temporaryDirectory.appendingPathComponent("yalovy-store-storage-\(UUID().uuidString)")
+    var roots: [URL] = []
+    var temporaryDirectory: URL { Foundation.FileManager.default.temporaryDirectory }
+    func isolate() {
+        roots.append(root)
+        root = temporaryDirectory.appendingPathComponent("yalovy-store-storage-\(UUID().uuidString)")
+    }
+    func url(for directory: Foundation.FileManager.SearchPathDirectory, in domain: Foundation.FileManager.SearchPathDomainMask,
+             appropriateFor: URL?, create: Bool) throws -> URL {
+        if create { try Foundation.FileManager.default.createDirectory(at: root, withIntermediateDirectories: true) }
+        return root
+    }
+    func createDirectory(at url: URL, withIntermediateDirectories: Bool, attributes: [FileAttributeKey: Any]? = nil) throws {
+        try Foundation.FileManager.default.createDirectory(at: url, withIntermediateDirectories: withIntermediateDirectories, attributes: attributes)
+    }
+    func fileExists(atPath path: String) -> Bool { Foundation.FileManager.default.fileExists(atPath: path) }
+    func removeItem(at url: URL) throws { try Foundation.FileManager.default.removeItem(at: url) }
+    func clean() { for item in roots + [root] { try? removeItem(at: item) } }
+}
+@MainActor final class UIApplication {
+    enum State { case active, background, inactive }
+    static let shared = UIApplication()
+    var applicationState: State = .active
+}
+enum YalovyBError: Error { case summerReflectionCanvas }
+enum GardenForaging {
+    static func purchaseResult(order: String, product: String, status: String, message: String, reason: String?) -> [String: Any] {
+        ["order": order, "product": product, "status": status, "message": message, "reason": reason ?? ""]
+    }
+}
+@MainActor final class PuppyPlayfulness {
+    static let lucentCuriosityTrail = PuppyPlayfulness()
+    var calls: [(String, String, String)] = []
+    var shouldFail = false
+    var hold = false
+    var suspended: [CheckedContinuation<Void, Error>] = []
+    func confirm(transaction: String, receipt: String, order: String) async throws {
+        calls.append((transaction, receipt, order))
+        if hold { return try await withCheckedThrowingContinuation { suspended.append($0) } }
+        if shouldFail { throw YalovyBError.summerReflectionCanvas }
+    }
+    func release(success: Bool) {
+        hold = false
+        let pending = suspended; suspended = []
+        for continuation in pending {
+            if success { continuation.resume() }
+            else { continuation.resume(throwing: YalovyBError.summerReflectionCanvas) }
+        }
+    }
+}
+enum SKPaymentTransactionState: Int { case purchasing, purchased, failed, restored, deferred }
+private struct SKError: Error {
+    enum Code { case paymentCancelled, unknown }
+    let code: Code
+}
+class SKPayment {
+    let productIdentifier: String
+    var applicationUsername: String?
+    init(_ product: String, username: String? = nil) { productIdentifier = product; applicationUsername = username }
+}
+final class SKMutablePayment: SKPayment {
+    init(product: SKProduct) { super.init(product.productIdentifier) }
+}
+final class SKPaymentTransaction {
+    let payment: SKPayment
+    let transactionState: SKPaymentTransactionState
+    let transactionIdentifier: String?
+    let error: Error?
+    init(_ product: String = "zww_3", id: String? = "101", username: String? = nil,
+         state: SKPaymentTransactionState = .purchased, error: Error? = nil) {
+        payment = SKPayment(product, username: username)
+        transactionState = state; transactionIdentifier = id; self.error = error
+    }
+}
+protocol SKPaymentTransactionObserver: AnyObject {
+    func paymentQueue(_ queue: SKPaymentQueue, updatedTransactions transactions: [SKPaymentTransaction])
+}
+@MainActor final class SKPaymentQueue {
+    static let shared = SKPaymentQueue()
+    static func `default`() -> SKPaymentQueue { shared }
+    static func canMakePayments() -> Bool { true }
+    var transactions: [SKPaymentTransaction] = []
+    var payments: [SKPayment] = []
+    var finished: [SKPaymentTransaction] = []
+    var onAdd: ((SKPayment) -> Void)?
+    func add(_ observer: SKPaymentTransactionObserver) {}
+    func add(_ payment: SKPayment) { payments.append(payment); onAdd?(payment) }
+    func finishTransaction(_ transaction: SKPaymentTransaction) {
+        finished.append(transaction); transactions.removeAll { $0 === transaction }
+    }
+    func reset() { transactions = []; payments = []; finished = []; onAdd = nil }
+}
+protocol SKRequestDelegate: AnyObject {
+    func requestDidFinish(_ request: SKRequest)
+    func request(_ request: SKRequest, didFailWithError error: Error)
+}
+protocol SKProductsRequestDelegate: SKRequestDelegate {
+    func productsRequest(_ request: SKProductsRequest, didReceive response: SKProductsResponse)
+}
+class SKRequest {
+    weak var delegate: SKRequestDelegate?
+    func start() { delegate?.requestDidFinish(self) }
+    func cancel() {}
+}
+final class SKReceiptRefreshRequest: SKRequest {}
+final class SKProduct {
+    let productIdentifier: String
+    init(_ id: String) { productIdentifier = id }
+}
+final class SKProductsResponse {
+    let products: [SKProduct]
+    let invalidProductIdentifiers: [String] = []
+    init(_ products: [SKProduct]) { self.products = products }
+}
+final class SKProductsRequest: SKRequest {
+    static var beforeResponse: (() -> Void)?
+    let identifiers: Set<String>
+    init(productIdentifiers: Set<String>) { identifiers = productIdentifiers }
+    override func start() {
+        Self.beforeResponse?()
+        (delegate as? SKProductsRequestDelegate)?.productsRequest(self,
+            didReceive: SKProductsResponse(identifiers.map(SKProduct.init)))
+    }
+}
+enum VerificationResult<T> { case verified(T), unverified(T) }
+enum StoreKit {
+    struct Transaction {
+        let id: UInt64
+        let productID: String
+        let appBundleID: String
+        let appAccountToken: UUID?
+        static var fixtures: [VerificationResult<Transaction>] = []
+        static var reads = 0
+        static var unfinished: AsyncStream<VerificationResult<Transaction>> {
+            reads += 1
+            let snapshot = fixtures
+            return AsyncStream { continuation in
+                snapshot.forEach { continuation.yield($0) }; continuation.finish()
+            }
+        }
+    }
+}
+
+// PRODUCTION_SOURCE_INSERTION
+
+@MainActor private extension SeasonalKeepsake {
+    static func fixture(_ initial: [String: airyCuriosityCanvas] = [:]) -> SeasonalKeepsake {
+        UserDefaults.standard.values = [:]
+        UserDefaults.standard.set(try! JSONEncoder().encode(initial), forKey: AnniversaryMemoir.Storage.purchaseRecordsKey)
+        let manager = SeasonalKeepsake()
+        return manager
+    }
+    var fixtureOrders: [String: airyCuriosityCanvas] { orders }
+    var fixtureContinuationActive: Bool { continuation != nil || activeID != nil }
+    var fixturePaymentWatchdogActive: Bool { paymentWaitTask != nil }
+    func fixtureEndPaymentWait(_ id: UUID) { endPaymentWait(id) }
+    func fixtureInsert(_ order: airyCuriosityCanvas) { try! save(order, id: order.id) }
+    static func fixtureRestart() -> SeasonalKeepsake {
+        let manager = SeasonalKeepsake()
+        return manager
+    }
+    func fixtureMakeRetryDue(_ id: UUID) { nextAttempts[id] = Date().addingTimeInterval(-1) }
+    func fixtureStopTimers() { retryTask?.cancel(); paymentWaitTask?.cancel() }
+    func fixtureDrain() async {
+        for _ in 0..<20 {
+            let running = Array(verifications.values)
+            for task in running { await task.value }
+            await Task.yield()
+        }
+    }
+}
+
+@main @MainActor private enum StorePurchaseChecks {
+    typealias Order = SeasonalKeepsake.airyCuriosityCanvas
+    static var checks = 0
+    static let queue = SKPaymentQueue.default()
+    static var results: [[String: Any]] = []
+    static var notices: [Bool] = []
+    static var failures: [String] = []
+    static func expect(_ condition: @autoclosure () -> Bool, _ message: String) {
+        checks += 1
+        if !condition() { failures.append(message); print("FAIL: \(message)") }
+    }
+    static func makeOrder(_ name: String = "old-order", id: UUID = UUID(), product: String = "zww_3",
+                          transaction: String? = nil, confirmed: Bool = false, receipt: String? = nil) -> Order {
+        var order = Order(order: name, product: product, channel: "old-channel", id: id)
+        order.submitted = true; order.transaction = transaction; order.confirmed = confirmed; order.receipt = receipt
+        return order
+    }
+    static func manager(_ orders: [Order] = []) -> SeasonalKeepsake {
+        FileManager.default.isolate()
+        queue.reset(); results = []; notices = []; StoreKit.Transaction.fixtures = []; StoreKit.Transaction.reads = 0
+        SKProductsRequest.beforeResponse = nil
+        PuppyPlayfulness.lucentCuriosityTrail.calls = []; PuppyPlayfulness.lucentCuriosityTrail.shouldFail = false
+        PuppyPlayfulness.lucentCuriosityTrail.hold = false
+        UIApplication.shared.applicationState = .active
+        Bundle.main.bundleIdentifier = "com.fixture.yalovy"
+        let manager = SeasonalKeepsake.fixture(Dictionary(uniqueKeysWithValues: orders.map { ($0.id.uuidString, $0) }))
+        manager.crystalExpressionCanvas = { _, result, showNotice in results.append(result); notices.append(showNotice); return true }
+        return manager
+    }
+    static func token(_ order: Order, id: UInt64 = 101, bundle: String = "com.fixture.yalovy",
+                      product: String? = nil, token: UUID? = nil) -> StoreKit.Transaction {
+        .init(id: id, productID: product ?? order.product, appBundleID: bundle, appAccountToken: token ?? order.id)
+    }
+    static func buy(_ manager: SeasonalKeepsake, order: String = "new-order") async {
+        await manager.lunarReflectionArc(auroraPetalRibbon: "zww_3", airyWonderCanvas: order, brightMood: "current-channel")
+        await manager.fixtureDrain()
+    }
+    static func result(_ order: String, _ status: String) -> Bool {
+        results.contains { $0["order"] as? String == order && $0["status"] as? String == status }
+    }
+    static var recordsURL: URL {
+        FileManager.default.root.appendingPathComponent("YalovyPurchases", isDirectory: true)
+            .appendingPathComponent(AnniversaryMemoir.Storage.purchaseRecordsKey + ".json")
+    }
+    static func storedOrders() -> [String: Order] {
+        (try? JSONDecoder().decode([String: Order].self, from: Data(contentsOf: recordsURL))) ?? [:]
+    }
+    static func attach(_ manager: SeasonalKeepsake) {
+        manager.crystalExpressionCanvas = { _, result, showNotice in results.append(result); notices.append(showNotice); return true }
+    }
+    static func persistenceAndRestart() async {
+        var old = makeOrder(transaction: nil)
+        old.legacyTransaction = 905
+        let manager = self.manager([old])
+        expect(storedOrders()[old.id.uuidString]?.transactionID == "905", "legacy numeric transaction schema migrates to atomic storage")
+        expect(storedOrders()[old.id.uuidString]?.receipt == nil, "old schema without receipt decodes without losing order")
+        PuppyPlayfulness.lucentCuriosityTrail.shouldFail = true
+        await manager.luminousPath(); await manager.fixtureDrain()
+        let persisted = storedOrders()[old.id.uuidString]
+        let savedReceipt = persisted?.receipt
+        expect(savedReceipt == Data("offline-receipt".utf8).base64EncodedString(), "backend-failed order durably stores original receipt")
+        expect(persisted?.transactionID == "905" && persisted?.order == old.order && persisted?.confirmed == false,
+               "restart record contains transaction, H5 order and unconfirmed state")
+        expect(!notices.contains(true), "automatic historical verification failure is silent")
+
+        // The atomic file is authoritative even if a later defaults mirror is stale.
+        UserDefaults.standard.values = [:]
+        let originalReceiptURL = Bundle.main.appStoreReceiptURL
+        Bundle.main.appStoreReceiptURL = nil
+        PuppyPlayfulness.lucentCuriosityTrail.calls = []
+        PuppyPlayfulness.lucentCuriosityTrail.shouldFail = false
+        let restarted = SeasonalKeepsake.fixtureRestart(); attach(restarted)
+        await restarted.luminousPath(lunarAffinityCanvas: true); await restarted.fixtureDrain()
+        Bundle.main.appStoreReceiptURL = originalReceiptURL
+        expect(PuppyPlayfulness.lucentCuriosityTrail.calls.map { $0.0 } == ["905"], "fresh manager retries exact stored transaction without Apple queue")
+        expect(PuppyPlayfulness.lucentCuriosityTrail.calls.first?.1 == savedReceipt,
+               "restart uses stored receipt even when current App Store receipt is unavailable")
+        expect(storedOrders()[old.id.uuidString]?.confirmed == true && storedOrders()[old.id.uuidString]?.receipt == nil,
+               "backend success atomically persists terminal tombstone and clears receipt")
+        expect(queue.finished.isEmpty && !notices.contains(true), "background restart neither finishes absent transactions nor presents notices")
+
+        let migrated = self.manager()
+        try! Data("corrupt".utf8).write(to: recordsURL, options: .atomic)
+        let corrupted = SeasonalKeepsake.fixtureRestart(); attach(corrupted)
+        await buy(corrupted)
+        expect(queue.payments.isEmpty && !corrupted.crystalInspirationCanvas, "corrupt authoritative storage fails closed before purchase")
+        _ = migrated
+    }
+    static func sameProductIndependentOrders() async {
+        let receipt = Data("older-receipt".utf8).base64EncodedString()
+        let old = makeOrder(transaction: "800", receipt: receipt)
+        let manager = self.manager([old])
+        PuppyPlayfulness.lucentCuriosityTrail.shouldFail = true
+        queue.onAdd = { payment in
+            let transaction = SKPaymentTransaction(id: "801", username: payment.applicationUsername)
+            queue.transactions.append(transaction); manager.paymentQueue(queue, updatedTransactions: [transaction])
+        }
+        await buy(manager)
+        expect(queue.payments.count == 1 && manager.fixtureOrders.count == 2,
+               "old known transaction pending verification permits different H5 order of same SKU")
+        expect(manager.fixtureOrders[old.id.uuidString]?.transactionID == "800" && manager.fixtureOrders[old.id.uuidString]?.receipt == receipt,
+               "new purchase cannot overwrite older transaction or receipt")
+        let new = manager.fixtureOrders.values.first { $0.order == "new-order" }
+        expect(new?.transactionID == "801" && new?.receipt != nil && new?.confirmed == false,
+               "failed current confirmation persists its own transaction, receipt and order")
+        let count = queue.payments.count
+        await buy(manager)
+        expect(queue.payments.count == count, "same H5 order cannot add a second payment while verification pending")
+        expect(queue.finished.isEmpty && result("new-order", "pending"), "failed confirmations keep Apple transactions for later delivery")
+    }
+    static func firstConfirmationControlsLoading() async {
+        for success in [true, false] {
+            let manager = self.manager()
+            PuppyPlayfulness.lucentCuriosityTrail.hold = true
+            queue.onAdd = { payment in
+                let transaction = SKPaymentTransaction(username: payment.applicationUsername)
+                queue.transactions.append(transaction); manager.paymentQueue(queue, updatedTransactions: [transaction])
+            }
+            let purchase = Task { await buy(manager) }
+            for _ in 0..<200 where PuppyPlayfulness.lucentCuriosityTrail.suspended.isEmpty { await Task.yield() }
+            expect(!PuppyPlayfulness.lucentCuriosityTrail.suspended.isEmpty && manager.crystalInspirationCanvas,
+                   "foreground loading remains active through first backend confirmation")
+            expect(manager.fixtureContinuationActive && queue.finished.isEmpty, "first confirmation owns continuation until backend result")
+            expect(!manager.fixturePaymentWatchdogActive, "purchased callback cancels missing-callback watchdog before waiting for backend")
+            await manager.lunarReflectionArc(auroraPetalRibbon: "zww_3", airyWonderCanvas: "new-order", brightMood: "current-channel")
+            expect(queue.payments.count == 1, "repeat click while first confirmation suspended never adds another payment")
+            PuppyPlayfulness.lucentCuriosityTrail.release(success: success)
+            await purchase.value
+            expect(!manager.crystalInspirationCanvas && !manager.fixtureContinuationActive,
+                   "backend first response releases foreground spinner on both success and failure")
+            if success {
+                expect(result("new-order", "verified") && queue.finished.count == 1,
+                       "foreground backend success completes purchase")
+                expect(!notices.last!, "foreground success has no native toast")
+            } else {
+                expect(result("new-order", "pending") && queue.finished.isEmpty && storedOrders().values.first?.receipt != nil,
+                       "foreground backend failure preserves durable supplementary order")
+                expect(notices.last == true, "first foreground failure may present its pending notice")
+                notices = []
+                await manager.luminousPath(lunarAffinityCanvas: true); await manager.fixtureDrain()
+                expect(!notices.contains(true), "later failed retries do not repeat native failure notices")
+            }
+        }
+    }
+    static func retryBackoffAndTimer() async {
+        let old = makeOrder("timer-order", transaction: "910", receipt: Data("timer-receipt".utf8).base64EncodedString())
+        let manager = self.manager([old])
+        PuppyPlayfulness.lucentCuriosityTrail.shouldFail = true
+        await manager.luminousPath(); await manager.fixtureDrain()
+        let firstCount = PuppyPlayfulness.lucentCuriosityTrail.calls.count
+        await manager.luminousPath(); await manager.fixtureDrain()
+        expect(PuppyPlayfulness.lucentCuriosityTrail.calls.count == firstCount, "ordinary immediate retry respects 30-second per-order backoff")
+        manager.fixtureMakeRetryDue(old.id)
+        await manager.luminousPath(); await manager.fixtureDrain()
+        expect(PuppyPlayfulness.lucentCuriosityTrail.calls.count == firstCount + 1, "due order silently retries original backend delivery")
+        expect(!notices.contains(true) && !manager.crystalInspirationCanvas, "silent supplement retries never present notices or payment loading")
+        manager.gentleMood()
+        await manager.fixtureDrain()
+        let beforeTimer = PuppyPlayfulness.lucentCuriosityTrail.calls.count
+        try! await Task.sleep(nanoseconds: 31_000_000_000)
+        await manager.fixtureDrain()
+        manager.fixtureStopTimers()
+        expect(PuppyPlayfulness.lucentCuriosityTrail.calls.count == beforeTimer + 1, "actual foreground timer performs one retry after about 30 seconds")
+        expect(queue.payments.isEmpty && queue.finished.isEmpty && !notices.contains(true), "timer never adds payment or presents a notice")
+    }
+    static func atomicWriteFailure() async {
+        let manager = self.manager()
+        PuppyPlayfulness.lucentCuriosityTrail.hold = true
+        queue.onAdd = { payment in
+            let transaction = SKPaymentTransaction(username: payment.applicationUsername)
+            queue.transactions.append(transaction); manager.paymentQueue(queue, updatedTransactions: [transaction])
+        }
+        let purchase = Task { await buy(manager) }
+        for _ in 0..<200 where PuppyPlayfulness.lucentCuriosityTrail.suspended.isEmpty { await Task.yield() }
+        expect(storedOrders().values.first?.receipt != nil, "receipt durably exists before backend request begins")
+        try! FileManager.default.removeItem(at: recordsURL)
+        try! FileManager.default.createDirectory(at: recordsURL, withIntermediateDirectories: true)
+        PuppyPlayfulness.lucentCuriosityTrail.release(success: true)
+        await purchase.value
+        expect(queue.finished.isEmpty && manager.fixtureOrders.values.first?.confirmed == false,
+               "backend success without durable completion write cannot finish Apple transaction")
+        expect(result("new-order", "pending") && !manager.crystalInspirationCanvas,
+               "storage failure after backend response releases loading with pending state")
+    }
+    static func changedChannelNeverRebuysOrReassigns() async {
+        let old = makeOrder("same-business-order", transaction: "920", receipt: Data("channel-receipt".utf8).base64EncodedString())
+        let manager = self.manager([old])
+        var channels: [String] = []
+        manager.crystalExpressionCanvas = { channel, result, showNotice in
+            channels.append(channel); results.append(result); notices.append(showNotice); return false
+        }
+        await manager.lunarReflectionArc(auroraPetalRibbon: old.product, airyWonderCanvas: old.order, brightMood: "new-session-channel")
+        await manager.fixtureDrain()
+        expect(queue.payments.isEmpty && result(old.order, "verified"), "same business order on a changed channel only retries original confirmation")
+        let deliveries = Array(zip(channels, results))
+        expect(deliveries.contains { $0.0 == "new-session-channel" && $0.1["status"] as? String == "pending" },
+               "explicit duplicate request receives a pending response on its current channel")
+        expect(deliveries.filter { $0.1["status"] as? String == "verified" }.allSatisfy { $0.0 == old.channel }
+               && manager.fixtureOrders[old.id.uuidString]?.channel == old.channel,
+               "verified entitlement and persisted ownership stay on original channel")
+        expect(PuppyPlayfulness.lucentCuriosityTrail.calls.count == 1 && !notices.contains(true),
+               "changed-channel duplicate verifies once without a native notice")
+        channels = []; results = []
+        manager.crystalExpressionCanvas = { channel, result, showNotice in channels.append(channel); results.append(result); notices.append(showNotice); return true }
+        manager.gentleReflectionArc("new-session-channel")
+        expect(channels == ["new-session-channel"] && results.allSatisfy { $0["status"] as? String == "pending" },
+               "new channel replays only its explicitly requested pending result, never original entitlement")
+        channels = []; results = []
+        manager.gentleReflectionArc(old.channel)
+        expect(!channels.isEmpty && channels.allSatisfy { $0 == old.channel } && !notices.contains(true),
+               "buffered original results replay silently to their original channel")
+
+        var cancelled = old
+        cancelled.reason = "purchaseCancelled"; cancelled.transaction = nil; cancelled.receipt = nil
+        let cancelledManager = self.manager([cancelled])
+        await cancelledManager.lunarReflectionArc(auroraPetalRibbon: old.product, airyWonderCanvas: old.order, brightMood: "new-session-channel")
+        expect(result(old.order, "cancelled") && queue.payments.isEmpty && PuppyPlayfulness.lucentCuriosityTrail.calls.isEmpty,
+               "cancelled duplicate on a new channel gets a terminal response without payment or supplement")
+    }
+    static func oldTransactionReplayEndsLoading() async {
+        let old = makeOrder("earlier-paid-order", transaction: "930", receipt: Data("old-receipt".utf8).base64EncodedString())
+        let manager = self.manager([old])
+        PuppyPlayfulness.lucentCuriosityTrail.shouldFail = true
+        let oldTransaction = SKPaymentTransaction(id: "930")
+        queue.transactions = [oldTransaction]
+        queue.onAdd = { payment in
+            let current = SKPaymentTransaction(id: nil, username: payment.applicationUsername, state: .purchasing)
+            queue.transactions.append(current)
+            manager.paymentQueue(queue, updatedTransactions: [oldTransaction, current])
+        }
+        let purchase = Task { await buy(manager) }
+        for _ in 0..<200 where queue.payments.isEmpty { await Task.yield() }
+        let currentID = manager.fixtureOrders.values.first { $0.order == "new-order" }!.id
+        expect(manager.fixtureContinuationActive && manager.crystalInspirationCanvas,
+               "old paid transaction replay cannot masquerade as the new purchase result")
+        try! await Task.sleep(nanoseconds: 21_000_000_000)
+        await purchase.value
+        expect(!manager.fixtureContinuationActive && !manager.crystalInspirationCanvas && result("new-order", "pending"),
+               "actual payment response deadline releases loading when Apple only repeats an old transaction")
+        expect(queue.payments.count == 1 && queue.finished.isEmpty && storedOrders()[currentID.uuidString]?.transactionID == nil,
+               "timeout neither repurchases, finishes, nor assigns the old transaction to the current order")
+        expect(storedOrders()[old.id.uuidString]?.transactionID == "930" && storedOrders()[old.id.uuidString]?.receipt != nil,
+               "old paid order remains durably available for background verification")
+        notices = []
+        let cancelled = SKPaymentTransaction(id: nil, username: currentID.uuidString, state: .failed, error: SKError(code: .paymentCancelled))
+        queue.transactions.removeAll { $0.payment.applicationUsername == currentID.uuidString }
+        queue.transactions.append(cancelled)
+        manager.paymentQueue(queue, updatedTransactions: [cancelled])
+        await manager.fixtureDrain()
+        expect(result("new-order", "cancelled") && notices.last == true,
+               "late cancellation after UI deadline still informs the initiating user")
+        expect(storedOrders()[currentID.uuidString]?.reason == "purchaseCancelled" && queue.finished.count == 1,
+               "late cancellation is persisted and excluded from paid-order retries")
+
+        let completedManager = self.manager()
+        PuppyPlayfulness.lucentCuriosityTrail.hold = true
+        queue.onAdd = { payment in
+            queue.transactions.append(SKPaymentTransaction(username: payment.applicationUsername))
+        }
+        let completedPurchase = Task { await buy(completedManager) }
+        for _ in 0..<200 where queue.payments.isEmpty { await Task.yield() }
+        let completedID = completedManager.fixtureOrders.values.first!.id
+        completedManager.fixtureEndPaymentWait(completedID)
+        for _ in 0..<200 where PuppyPlayfulness.lucentCuriosityTrail.suspended.isEmpty { await Task.yield() }
+        expect(completedManager.fixtureContinuationActive && completedManager.crystalInspirationCanvas,
+               "deadline processes an already completed Apple transaction and still waits for first backend result")
+        PuppyPlayfulness.lucentCuriosityTrail.release(success: false)
+        await completedPurchase.value
+        expect(!completedManager.fixtureContinuationActive && !completedManager.crystalInspirationCanvas,
+               "completed transaction releases loading only after initial backend attempt")
+    }
+    static func cancellationWriteFailureRetainsTransaction() async {
+        let manager = self.manager()
+        queue.onAdd = { payment in
+            try! FileManager.default.removeItem(at: recordsURL)
+            try! FileManager.default.createDirectory(at: recordsURL, withIntermediateDirectories: true)
+            let transaction = SKPaymentTransaction(id: nil, username: payment.applicationUsername,
+                                                   state: .failed, error: SKError(code: .paymentCancelled))
+            queue.transactions.append(transaction); manager.paymentQueue(queue, updatedTransactions: [transaction])
+        }
+        await buy(manager)
+        expect(queue.finished.isEmpty && queue.transactions.count == 1,
+               "failed cancellation terminal write cannot finish Apple transaction")
+        expect(!manager.crystalInspirationCanvas && !manager.fixtureContinuationActive && result("new-order", "cancelled"),
+               "failed cancellation write still releases current loading and reports cancellation")
+        expect(manager.fixtureOrders.values.first?.submitted == true && manager.fixtureOrders.values.first?.terminal == false,
+               "failed cancellation write retains submitted in-memory order until persistence can recover")
+        try! FileManager.default.removeItem(at: recordsURL)
+        await manager.luminousPath(lunarAffinityCanvas: true); await manager.fixtureDrain()
+        expect(queue.finished.count == 1 && queue.transactions.isEmpty && storedOrders().values.first?.reason == "purchaseCancelled",
+               "later recovery persists cancellation tombstone before finishing retained transaction")
+        expect(PuppyPlayfulness.lucentCuriosityTrail.calls.isEmpty,
+               "cancelled transaction is never sent for backend supplement delivery")
+    }
+    static func verifyRecovery() async {
+        let old = makeOrder()
+        let manager = manager([old]); queue.transactions = [SKPaymentTransaction()]
+        StoreKit.Transaction.fixtures = [.verified(token(old))]
+        await manager.luminousPath(); await manager.fixtureDrain()
+        expect(manager.fixtureOrders[old.id.uuidString]?.transactionID == "101", "verified UUID restores exact original order")
+        expect(manager.fixtureOrders[old.id.uuidString]?.confirmed == true, "original order confirmed after backend success")
+        expect(PuppyPlayfulness.lucentCuriosityTrail.calls.map { $0.2 } == [old.order], "receipt delivered only to original backend order")
+        expect(queue.finished.count == 1 && result(old.order, "verified"), "success finishes original transaction and reports verified")
+        expect(queue.payments.isEmpty, "recovery never adds another payment")
+
+        let failedManager = self.manager([old]); queue.transactions = [SKPaymentTransaction()]
+        StoreKit.Transaction.fixtures = [.verified(token(old))]
+        PuppyPlayfulness.lucentCuriosityTrail.shouldFail = true
+        await failedManager.luminousPath(); await failedManager.fixtureDrain()
+        expect(queue.finished.isEmpty && failedManager.fixtureOrders[old.id.uuidString]?.confirmed == false,
+               "backend failure preserves unconfirmed transaction and order")
+        expect(result(old.order, "pending"), "backend failure reports pending")
+    }
+    static func refuseUnprovenRecovery() async {
+        let old = makeOrder()
+        let variants: [(String, [VerificationResult<StoreKit.Transaction>], [Order], String?)] = [
+            ("missing SK2 record", [], [old], "com.fixture.yalovy"),
+            ("unverified record", [.unverified(token(old))], [old], "com.fixture.yalovy"),
+            ("wrong bundle", [.verified(token(old, bundle: "other.app"))], [old], "com.fixture.yalovy"),
+            ("wrong product", [.verified(token(old, product: "zww_4"))], [old], "com.fixture.yalovy"),
+            ("wrong transaction", [.verified(token(old, id: 999))], [old], "com.fixture.yalovy"),
+            ("unknown UUID", [.verified(token(old, token: UUID()))], [old], "com.fixture.yalovy"),
+            ("missing UUID", [.verified(.init(id: 101, productID: "zww_3", appBundleID: "com.fixture.yalovy", appAccountToken: nil))], [old], "com.fixture.yalovy"),
+            ("missing app bundle", [.verified(token(old))], [old], nil),
+            ("conflicting stored transaction", [.verified(token(old))], [makeOrder(id: old.id, transaction: "999")], "com.fixture.yalovy"),
+            ("another order owns transaction", [.verified(token(old))], [old, makeOrder("other-owner", product: "zww_4", transaction: "101")], "com.fixture.yalovy")
+        ]
+        for (name, records, orders, bundle) in variants {
+            let manager = self.manager(orders); Bundle.main.bundleIdentifier = bundle
+            queue.transactions = [SKPaymentTransaction()]; StoreKit.Transaction.fixtures = records
+            await buy(manager)
+            expect(queue.payments.isEmpty && queue.finished.isEmpty, "\(name): no new payment or transaction discard")
+            expect(PuppyPlayfulness.lucentCuriosityTrail.calls.isEmpty, "\(name): no guessed backend order")
+            expect(result("new-order", "pending") && !manager.crystalInspirationCanvas && !manager.fixtureContinuationActive,
+                   "\(name): current H5 request receives pending and unlocks UI")
+            expect(manager.fixtureOrders.count == orders.count, "\(name): original orders preserved")
+        }
+    }
+    static func pendingOriginalOrder() async {
+        let old = makeOrder()
+        let blockedManager = manager([old])
+        queue.transactions = ["zww_3", "zww_4", "zww_5", "zww_6"].enumerated().map {
+            SKPaymentTransaction($0.element, id: String(101 + $0.offset))
+        }
+        await buy(blockedManager)
+        expect(queue.transactions.count == 4 && queue.finished.isEmpty && queue.payments.isEmpty,
+               "four historical sandbox transactions preserved without adding payment")
+        expect(result("new-order", "pending") && blockedManager.fixtureOrders[old.id.uuidString]?.transactionID == nil,
+               "submitted record without transaction ID never receives SKU-guessed ownership")
+
+        let manager = self.manager([old])
+        await buy(manager)
+        expect(result("new-order", "pending"), "different incoming order gets its own pending response")
+        expect(queue.payments.isEmpty && manager.fixtureOrders[old.id.uuidString] != nil, "submitted unknown order retained without repeat purchase")
+
+        let confirmed = makeOrder(confirmed: true)
+        let confirmedManager = self.manager([confirmed]); queue.transactions = [SKPaymentTransaction()]
+        StoreKit.Transaction.fixtures = [.verified(token(confirmed))]
+        queue.onAdd = { payment in
+            let transaction = SKPaymentTransaction(id: nil, username: payment.applicationUsername, state: .failed, error: SKError(code: .paymentCancelled))
+            queue.transactions.append(transaction)
+            confirmedManager.paymentQueue(queue, updatedTransactions: [transaction])
+        }
+        await buy(confirmedManager)
+        expect(queue.finished.contains { $0.transactionIdentifier == "101" }, "confirmed original transaction recovered and finished")
+        expect(queue.payments.count == 1 && result("new-order", "cancelled"), "confirmed history permits a normal new purchase")
+        expect(PuppyPlayfulness.lucentCuriosityTrail.calls.isEmpty, "already-confirmed history is not delivered twice")
+    }
+    static func changesDuringProducts() async {
+        let manager = manager()
+        SKProductsRequest.beforeResponse = { queue.transactions = [SKPaymentTransaction()] }
+        await buy(manager)
+        expect(queue.payments.isEmpty && queue.finished.isEmpty, "queue changes during product lookup blocked before payment add")
+        expect(result("new-order", "pending") && !manager.fixtureContinuationActive, "second guard releases active request")
+
+        let otherManager = self.manager()
+        SKProductsRequest.beforeResponse = { otherManager.fixtureInsert(makeOrder("arrived-during-products")) }
+        await buy(otherManager)
+        expect(queue.payments.isEmpty && result("new-order", "pending"), "new pending order during lookup blocks duplicate add")
+
+        let recoveredManager = self.manager()
+        SKProductsRequest.beforeResponse = {
+            guard let active = recoveredManager.fixtureOrders.values.first else { return }
+            queue.transactions = [SKPaymentTransaction()]
+            StoreKit.Transaction.fixtures = [.verified(token(active))]
+        }
+        await buy(recoveredManager)
+        expect(queue.payments.isEmpty && queue.finished.count == 1, "pre-add exact recovery follows verification without adding payment")
+        expect(result("new-order", "verified"), "pre-add recovered request receives final success")
+    }
+    static func observerCallbacks() async {
+        let unknownManager = manager()
+        queue.onAdd = { _ in
+            let unknown = SKPaymentTransaction()
+            queue.transactions = [unknown]
+            unknownManager.paymentQueue(queue, updatedTransactions: [unknown])
+        }
+        await buy(unknownManager)
+        expect(queue.payments.count == 1 && queue.finished.isEmpty, "unmatched completed callback never discards Apple transaction")
+        expect(result("new-order", "pending") && !unknownManager.fixtureContinuationActive && !unknownManager.crystalInspirationCanvas,
+               "unmatched callback releases actual purchase continuation and reports current order")
+        expect(unknownManager.fixtureOrders.values.first?.submitted == true, "unmatched callback preserves submitted local order")
+
+        let recoveredManager = self.manager()
+        queue.onAdd = { payment in
+            let active = recoveredManager.fixtureOrders[payment.applicationUsername!]!
+            let transaction = SKPaymentTransaction()
+            queue.transactions = [transaction]; StoreKit.Transaction.fixtures = [.verified(token(active))]
+            recoveredManager.paymentQueue(queue, updatedTransactions: [transaction])
+        }
+        await buy(recoveredManager)
+        expect(queue.finished.count == 1 && result("new-order", "verified"), "observer exact UUID recovery uses original verification path")
+        expect(StoreKit.Transaction.reads == 1, "only unmatched observer completion needs SK2 recovery")
+
+        for (code, status) in [(SKError.Code.paymentCancelled, "cancelled"), (.unknown, "failed")] {
+            let manager = self.manager()
+            queue.onAdd = { payment in
+                let transaction = SKPaymentTransaction(id: nil, username: payment.applicationUsername, state: .failed, error: SKError(code: code))
+                queue.transactions.append(transaction); manager.paymentQueue(queue, updatedTransactions: [transaction])
+            }
+            await buy(manager)
+            expect(result("new-order", status) && queue.finished.count == 1 && manager.fixtureOrders.values.first?.terminal == true,
+                   "normal \(status) reports and finishes failed transaction")
+            expect(StoreKit.Transaction.reads == 0 && !manager.fixtureContinuationActive, "normal \(status) keeps direct SK1 path")
+            let beforeRepeat = queue.payments.count
+            await buy(manager)
+            await manager.luminousPath(lunarAffinityCanvas: true); await manager.fixtureDrain()
+            expect(queue.payments.count == beforeRepeat && PuppyPlayfulness.lucentCuriosityTrail.calls.isEmpty,
+                   "terminal \(status) order is neither repurchased nor sent for supplement verification")
+        }
+        let manager = self.manager()
+        queue.onAdd = { payment in
+            let transaction = SKPaymentTransaction(username: payment.applicationUsername)
+            queue.transactions.append(transaction); manager.paymentQueue(queue, updatedTransactions: [transaction])
+        }
+        await buy(manager)
+        expect(result("new-order", "verified") && queue.finished.count == 1, "normal associated purchase retains original receipt verification")
+        expect(StoreKit.Transaction.reads == 0, "normal associated purchase does not enumerate SK2 unfinished")
+
+        let restoredOrder = makeOrder(transaction: "301")
+        let restoredManager = self.manager([restoredOrder])
+        queue.transactions = [SKPaymentTransaction(id: "301", state: .restored)]
+        await restoredManager.luminousPath(); await restoredManager.fixtureDrain()
+        expect(result(restoredOrder.order, "verified") && queue.finished.count == 1,
+               "previously associated restored transaction keeps original verification path")
+    }
+    static func main() async {
+        let receiptURL = FileManager.default.temporaryDirectory.appendingPathComponent("yalovy-fixture-receipt-\(UUID().uuidString)")
+        try! Data("offline-receipt".utf8).write(to: receiptURL)
+        Bundle.main.appStoreReceiptURL = receiptURL
+        defer { try? FileManager.default.removeItem(at: receiptURL); FileManager.default.clean() }
+        await verifyRecovery(); await refuseUnprovenRecovery(); await pendingOriginalOrder()
+        await changesDuringProducts(); await observerCallbacks()
+        await persistenceAndRestart(); await sameProductIndependentOrders(); await firstConfirmationControlsLoading()
+        await changedChannelNeverRebuysOrReassigns(); await cancellationWriteFailureRetainsTransaction()
+        await oldTransactionReplayEndsLoading()
+        await atomicWriteFailure(); await retryBackoffAndTimer()
+        if !failures.isEmpty { fatalError("Store purchase checks failed: \(failures.joined(separator: "; "))") }
+        print("Store purchase checks: \(checks) passed (actual production source; offline framework/backend fixtures).")
+    }
+}

@@ -2,13 +2,15 @@
 
 当前版本以 2026-11-13 的新版 dist 2 为基线，保留仅活体流程。启动、登录注册与 B 协议由 `AnniversaryMemoir.Environment.isDebug` 统一选环境；测试契约来自 `test-12211337.txt`，正式环境保留新版 v2 契约。参考照片上传和修改编译模块的接入方式不再使用。
 
+新项目的配置入口、复用范围与迁移步骤见 `ProjectIntegration.md`。项目专属展示常量集中在 `AboutYalo/yalovy-project.js`，接口环境仍以 `AnniversaryMemoir` 为唯一来源。
+
 ## 资源与边界
 
 本次环境适配只更新 App 的 `Yalovy/yalovyui/RegistrationWelcome/AboutYalo`，不改外部 `dist 2` 原始交付物。`index.html` 在原配置之后、编译模块之前引用 `AboutYalo/yalovy-api.js` 和 `AboutYalo/yalovy-native.js`。
 
 新版注册编译模块、AWS runtime JS/CSS 均以迁移前的个性化新版包为基线，保持逐字节一致。Yalovy 文案、协议、配色、App Logo 和邮箱图标主题保留；旧 upload 资源和独立 legal 数据脚本已退休，新版协议正文保留在其原有编译数据对象中。
 
-AboutYalo 的加载、宠物动画、状态页、启动图和展示会话脚本原样迁入。原 A 业务、Amy 档案及余额、宠物内容、钱包、支付、长连接和 Keychain 设备记录不改写。
+AboutYalo 的加载、宠物动画、状态页和启动图保持原样。展示会话脚本仅将项目常量改为读取 `yalovy-project.js`；默认资料、账户选择、恢复和退出流程保留。原 A 业务、Amy 档案及余额、宠物内容、钱包、支付、长连接和 Keychain 设备记录不改写。
 
 ## 网络协议
 
@@ -43,7 +45,7 @@ H5 和原生消息桥始终使用下面五个原始路径作为路由语义；�
 
 本地 index/bootstrap 主文档、当前 WebView、主帧及可见性校验保留。Session 相机窗口和 Open/Result 导航地址只在当前有效响应后设置；Decline 撤销相机窗口。`yalovyPage` 仍仅允许精确的 status 主文档驱动已有 retry/back 或绑定 UUID 的有限单调牵引进度。
 
-共享加载动画继续采用底部宠物陪跑与真实目标页面牵引。250ms 显示延迟、5 秒慢网提示、offline/online 提示、Safe Area、减少动态效果、phase 交接及已就绪目标的视觉兜底不变。Host、Journal、B 支付和长连接控制器未修改。
+共享加载动画继续采用底部宠物陪跑与真实目标页面牵引。250ms 显示延迟、5 秒慢网提示、offline/online 提示、Safe Area、减少动态效果、phase 交接及已就绪目标的视觉兜底不变。公共 WebView 播放配置与 Host 交接动作已集中复用；A 资源准备位于 `CoatPortrait.journalEntry()`，B 支付和长连接逻辑保留。
 
 ## 验证
 
@@ -57,4 +59,6 @@ bash Yalovy/yalovyui/Verification/RunEnvironmentChecks.sh
 
 检查覆盖原始字段和字节、user-status、缺少/重复/不一致身份 Header、取消及晚回调、启动重试、UUID 展示交接、加载/牵引、Amy/业务数据、会话恢复、退出和删除。另用隔离的真实 UIKit/WKWebView 容器与 URLProtocol 模拟响应验证新版资源和实际原生桥，并编译完整 App。
 
-环境统一验证：normal 118 项、test 129 项、原有原生协议 140 项，H5 API 90 项、启动重试 74 项、加载 106 项及脚本检查通过；Debug / Release 完整构建通过。已安装到 iPhonex，测试项目 12211337 的混淆 Open 返回 HTTP 200、业务码 0；随后 Ably 换令牌返回 HTTP 401 / code 40104（签名时间戳超出有效窗口），需要后台更新凭据或校准签名服务时间，不能视为 B 长连接验收通过。未由本次验证创建 AWS 活体会话或发起购买。原始 H5 源码/构建配置未提供，不声称完成 H5 源码重建。执行结果与资源摘要见 `RegistrationIntegration.json`。
+本次项目整理验证：normal 196 项、test 228 项、原生传输/隐私 192 项；H5 API 90 项、启动重试 74 项、加载 106 项、测试按钮适配 43 项及展示会话/另一项目配置检查通过。Debug / Release 完整构建通过，两个 App 内的全部 42 个 H5 资源与工作区一致；编译模块和 AWS runtime 摘要检查通过。未访问真实后台、创建活体会话、发起购买或安装真机。最新记录位于 `RegistrationIntegration.json` 的 `verification.projectOrganization`。
+
+此前环境统一的真机记录：已安装到 iPhonex，测试项目 12211337 的混淆 Open 返回 HTTP 200、业务码 0；随后 Ably 换令牌返回 HTTP 401 / code 40104（签名时间戳超出有效窗口），当时需要后台更新凭据或校准签名服务时间，不能视为 B 长连接验收通过。这是历史记录，本次未重测。原始 H5 源码/构建配置未提供，本次也未重建 H5 编译模块。

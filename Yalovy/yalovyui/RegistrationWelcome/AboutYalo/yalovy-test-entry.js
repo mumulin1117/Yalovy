@@ -11,6 +11,7 @@
   window.addEventListener('pagehide', () => { active = false; }, { once: true });
   window.ReactNativeWebView = {
     postMessage(message) {
+      // #warning 【新项目接入】测试欢迎/准则页：核对 enter 消息及 #get-started/#agree 的唯一按钮标记；下方继续复用正式 v1 桥，不能仅收到 enter 就进入主页。
       if (!active || sent || message !== 'enter') return;
       const starts = document.querySelectorAll('#get-started');
       const agreements = document.querySelectorAll('#agree');

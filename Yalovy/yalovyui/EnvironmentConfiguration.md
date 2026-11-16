@@ -2,6 +2,8 @@
 
 只修改 `AnniversaryMemoir.swift` 内的 `Environment.isDebug`，重新编译运行即可。该值独立于 Xcode 的 Debug / Release 配置。
 
+新项目迁移及项目专属 H5 展示配置见 `ProjectIntegration.md`；`AboutYalo/yalovy-project.js` 不保存第二套接口环境。
+
 - `false`：现有正式人脸服务 `yalovymuse.online`，App ID `39400055`，正式 B 服务 `yalo.zuid600r.link`。
 - `true`：`test-12211337.txt` 的人脸服务 `getaway.d9venk431vi8tyj0ubz5.shop`，App ID `12211337`，现有测试 B 服务 `api.zwwtesttop.top`。
 
@@ -74,4 +76,4 @@
 
 编译与模拟验证不等同于真实后台验收；真实活体会话和后端交付需在切换后由用户操作验证。
 
-本轮真机启动验证：测试 Open 使用 App ID `12211337`、实际版本 `1.2`，HTTP 200 / code 0。随后 Ably 换令牌返回 HTTP 401 / code `40104`，其含义是签名请求时间戳超出允许窗口；需后台提供有效的新凭据或校准签名服务时钟。客户端保留签名原值，不重写 timestamp/mac；本轮尚未验证 B 长连接就绪。
+此前环境统一时的真机启动记录：测试 Open 使用 App ID `12211337`、实际版本 `1.2`，HTTP 200 / code 0。随后 Ably 换令牌返回 HTTP 401 / code `40104`，其含义是签名请求时间戳超出允许窗口；当时需后台提供有效的新凭据或校准签名服务时钟。客户端保留签名原值，不重写 timestamp/mac。该记录未验证 B 长连接就绪，本次项目整理未重测真实后台。

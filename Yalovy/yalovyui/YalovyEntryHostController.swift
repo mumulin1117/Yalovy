@@ -188,6 +188,8 @@ final class YalovyEntryHostController: UIViewController {
     }
 
     private func showEntry() { identity = [:]; showWeb(.entry) }
+    private func showEntryWithLoading() { withLoading { [weak self] in self?.showEntry() } }
+    private func showJournalWithLoading() { withLoading { [weak self] in self?.showJournal() } }
     private func showWeb(_ page: YalovyRegistrationController.Page) {
         service = Self.makeService()
         let controller = YalovyRegistrationController(service: service, page: page)
@@ -197,9 +199,9 @@ final class YalovyEntryHostController: UIViewController {
             if case .launch = page { self.open(destination) }
             else { self.withLoading { [weak self] in self?.open(destination) } }
         }
-        controller.onWelcome = { [weak self] in self?.withLoading { [weak self] in self?.showEntry() } }
-        controller.onCommunityRules = { [weak self] in self?.withLoading { [weak self] in self?.showJournal() } }
-        controller.onLogout = { [weak self] in self?.withLoading { [weak self] in self?.showEntry() } }
+        controller.onWelcome = { [weak self] in self?.showEntryWithLoading() }
+        controller.onCommunityRules = { [weak self] in self?.showJournalWithLoading() }
+        controller.onLogout = { [weak self] in self?.showEntryWithLoading() }
         display(controller)
     }
 
@@ -213,9 +215,9 @@ final class YalovyEntryHostController: UIViewController {
             if let connection {
                 let controller = BirthdayKeepsake(configuration: connection,
                     reconnect: { [weak self] in self?.showWeb(.launch) })
-                controller.onLogout = { [weak self] in self?.withLoading { [weak self] in self?.showEntry() } }
-                controller.onWelcome = { [weak self] in self?.withLoading { [weak self] in self?.showEntry() } }
-                controller.onCommunityRules = { [weak self] in self?.withLoading { [weak self] in self?.showJournal() } }
+                controller.onLogout = { [weak self] in self?.showEntryWithLoading() }
+                controller.onWelcome = { [weak self] in self?.showEntryWithLoading() }
+                controller.onCommunityRules = { [weak self] in self?.showJournalWithLoading() }
                 let navigation = UINavigationController(rootViewController: controller)
                 navigation.setNavigationBarHidden(true, animated: false)
                 self.display(navigation)
@@ -229,11 +231,11 @@ final class YalovyEntryHostController: UIViewController {
         let controller = YalovyJournalSessionController(journal: journalFactory(), service: service, identity: identity)
         controller.onRetry = { [weak self, weak controller] in
             guard let self, let controller, self.current === controller else { return }
-            self.withLoading { [weak self] in self?.showJournal() }
+            self.showJournalWithLoading()
         }
         controller.onLogout = { [weak self, weak controller] in
             guard let self, let controller, self.current === controller else { return }
-            self.withLoading { [weak self] in self?.showEntry() }
+            self.showEntryWithLoading()
         }
         display(controller)
     }

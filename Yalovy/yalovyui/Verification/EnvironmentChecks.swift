@@ -189,6 +189,25 @@ private struct EnvironmentChecks {
         let expectedBase = test ? "https://getaway.d9venk431vi8tyj0ubz5.shop" : "https://yalovymuse.online"
         let expectedAppID = test ? "12211337" : "39400055"
         let expectedVersion = test ? "1.2" : "1.0.0"
+        let identityTokens: [String?] = [nil, "", "push +/&中文"]
+        for token in identityTokens {
+            let identity = YalovyRegistrationContext(deviceID: "device +/&中文", pushToken: token)
+            let push = token.flatMap { $0.isEmpty ? nil : $0 }
+            expect(identity.queryItems.map(\.name) == ["appId", "appVersion", "deviceId"] + (push == nil ? [] : ["pushToken"]), "entry Query keeps original key order and optional push token")
+            expect(identity.queryItems.compactMap(\.value) == [expectedAppID, expectedVersion, "device +/&中文"] + (push.map { [$0] } ?? []), "entry Query keeps exact identity values")
+            expect(identity.canonicalHeaders == ["Content-Type": "application/json", "appId": expectedAppID,
+                "appVersion": expectedVersion, "deviceNo": "device +/&中文"], "HTTP identity uses deviceNo and never includes push token")
+            expect(identity.bridgeValue["deviceId"] as? String == "device +/&中文" && identity.bridgeValue["deviceNo"] == nil, "H5 context retains deviceId rather than HTTP field name")
+            expect(identity.bridgeValue["pushToken"] as? String == push, "H5 context omits only nil or empty push tokens")
+            var entry = URLComponents(string: "file:///fixture/RegistrationWelcome/index.html")!
+            entry.queryItems = identity.queryItems
+            expect(URLComponents(url: entry.url!, resolvingAgainstBaseURL: false)?.queryItems == identity.queryItems, "entry URL round trip preserves special characters and Query order")
+        }
+        let canonicalPaths = ["open": "/client/face-verification/open", "userStatus": "/client/face-verification/user-status",
+            "session": "/client/face-verification/session", "result": "/client/face-verification/result", "decline": "/client/face-verification/decline"]
+        for route in YalovyRegistrationRoute.allCases {
+            expect(route.path == canonicalPaths[route.rawValue], "shared route prefix preserves each canonical path")
+        }
         expect(CommandLine.arguments.last == expectedEnvironment, "runner selects intended source-copy environment")
         expect(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String == "1.2", "real fixture Bundle version")
         expect(AnniversaryMemoir.Registration.environment == expectedEnvironment, "single registration environment")

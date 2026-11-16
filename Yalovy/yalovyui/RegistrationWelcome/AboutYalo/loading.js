@@ -63,7 +63,7 @@
   function renderMessage() {
     const text = offline() ? 'You’re offline. Check your connection.' :
       state === 'error' ? failureMessage : slow ?
-        (state === 'transition' ? 'Still loading… Thanks for your patience.' : 'Still connecting… Thanks for your patience.') :
+        (state === 'transition' ? 'Still loading… Thanks for your patience.' : 'Working hard to load…') :
         state === 'transition' || (state === 'loading' && !spinner.hidden) ? 'Loading…' : '';
     message.textContent = text;
     message.hidden = !text || departing || state === 'suspended' || state === 'done';

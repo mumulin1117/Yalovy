@@ -73,7 +73,7 @@ function fixture({ offline = false, search = '', reducedMotion = false, pet = tr
     f.tick(249); expect(f.elements.spinner.hidden, 'No brief loading flash before 250 ms');
     f.tick(1); expect(!f.elements.spinner.hidden && f.frames.size === 1, 'The same bottom runner starts at 250 ms');
     f.tick(4749); expect(f.elements.message.textContent === 'Loading…', 'Normal loading pairs the pet with Loading and no premature slow feedback');
-    f.tick(1); expect(/Still connecting/.test(f.elements.message.textContent), 'Slow loading has clear feedback after 5 s');
+    f.tick(1); expect(f.elements.message.textContent === 'Working hard to load…', 'Slow loading has clear feedback after 5 s');
     expect(f.elements.retry.hidden && f.elements.back.hidden, 'Slow state does not expose failure navigation');
     await f.advance(1000); expect(f.messages.length === 0 && f.drawing > 100, 'Idle galloping draws the approved pet without native messages');
     f.tick(60000); expect(!f.elements.spinner.hidden && f.elements.retry.hidden, 'Long loading never becomes a false failure');
@@ -87,7 +87,7 @@ function fixture({ offline = false, search = '', reducedMotion = false, pet = tr
     expect(/offline/.test(f.elements.message.textContent), 'Initial offline state has immediate feedback');
     f.online(true); expect(f.elements.message.hidden, 'A quick reconnect clears offline text');
     f.tick(5000); f.online(false); expect(/offline/.test(f.elements.message.textContent), 'Going offline replaces slow feedback');
-    f.online(true); expect(/Still connecting/.test(f.elements.message.textContent), 'Reconnecting during a long wait retains honest slow feedback');
+    f.online(true); expect(f.elements.message.textContent === 'Working hard to load…', 'Reconnecting during a long wait retains honest slow feedback');
     expect(f.elements.retry.hidden && f.messages.length === 0, 'Network events do not add API or manual retry flows'); f.dispose();
   }
   {

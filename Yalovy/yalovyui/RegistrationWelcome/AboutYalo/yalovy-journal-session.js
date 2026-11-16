@@ -3,9 +3,10 @@
   'use strict';
   const native = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.yalovyJournalSession;
   if (!native) return;
+  const project = window.YalovyProject.journal;
   const started = Date.now();
-  const accountKey = 'yalovy.registration.account.v1';
-  const homePath = '/pages/home/index';
+  const accountKey = project.accountStorageKey;
+  const homePath = project.homePath;
   let committed = false;
   let handingOff = false;
   let leaving = false;
@@ -22,8 +23,9 @@
     try { return JSON.parse(window.localStorage.getItem(accountKey) || '{}').accountID; } catch (_) { return null; }
   }
   function attach() {
-    const app = document.getElementById('app')?.__vue_app__;
-    const store = app?.config.globalProperties.$pinia?._s.get('common-template');
+    // #warning 【新项目接入】A store 适配：下方字段、prepare/save 方法和 sign_out/delete_current_account 动作须与目标 A 实现配套，不能仅替换 store ID。
+    const app = document.getElementById(project.appRootID)?.__vue_app__;
+    const store = app?.config.globalProperties.$pinia?._s.get(project.piniaStoreID);
     if (!store) {
       if (Date.now() - started < 14000) setTimeout(attach, 50);
       else message('failed');
@@ -31,11 +33,11 @@
     }
     function createDisplayAccount(email = '', nickname = '', existingProfile = null) {
       const id = window.crypto.randomUUID();
-      const name = nickname || (email ? email.split('@')[0] : 'Pet Keeper');
+      const name = nickname || (email ? email.split('@')[0] : project.defaultDisplayName);
       const profile = existingProfile ? copy(existingProfile) : {
-        user_id: 'user_' + id, user_name: email ? name : 'petkeeper_' + id.slice(0, 8), display_name: name,
-        avatar_url: './yalovy-content/pet-keepers/coco-golden-portrait.png', user_bio: '', pet_summary: '', follower_count: 0,
-        following_count: 0, token_total: email ? 120 : 0, joined_year: String(new Date().getFullYear())
+        user_id: 'user_' + id, user_name: email ? name : project.anonymousUsernamePrefix + id.slice(0, 8), display_name: name,
+        avatar_url: project.defaultAvatarURL, user_bio: '', pet_summary: '', follower_count: 0,
+        following_count: 0, token_total: email ? project.registeredInitialTokens : project.anonymousInitialTokens, joined_year: String(new Date().getFullYear())
       };
       const account = {
         account_id: 'account_' + id, email, user_id: profile.user_id,
@@ -67,7 +69,7 @@
           if (!deleted) {
             account = store.auth_account_list.find(value => emailOf(value.email) === email);
             // The existing Amy profile and all of its records stay intact; never recreate its seed.
-            if (!account && email !== 'amy@pet.com') {
+            if (!account && email !== project.seedAccountEmail) {
               const nickname = typeof supplied.nickname === 'string' ? supplied.nickname.trim().slice(0, 128) : '';
               account = createDisplayAccount(email, nickname);
             }
@@ -122,12 +124,14 @@
         if (name === 'sign_out' || result === true) leave();
       });
     }, true);
+    // #warning 【新项目接入】旧登录路由：按目标项目核对 login/signup/forgot/splash 路径；保留成功交接后的旧启动页跳转保护。
     const isLegacyAuthRoute = path => /\/pages\/(login|signup|forgot(?:-password)?|splash)\//.test(path || '');
     const router = app.config.globalProperties.$router;
     if (typeof router?.beforeEach === 'function') router.beforeEach(to => {
       // The original splash owns an uncancelled delayed login navigation. A retired
       // route is not a sign-out; only the original account actions end this session.
-      if (!leaving && (handingOff || committed) && isLegacyAuthRoute(to?.path || to?.fullPath)) {
+      // Keep the old auth UI blocked while native is replacing this leaving document.
+      if ((handingOff || committed) && isLegacyAuthRoute(to?.path || to?.fullPath)) {
         return false;
       }
       return true;

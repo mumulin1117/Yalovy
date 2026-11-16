@@ -188,12 +188,32 @@ struct YalovyRegistrationContext {
     let deviceID: String
     let pushToken: String?
 
-    var bridgeValue: [String: Any] {
-        var value: [String: Any] = ["registrationEnvironment": AnniversaryMemoir.Registration.environment,
-            "appId": Self.appID, "appVersion": Self.serviceVersion,
-            "deviceId": deviceID, "baseUrl": YalovyRegistrationService.baseURL.absoluteString,
-            "paths": Dictionary(uniqueKeysWithValues: YalovyRegistrationRoute.allCases.map { ($0.rawValue, $0.path) })]
+    private var identity: [String: String] {
+        var value = ["appId": Self.appID, "appVersion": Self.serviceVersion, "deviceId": deviceID]
         if let pushToken, !pushToken.isEmpty { value["pushToken"] = pushToken }
+        return value
+    }
+
+    var queryItems: [URLQueryItem] {
+        let values = identity
+        return ["appId", "appVersion", "deviceId", "pushToken"].compactMap { name in
+            values[name].map { URLQueryItem(name: name, value: $0) }
+        }
+    }
+
+    var canonicalHeaders: [String: String] {
+        var value = identity
+        value["deviceNo"] = value.removeValue(forKey: "deviceId")
+        value.removeValue(forKey: "pushToken")
+        value["Content-Type"] = "application/json"
+        return value
+    }
+
+    var bridgeValue: [String: Any] {
+        var value = identity.mapValues { $0 as Any }
+        value["registrationEnvironment"] = AnniversaryMemoir.Registration.environment
+        value["baseUrl"] = YalovyRegistrationService.baseURL.absoluteString
+        value["paths"] = Dictionary(uniqueKeysWithValues: YalovyRegistrationRoute.allCases.map { ($0.rawValue, $0.path) })
         return value
     }
 }
@@ -201,13 +221,7 @@ struct YalovyRegistrationContext {
 enum YalovyRegistrationRoute: String, CaseIterable {
     case open, userStatus, session, result, decline
     var path: String {
-        switch self {
-        case .open: return "/client/face-verification/open"
-        case .userStatus: return "/client/face-verification/user-status"
-        case .session: return "/client/face-verification/session"
-        case .result: return "/client/face-verification/result"
-        case .decline: return "/client/face-verification/decline"
-        }
+        "/client/face-verification/" + (self == .userStatus ? "user-status" : rawValue)
     }
     // H5 保持原始路由语义；只有实际 HTTP 请求选择当前环境的路径。
     var networkPath: String { AnniversaryMemoir.Registration.paths[rawValue] ?? path }
@@ -277,8 +291,8 @@ final class YalovyRegistrationService {
               (try? JSONSerialization.jsonObject(with: body)) is [String: Any] else {
             throw YalovyRegistrationError.invalidRequest
         }
-        let identity = ["content-type": contentType, "appid": YalovyRegistrationContext.appID,
-                        "appversion": YalovyRegistrationContext.serviceVersion, "deviceno": context.deviceID]
+        let canonicalHeaders = context.canonicalHeaders
+        let identity = Dictionary(uniqueKeysWithValues: canonicalHeaders.map { ($0.key.lowercased(), $0.value) })
         if let headers {
             var supplied: [String: String] = [:]
             for (key, value) in headers {
@@ -292,9 +306,9 @@ final class YalovyRegistrationService {
                                  cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
         request.httpMethod = "POST"
         let names = AnniversaryMemoir.Registration.headers
-        request.setValue(YalovyRegistrationContext.appID, forHTTPHeaderField: names["appId"] ?? "appId")
-        request.setValue(YalovyRegistrationContext.serviceVersion, forHTTPHeaderField: names["appVersion"] ?? "appVersion")
-        request.setValue(context.deviceID, forHTTPHeaderField: names["deviceNo"] ?? "deviceNo")
+        for name in ["appId", "appVersion", "deviceNo"] {
+            request.setValue(canonicalHeaders[name], forHTTPHeaderField: names[name] ?? name)
+        }
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         request.setValue(contentType, forHTTPHeaderField: "Content-Type")
         request.httpBody = try networkBody(body, route: route)

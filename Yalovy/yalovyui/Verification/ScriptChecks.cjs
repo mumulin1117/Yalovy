@@ -5,6 +5,7 @@ const crypto = require('node:crypto').webcrypto;
 const path = require('node:path');
 const folder = path.join(__dirname, '../RegistrationWelcome/AboutYalo');
 const root = path.join(__dirname, '../../..');
+const projectSource = fs.readFileSync(path.join(folder, 'yalovy-project.js'), 'utf8');
 const calls = [], inputListeners = {}, windowListeners = {}, traceLogs = [];
 let forwarded = new Response('forwarded', { headers: { 'Content-Length': '9' } });
 let forwardFailure = null;
@@ -57,6 +58,34 @@ function originalSplashMounted() {
   assert.ok(start >= 0 && end > start, 'Use the original A splash mounted callback.');
   return new Function('n', 'a', 's', 'setTimeout', originalCore.slice(start + 'return gs(()=>{'.length, end));
 }
+function originalSettingsConfirmation(store, router, kind) {
+  const marker = 'f=()=>_(this,null,function*(){let e=n.value;if(d(),"logout"===e)';
+  const start = originalCore.indexOf(marker);
+  const end = originalCore.indexOf(');return(e,t)=>', start);
+  assert.ok(start >= 0 && end > start, 'Use the actual original Settings confirmation generator.');
+  const callback = originalCore.slice(start + 'f='.length, end + 1);
+  const dialog = { value: kind }, busy = { value: false }, loading = [], attempts = [];
+  let finishDelay;
+  const delay = new Promise(resolve => { finishDelay = resolve; });
+  async function runGenerator(self, args, generator) {
+    const iterator = generator.apply(self, args || []);
+    let step = iterator.next();
+    while (!step.done) {
+      try { step = iterator.next(await step.value); }
+      catch (error) { step = iterator.throw(error); }
+    }
+    return step.value;
+  }
+  const confirm = new Function('_', 'n', 'd', 'a', 'Im', 'p', 't', 'Mm', 'm_', 'return (' + callback + ')')(
+    runGenerator, dialog, () => { dialog.value = ''; }, busy, options => loading.push(options.title), () => delay,
+    store, () => loading.push('hidden'), options => {
+      attempts.push(options.url);
+      // Uni reLaunch uses router.replace with a path object and force:true.
+      return router.replace({ path: options.url, force: true });
+    }
+  );
+  return { confirm, dialog, busy, loading, attempts, finishDelay };
+}
 const accountStorage = new Map();
 function makeStore() {
   const amy = {
@@ -95,30 +124,35 @@ function attach(store, storage = accountStorage, presentation, failRoute = false
     localStorage: { getItem(key) { return storage.get(key) || null; }, setItem(key, value) { storage.set(key, value); }, removeItem(key) { storage.delete(key); } },
     webkit: { messageHandlers: { yalovyJournalSession: { postMessage(value) { events.push(value.event); } } } }
   };
+  vm.runInNewContext(projectSource, { window: journalWindow });
+  if (options.project) journalWindow.YalovyProject = Object.freeze({ journal: Object.freeze({ ...journalWindow.YalovyProject.journal, ...options.project }) });
+  const project = journalWindow.YalovyProject.journal;
   if (options.requestAnimationFrame) journalWindow.requestAnimationFrame = options.requestAnimationFrame;
   if (presentation !== undefined) journalWindow.__YALOVY_PRESENTATION__ = presentation;
-  const navigation = [];
+  const navigation = [], renderedRoutes = [];
   const router = {
     beforeEach(guard) { guards.push(guard); },
     async replace(route) {
       navigation.push(route);
       if (failRoute) throw new Error('fixture route failed');
       if (options.navigationReady) await options.navigationReady;
-      for (const guard of guards) if (guard({ path: route }) === false) return;
-      journalWindow.location.hash = '#' + route;
-      if (this.currentRoute && !options.staleRoute) this.currentRoute.value.path = route;
+      const target = typeof route === 'string' ? { path: route } : route;
+      for (const guard of guards) if (guard(target) === false) return;
+      renderedRoutes.push(target.path);
+      journalWindow.location.hash = '#' + target.path;
+      if (this.currentRoute && !options.staleRoute) this.currentRoute.value.path = target.path;
     }
   };
   if (options.routerReady) router.isReady = () => options.routerReady;
   if (options.currentRoute) router.currentRoute = { value: { path: options.currentRoute } };
   const app = { config: { globalProperties: {
-    $pinia: { _s: new Map([['common-template', store]]) }, $router: router
+    $pinia: { _s: new Map([[project.piniaStoreID, store]]) }, $router: router
   } } };
   vm.runInNewContext(fs.readFileSync(path.join(folder, 'yalovy-journal-session.js'), 'utf8'), {
-    window: journalWindow, document: { getElementById(id) { return id === 'app' ? { __vue_app__: app } : null; } },
+    window: journalWindow, document: { getElementById(id) { return id === project.appRootID ? { __vue_app__: app } : null; } },
     setTimeout, requestAnimationFrame: options.requestAnimationFrame
   });
-  return { session: journalWindow.__YalovyPetJournalSession, events, journalWindow, listeners, guards, navigation, router };
+  return { session: journalWindow.__YalovyPetJournalSession, events, journalWindow, listeners, guards, navigation, renderedRoutes, router };
 }
 (async () => {
   const suppliedIndex = fs.readFileSync(path.join(root, 'dist 2/index.html'), 'utf8');
@@ -318,6 +352,73 @@ function attach(store, storage = accountStorage, presentation, failRoute = false
   splashFixture.store.sign_out();
   assert.deepEqual(splashSession.events, ['entered', 'logout'], 'An explicit original sign-out still exits exactly once.');
 
+  // Exercise the real Settings callback, including its immediate legacy reLaunch
+  // after the store action. Native messages are recorded but deliberately unhandled.
+  for (const kind of ['logout', 'delete']) {
+    const settingsFixture = makeStore();
+    const settingsStorage = new Map();
+    const settingsBusiness = JSON.stringify(Object.fromEntries(settingsFixture.businessKeys.map(key => [key, settingsFixture.store[key]])));
+    const settings = attach(settingsFixture.store, settingsStorage, { email: 'amy@pet.com' }, false,
+      { currentRoute: '/pages/splash/index' });
+    await new Promise(resolve => setImmediate(resolve));
+    await settings.router.replace({ path: '/pages/settings/index', force: true });
+    const settingsAmy = JSON.stringify(settingsFixture.store.auth_account_list[0]);
+    const confirmation = originalSettingsConfirmation(settingsFixture.store, settings.router, kind);
+    const pending = confirmation.confirm();
+    assert.equal(confirmation.busy.value, true);
+    assert.equal(settingsFixture.store.auth_state.is_logged_in, true, 'The original Settings delay precedes store cleanup.');
+    assert.deepEqual(settings.events, ['entered']);
+    confirmation.finishDelay();
+    await pending;
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(confirmation.attempts, ['/pages/login/index'], 'The unchanged Settings callback still attempts its original reLaunch.');
+    assert.deepEqual(settings.navigation.at(-1), { path: '/pages/login/index', force: true });
+    assert.equal(settingsFixture.store.auth_state.is_logged_in, false);
+    assert.equal(settingsFixture.store.current_user.user_id, '');
+    assert.equal(settingsStorage.size, 0);
+    assert.deepEqual(settings.events, ['entered', 'logout']);
+    assert.equal(settings.renderedRoutes.includes('/pages/login/index'), false,
+      'Settings ' + kind + ' must block the legacy login while native handoff is pending.');
+    assert.equal(settings.router.currentRoute.value.path, '/pages/settings/index');
+    assert.equal(settings.journalWindow.location.hash, '#/pages/settings/index');
+    assert.equal(confirmation.busy.value, false);
+    assert.equal(confirmation.loading.at(-1), 'hidden');
+    if (kind === 'logout') assert.equal(JSON.stringify(settingsFixture.store.auth_account_list[0]), settingsAmy);
+    else {
+      assert.equal(settingsFixture.store.auth_account_list.some(account => account.email === 'amy@pet.com'), false);
+      assert.equal(settingsFixture.store.deleted_account_email_list.includes('amy@pet.com'), true);
+    }
+    assert.equal(JSON.stringify(Object.fromEntries(settingsFixture.businessKeys.map(key => [key, settingsFixture.store[key]]))), settingsBusiness);
+    confirmation.dialog.value = kind;
+    await confirmation.confirm();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(settings.events, ['entered', 'logout'], 'Repeated Settings confirmation never sends a second native logout.');
+    assert.equal(settings.renderedRoutes.includes('/pages/login/index'), false);
+    const attemptsBeforeHash = settings.navigation.length;
+    settings.journalWindow.location.hash = '#/pages/login/index';
+    settings.listeners.hashchange();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(settings.navigation.length, attemptsBeforeHash, 'A leaving document must not navigate back into A through hash recovery.');
+  }
+  const failedDeleteFixture = makeStore();
+  const failedDeleteStorage = new Map();
+  const failedDelete = attach(failedDeleteFixture.store, failedDeleteStorage, { email: 'amy@pet.com' }, false,
+    { currentRoute: '/pages/splash/index' });
+  await new Promise(resolve => setImmediate(resolve));
+  await failedDelete.router.replace({ path: '/pages/settings/index', force: true });
+  failedDeleteFixture.store.auth_state.is_logged_in = false;
+  const failedDeleteAccounts = JSON.stringify(failedDeleteFixture.store.auth_account_list);
+  const failedConfirmation = originalSettingsConfirmation(failedDeleteFixture.store, failedDelete.router, 'delete');
+  const failedPending = failedConfirmation.confirm();
+  failedConfirmation.finishDelay();
+  await failedPending;
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(failedConfirmation.attempts, [], 'The original failed deletion branch does not reLaunch.');
+  assert.deepEqual(failedDelete.events, ['entered'], 'A failed deletion cannot notify native logout.');
+  assert.equal(failedDeleteStorage.size, 1);
+  assert.equal(failedDelete.router.currentRoute.value.path, '/pages/settings/index');
+  assert.equal(JSON.stringify(failedDeleteFixture.store.auth_account_list), failedDeleteAccounts);
+
   // Do not reveal the original view while its initial router or home navigation
   // is still pending, even if the account state has already been prepared.
   let finishRouter;
@@ -456,5 +557,49 @@ function attach(store, storage = accountStorage, presentation, failRoute = false
   assert.notEqual(store.current_user.user_id, added.user_id);
   assert.equal(JSON.stringify(store.auth_account_list[0].user_profile), originalProfile);
   assert.equal(JSON.stringify(Object.fromEntries(businessKeys.map(key => [key, store[key]]))), originalBusiness);
-  console.log('PASS: unchanged v2 registration module, startup Open/retry, shared H5 status actions, original JSON byte transport, request-bound identity handoff/account reset, SDK metadata-only logs, cancellation, original splash timer/router readiness/home render handoff, automatic A entry/failure/logout, unchanged Amy/business data, original deletion actions and retired-auth route guard. No live APIs used.');
+
+  // Project defaults can move together without changing the A store contract or flow.
+  const projectFixture = {};
+  vm.runInNewContext(projectSource, { window: projectFixture });
+  assert.equal(Object.isFrozen(projectFixture.YalovyProject), true);
+  assert.equal(Object.isFrozen(projectFixture.YalovyProject.journal), true);
+  const alternateProject = {
+    accountStorageKey: 'another-project.display-account.v1', homePath: '/pages/stories/index',
+    appRootID: 'another-app-root', piniaStoreID: 'another-store', seedAccountEmail: 'seed@example.invalid',
+    defaultDisplayName: 'Story Keeper', anonymousUsernamePrefix: 'storykeeper_',
+    defaultAvatarURL: './another-project/keeper.png', registeredInitialTokens: 42, anonymousInitialTokens: 3
+  };
+  const alternateFixture = makeStore();
+  const alternateStorage = new Map();
+  const alternateBusiness = JSON.stringify(Object.fromEntries(alternateFixture.businessKeys.map(key => [key, alternateFixture.store[key]])));
+  const alternateAmy = JSON.stringify(alternateFixture.store.auth_account_list[0]);
+  const alternate = attach(alternateFixture.store, alternateStorage, undefined, false, { project: alternateProject });
+  assert.equal(await alternate.session.enter({ email: 'reader@example.invalid', nickname: 'A Reader' }), true);
+  assert.equal(alternate.journalWindow.location.hash, '#' + alternateProject.homePath);
+  assert.equal(alternateFixture.store.current_user.display_name, 'A Reader');
+  assert.equal(alternateFixture.store.current_user.avatar_url, alternateProject.defaultAvatarURL);
+  assert.equal(alternateFixture.store.current_user.token_total, alternateProject.registeredInitialTokens);
+  assert.deepEqual([...alternateStorage.keys()], [alternateProject.accountStorageKey]);
+  const alternateID = alternateFixture.store.current_user.user_id;
+  const alternateCount = alternateFixture.store.auth_account_list.length;
+  alternateFixture.store.auth_state.is_logged_in = false;
+  alternateFixture.store.current_user = {};
+  const alternateRestored = attach(alternateFixture.store, alternateStorage, undefined, false, { project: alternateProject });
+  assert.equal(await alternateRestored.session.enter({}), true);
+  assert.equal(alternateFixture.store.current_user.user_id, alternateID, 'Restore uses the configured account key.');
+  assert.equal(alternateFixture.store.auth_account_list.length, alternateCount);
+  alternateFixture.store.sign_out();
+  assert.deepEqual(alternateRestored.events, ['ready', 'logout']);
+  assert.equal(alternateStorage.size, 0);
+  const alternateNeutral = attach(alternateFixture.store, alternateStorage, undefined, false, { project: alternateProject });
+  assert.equal(await alternateNeutral.session.enter({ email: alternateProject.seedAccountEmail }), true);
+  assert.equal(alternateFixture.store.auth_account_list.some(account => account.email === alternateProject.seedAccountEmail), false,
+    'A configured seed identity is never recreated when its original profile is absent.');
+  assert.equal(alternateFixture.store.current_user.display_name, alternateProject.defaultDisplayName);
+  assert.equal(alternateFixture.store.current_user.user_name.startsWith(alternateProject.anonymousUsernamePrefix), true);
+  assert.equal(alternateFixture.store.current_user.avatar_url, alternateProject.defaultAvatarURL);
+  assert.equal(alternateFixture.store.current_user.token_total, alternateProject.anonymousInitialTokens);
+  assert.equal(JSON.stringify(alternateFixture.store.auth_account_list[0]), alternateAmy);
+  assert.equal(JSON.stringify(Object.fromEntries(alternateFixture.businessKeys.map(key => [key, alternateFixture.store[key]]))), alternateBusiness);
+  console.log('PASS: unchanged v2 registration module, startup Open/retry, shared H5 status actions, original JSON byte transport, request-bound identity handoff/account reset, SDK metadata-only logs, cancellation, original splash timer/router readiness/home render handoff, automatic A entry/failure/logout, unchanged Amy/business data, original Settings logout/deletion with delayed native handoff, retired-auth route guard and portable project display configuration. No live APIs used.');
 })().catch(error => { console.error(error.stack); process.exitCode = 1; });

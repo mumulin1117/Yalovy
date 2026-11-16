@@ -42,14 +42,10 @@ final class YalovyJournalSessionController: UIViewController {
         cover.view.yalovyFill(view)
         cover.didMove(toParent: self)
         do {
-            let root = try YearlyGrowthMosaic.annualKeepsake.multispeciesWellbeing()
-            let entry = root.appendingPathComponent("yalovy-pet-shell.html")
+            let entry = try CoatPortrait.journalEntry()
             self.entry = entry.standardizedFileURL
-            let html = try String(contentsOf: entry, encoding: .utf8)
-            let oldEntry = #"<script[^>]*src=["']\./yalovycheukids/yalovy-first-step\.js["'][^>]*>\s*</script>"#
-            let adapted = html.replacingOccurrences(of: oldEntry, with: "", options: .regularExpression)
-            if adapted != html { try adapted.write(to: entry, atomically: true, encoding: .utf8) }
-            let script = try YalovyRegistrationResources.script("yalovy-journal-session")
+            let script = try YalovyRegistrationResources.script("yalovy-project") + "\n"
+                + YalovyRegistrationResources.script("yalovy-journal-session")
             let data = try JSONSerialization.data(withJSONObject: identity)
             guard let profile = String(data: data, encoding: .utf8) else { throw YalovyRegistrationError.invalidRequest }
             journal.loadViewIfNeeded()

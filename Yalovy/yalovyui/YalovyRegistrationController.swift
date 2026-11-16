@@ -3,12 +3,19 @@ import CoreFoundation
 import UIKit
 import WebKit
 
+#warning("【新项目接入】H5 资源：将完整 RegistrationWelcome 目录加入目标 Resources；核对 AboutYalo/yalovy-project.js、yalovy-journal-session.js 的项目适配及主题资源，保持脚本顺序和桥协议。")
 enum YalovyRegistrationResources {
     static var directory: URL { Bundle.main.resourceURL!.appendingPathComponent("RegistrationWelcome", isDirectory: true) }
     static var entry: URL { directory.appendingPathComponent("index.html") }
     static func page(_ name: String) -> URL { directory.appendingPathComponent("AboutYalo/" + name + ".html") }
     static func script(_ name: String) throws -> String {
         try String(contentsOf: directory.appendingPathComponent("AboutYalo/" + name + ".js"), encoding: .utf8)
+    }
+    static func freshWebViewConfiguration() -> WKWebViewConfiguration {
+        let configuration = WKWebViewConfiguration()
+        configuration.allowsInlineMediaPlayback = true
+        configuration.mediaTypesRequiringUserActionForPlayback = []
+        return configuration
     }
     static func configureEntryPageBridge(in configuration: WKWebViewConfiguration) {
         guard let name = AnniversaryMemoir.Environment.entryPageAdapterScript,
@@ -96,10 +103,8 @@ final class YalovyRegistrationController: UIViewController, WKNavigationDelegate
         super.viewDidLoad()
         view.backgroundColor = UIColor(red: 0.082, green: 0.09, blue: 0.082, alpha: 1)
         proxy.owner = self
-        let configuration = WKWebViewConfiguration()
+        let configuration = YalovyRegistrationResources.freshWebViewConfiguration()
         configuration.websiteDataStore = .nonPersistent()
-        configuration.allowsInlineMediaPlayback = true
-        configuration.mediaTypesRequiringUserActionForPlayback = []
         configuration.userContentController.addScriptMessageHandler(proxy, contentWorld: .page, name: "yalovyRegistration")
         ["openUrl", "yalovyWelcome", "yalovyCommunityRules", "Close", "logout", "yalovyPage"].forEach {
             configuration.userContentController.add(proxy, name: $0)
@@ -180,11 +185,7 @@ final class YalovyRegistrationController: UIViewController, WKNavigationDelegate
         switch page {
         case .entry, .launch:
             guard let entry = bundledEntry else { return }
-            var query = [URLQueryItem(name: "appId", value: YalovyRegistrationContext.appID),
-                URLQueryItem(name: "appVersion", value: YalovyRegistrationContext.serviceVersion),
-                URLQueryItem(name: "deviceId", value: service.context.deviceID)]
-            if let token = service.context.pushToken, !token.isEmpty { query.append(URLQueryItem(name: "pushToken", value: token)) }
-            loadFile(entry, query: query, fragment: { if case .entry = page { return "/" }; return nil }())
+            loadFile(entry, query: service.context.queryItems, fragment: { if case .entry = page { return "/" }; return nil }())
         case .remote:
             loadRemoteAfterStatus = true
             loadStatus("loading")

@@ -25,6 +25,7 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
     private var webView: WKWebView
     private let loading = SunshineOuting()
     private let spinner = UIActivityIndicatorView(style: .large)
+    private var purchaseLoadingID: UUID?
     private var phase = Phase.loading
     private var visible = false
     private var registered = false
@@ -42,9 +43,7 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
     private static func gentleWonderSignalPath() -> WKWebView {
         let started = ProcessInfo.processInfo.systemUptime
         defer { AnniversaryMemoir.Diagnostics.elapsed("webview_prepare_ms", since: started) }
-        let configuration = WKWebViewConfiguration()
-        configuration.allowsInlineMediaPlayback = true
-        configuration.mediaTypesRequiringUserActionForPlayback = []
+        let configuration = YalovyRegistrationResources.freshWebViewConfiguration()
         return WKWebView(frame: .zero, configuration: configuration)
     }
     init(configuration: YalovyBConnection, reconnect: @escaping () -> Void) {
@@ -96,10 +95,10 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
             self.gentleExpressionBeacon()
             self.reconnect()
         }
-        SeasonalKeepsake.crystalDreamCanvas.crystalExpressionCanvas = { [weak self] channel, payload in
+        SeasonalKeepsake.crystalDreamCanvas.crystalExpressionCanvas = { [weak self] channel, payload, showNotice in
             guard let self, self.phase != .closed, channel == self.configuration.channel else { return false }
             self.enqueue(payload)
-            self.showResult(payload)
+            if showNotice { self.showResult(payload) }
             return true
         }
         SeasonalKeepsake.crystalDreamCanvas.gentleReflectionArc(configuration.channel)
@@ -132,6 +131,8 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         loadTask?.cancel()
         toastTask?.cancel()
         toast?.removeFromSuperview()
+        purchaseLoadingID = nil
+        spinner.stopAnimating()
         navigation = nil
         [loading, webView].forEach { $0.layer.removeAllAnimations() }
         session.stop()
@@ -270,9 +271,19 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
             }
             Task { [weak self] in
                 guard let self else { return }
-                self.spinner.startAnimating()
-                await SeasonalKeepsake.crystalDreamCanvas.lunarReflectionArc(auroraPetalRibbon: product, airyWonderCanvas: order, brightMood: self.configuration.channel)
-                if !SeasonalKeepsake.crystalDreamCanvas.crystalInspirationCanvas { self.spinner.stopAnimating() }
+                let store = SeasonalKeepsake.crystalDreamCanvas
+                let loadingID = store.needsPurchasePresentation(order: order, product: product) ? UUID() : nil
+                if let loadingID {
+                    self.purchaseLoadingID = loadingID
+                    self.spinner.startAnimating()
+                }
+                defer {
+                    if let loadingID, self.purchaseLoadingID == loadingID {
+                        self.purchaseLoadingID = nil
+                        self.spinner.stopAnimating()
+                    }
+                }
+                await store.lunarReflectionArc(auroraPetalRibbon: product, airyWonderCanvas: order, brightMood: self.configuration.channel)
             }
         case GardenForaging.close:
             gentleExpressionBeacon()
@@ -352,7 +363,7 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
     }
     private func showResult(_ payload: [String: Any]) {
         guard visible, payload[C.event] as? String == C.purchaseEvent, let status = GardenForaging.text(payload[C.status]),
-              viewIfLoaded?.window != nil else { return }
+              payload[C.success] as? Bool != true, status != "verified", viewIfLoaded?.window != nil else { return }
         let reason = GardenForaging.text(payload[C.reason]) ?? ""
         let message = GardenForaging.text(payload[C.message]) ?? "Unable to complete the purchase. Please try again later."
         let id = [GardenForaging.text(payload[C.orderID]) ?? GardenForaging.text(payload[C.productID]) ?? "", status, reason, message].joined(separator: "|")
@@ -360,16 +371,14 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         let pendingTitles = ["purchasePending": "Awaiting Approval", "purchaseInProgress": "Purchase in Progress",
             "purchaseUnverified": "Purchase Unconfirmed", "purchaseUnknown": "Purchase Unconfirmed",
             "purchaseRetry": "Ready to Try Again", "verificationPending": "Purchase Processing"]
-        let success = payload[C.success] as? Bool == true || status == "verified"
-        let title = success ? "Purchase Successful" : pendingTitles[reason]
+        let title = pendingTitles[reason]
             ?? (["productUnavailable", "productConfiguration"].contains(reason) ? "Product Unavailable"
                 : reason == "paymentsDisabled" ? "Purchases Unavailable" : status == "cancelled" ? "Purchase Cancelled" : "Purchase Failed")
         let cancelled = status == "cancelled" && !["productUnavailable", "productConfiguration", "paymentsDisabled"].contains(reason)
-        let color = success ? UIColor(red: 0.25, green: 0.85, blue: 0.59, alpha: 1)
-            : pendingTitles[reason] != nil ? UIColor(red: 0.50, green: 0.67, blue: 0.94, alpha: 1)
+        let color = pendingTitles[reason] != nil ? UIColor(red: 0.50, green: 0.67, blue: 0.94, alpha: 1)
             : cancelled ? UIColor(red: 0.67, green: 0.61, blue: 0.82, alpha: 1)
             : UIColor(red: 1, green: 0.36, blue: 0.47, alpha: 1)
-        let toast = YalovyPurchaseNotice(title: title, message: message, icon: success ? "checkmark" : pendingTitles[reason] != nil ? "clock" : "xmark", color: color)
+        let toast = YalovyPurchaseNotice(title: title, message: message, icon: pendingTitles[reason] != nil ? "clock" : "xmark", color: color)
         toastTask?.cancel()
         self.toast?.removeFromSuperview()
         self.toast = toast
