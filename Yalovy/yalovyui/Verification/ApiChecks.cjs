@@ -22,11 +22,9 @@ function fixture(search = '?appId=39400055&appVersion=1.0.0&deviceId=fixture-dev
 }
 const canonicalPaths = { open: '/client/face-verification/open', userStatus: '/client/face-verification/user-status',
   session: '/client/face-verification/session', result: '/client/face-verification/result', decline: '/client/face-verification/decline' };
-function environmentContext(environment = 'test') {
-  return { registrationEnvironment: environment, baseUrl: environment === 'test'
-    ? 'https://getaway.d9venk431vi8tyj0ubz5.shop' : 'https://yalovymuse.online',
-    appId: environment === 'test' ? '12211337' : '39400055', appVersion: '1.0.0', deviceId: 'fixture-device',
-    paths: { ...canonicalPaths } };
+function environmentContext() {
+  return { registrationEnvironment: 'normal', baseUrl: 'https://yalovymuse.online',
+    appId: '39400055', appVersion: '1.0.0', deviceId: 'fixture-device', paths: { ...canonicalPaths } };
 }
 function environmentQuery(context) {
   return `?appId=${context.appId}&appVersion=${context.appVersion}&deviceId=${context.deviceId}`;
@@ -63,7 +61,7 @@ function environmentQuery(context) {
   expect(calls.length === 1 && calls[0].url === supplied.baseUrl + supplied.openPath, 'Startup uses only the original Open endpoint');
   assert.deepEqual(JSON.parse(calls[0].options.body), { pushToken: 'fixture-push' }); checks++;
   expect(calls[0].options.headers.deviceNo === 'fixture-device', 'Startup carries the same persisted device identity');
-  for (const environment of ['test', 'normal']) {
+  for (const environment of ['normal']) {
     const context = environmentContext(environment);
     const f = fixture(environmentQuery(context), { context, native: true });
     expect(f.window.__REGISTRATION_FACE_CONFIG__ !== f.supplied, `${environment}: native environment is applied before the delivered module runs`);
@@ -87,31 +85,31 @@ function environmentQuery(context) {
     expect(requests.length === 1 && requests[0].url === context.baseUrl + context.paths.open,
       `${environment}: startup requests the selected host and canonical Open path`);
   }
-  const test = environmentContext();
+  const production = environmentContext();
   const badContexts = [
-    null, {}, { ...test, registrationEnvironment: 'debug' }, { ...test, registrationEnvironment: true },
-    { ...test, registrationEnvironment: undefined }, { ...test, appId: 'other' }, { ...test, appVersion: '2.0' },
-    { ...test, deviceId: 'other-device' }, { ...test, deviceId: undefined },
-    { ...test, baseUrl: 'http://example.invalid' }, { ...test, baseUrl: 'https://user:secret@example.invalid' },
-    { ...test, baseUrl: 'https://example.invalid/prefix' }, { ...test, baseUrl: 'https://example.invalid?mode=test' },
-    { ...test, baseUrl: 'https://example.invalid#test' }, { ...test, baseUrl: 'https://exam\nple.invalid' },
-    { ...test, baseUrl: 'https://example.invalid\\evil' }, { ...test, paths: null }, { ...test, paths: [] },
+    null, {}, { ...production, registrationEnvironment: 'unsupported' }, { ...production, registrationEnvironment: true },
+    { ...production, registrationEnvironment: undefined }, { ...production, appId: 'other' }, { ...production, appVersion: '2.0' },
+    { ...production, deviceId: 'other-device' }, { ...production, deviceId: undefined },
+    { ...production, baseUrl: 'http://example.invalid' }, { ...production, baseUrl: 'https://user:secret@example.invalid' },
+    { ...production, baseUrl: 'https://example.invalid/prefix' }, { ...production, baseUrl: 'https://example.invalid?mode=test' },
+    { ...production, baseUrl: 'https://example.invalid#test' }, { ...production, baseUrl: 'https://exam\nple.invalid' },
+    { ...production, baseUrl: 'https://example.invalid\\evil' }, { ...production, paths: null }, { ...production, paths: [] },
     ...[undefined, '//other.invalid/open', 'https://other.invalid/open', '/simple3/test', '/client/../open',
       '/client/open?value=1', '/client/open#test', '/client/open\n', '/client/\\other.invalid/open']
-      .map(open => ({ ...test, paths: { ...test.paths, open } }))
+      .map(open => ({ ...production, paths: { ...production.paths, open } }))
   ];
   for (const context of badContexts) {
-    const f = fixture(environmentQuery(test), { context, native: true });
+    const f = fixture(environmentQuery(production), { context, native: true });
     expect(f.window.__REGISTRATION_FACE_CONFIG__ === f.supplied && f.api.config.baseUrl === f.supplied.baseUrl,
       'Incomplete, unsafe or mismatched native context never replaces the delivered browser configuration');
   }
-  for (const options of [{ context: test }, { context: test, native: true, channel: { postMessage: true } },
+  for (const options of [{ context: production }, { context: production, native: true, channel: { postMessage: true } },
     { context: { baseUrl: 'https://wrong.invalid', appId: 'wrong', paths: { open: '/wrong-alias' } }, native: true }]) {
-    const f = fixture(environmentQuery(test), options);
+    const f = fixture(environmentQuery(production), options);
     expect(f.window.__REGISTRATION_FACE_CONFIG__ === f.supplied && f.api.config.baseUrl === f.supplied.baseUrl,
       'Browser preview, invalid bridge and unmarked legacy context retain the delivered configuration');
   }
-  const duplicate = fixture(environmentQuery(test) + '&appId=' + test.appId, { context: test, native: true });
+  const duplicate = fixture(environmentQuery(production) + '&appId=' + production.appId, { context: production, native: true });
   expect(duplicate.window.__REGISTRATION_FACE_CONFIG__ === duplicate.supplied, 'Duplicate Query identity cannot select a native environment');
   console.log(`PASS: ${checks} v2 API transport assertions; no live requests or biometric sessions.`);
 })().catch(error => { console.error(error.stack); process.exitCode = 1; });

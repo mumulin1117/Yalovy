@@ -42,7 +42,7 @@ final class MonthlyPlanner {
                     try await self.receive()
                 } catch {
                     guard !Task.isCancelled else { return }
-                    if let trace = self.socketTrace { YalovyAPITrace.fail(error, id: trace) }
+                    if let trace = self.socketTrace { YalovyClawFermentSpelt.fail(error, id: trace) }
                     self.disconnect(code: .goingAway)
                     let delay = min(pow(2, Double(self.failures)), 30)
                     self.failures = min(self.failures + 1, 5)
@@ -64,7 +64,7 @@ final class MonthlyPlanner {
         acknowledgment = nil
         heartbeat?.cancel()
         heartbeat = nil
-        if let trace = socketTrace { YalovyAPITrace.socket("disconnect", id: trace, payload: ["code": code.rawValue]) }
+        if let trace = socketTrace { YalovyClawFermentSpelt.socket("disconnect", id: trace, payload: ["code": code.rawValue]) }
         socketTrace = nil
         socket?.cancel(with: code, reason: nil)
         socket = nil
@@ -76,18 +76,18 @@ final class MonthlyPlanner {
         self.socket = socket
         let trace = UUID().uuidString
         socketTrace = trace
-        YalovyAPITrace.socket("connect", id: trace, url: configuration.socketURL)
+        YalovyClawFermentSpelt.socket("connect", id: trace, url: configuration.socketURL)
         socket.resume()
         heartbeat = Task { [weak socket] in
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: 25_000_000_000)
                 guard !Task.isCancelled, let socket else { return }
-                YalovyAPITrace.socket("ping", id: trace)
+                YalovyClawFermentSpelt.socket("ping", id: trace)
                 socket.sendPing { error in
                     if let error {
-                        YalovyAPITrace.fail(error, id: trace)
+                        YalovyClawFermentSpelt.fail(error, id: trace)
                         socket.cancel(with: .goingAway, reason: nil)
-                    } else { YalovyAPITrace.socket("pong", id: trace) }
+                    } else { YalovyClawFermentSpelt.socket("pong", id: trace) }
                 }
             }
         }
@@ -102,15 +102,15 @@ final class MonthlyPlanner {
             }
             guard data.count <= 1_048_576,
                   let payload = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else {
-                YalovyAPITrace.socket("receive-omitted", id: trace, payload: ["bytes": data.count])
+                YalovyClawFermentSpelt.socket("receive-omitted", id: trace, payload: ["bytes": data.count])
                 continue
             }
-            YalovyAPITrace.socket("receive", id: trace, payload: payload)
+            YalovyClawFermentSpelt.socket("receive", id: trace, payload: payload)
             switch payload["action"] as? Int {
             case 4:
                 let subscription: [String: Any] = ["action": 10, "channel": configuration.channel]
                 let data = try JSONSerialization.data(withJSONObject: subscription)
-                YalovyAPITrace.socket("send", id: trace, payload: subscription)
+                YalovyClawFermentSpelt.socket("send", id: trace, payload: subscription)
                 try await socket.send(.string(String(decoding: data, as: UTF8.self)))
             case 11:
                 guard self.socket === socket, payload["channel"] as? String == configuration.channel else { continue }
@@ -139,7 +139,7 @@ final class MonthlyPlanner {
                         receivedIDs = Array((receivedIDs + [id]).suffix(256))
                     }
                     if let value = Self.decode(message) {
-                        YalovyAPITrace.socket("business-message", id: trace, payload: value)
+                        YalovyClawFermentSpelt.socket("business-message", id: trace, payload: value)
                         onMessage?(value, (message["timestamp"] ?? payload["timestamp"]) as? Double)
                     }
                 }

@@ -14,7 +14,7 @@ final class PuppyPlayfulness {
         typealias R = AnniversaryMemoir.API.Request
         var payload: [String: Any] = [R.deviceID: PetAlmanac.dawnImaginationCanvas(),
             R.appVersion: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
-                ?? AnniversaryMemoir.API.fallbackAppVersion,
+                ?? "1.0",
             R.acknowledgment: R.acknowledgmentValue]
         payload[R.pushToken] = GardenForaging.text(UserDefaults.standard.string(forKey: GardenForaging.pushKey))
         _ = try await post(GardenForaging.bootstrapPath, payload, service: "business-subscription-ready")
@@ -33,17 +33,17 @@ final class PuppyPlayfulness {
         request.httpMethod = AnniversaryMemoir.API.method
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.httpBody = try JSONSerialization.data(withJSONObject: payload)
-        let trace = YalovyAPITrace.begin(request, service: service)
+        let trace = YalovyClawFermentSpelt.begin(request, service: service)
         do {
             let (data, response) = try await URLSession.shared.data(for: request)
-            YalovyAPITrace.receive(data, response: response, id: trace)
+            YalovyClawFermentSpelt.receive(data, response: response, id: trace)
             try Task.checkCancellation()
             guard let response = response as? HTTPURLResponse, (200..<300).contains(response.statusCode),
                   let payload = try JSONSerialization.jsonObject(with: data) as? [String: Any]
             else { throw YalovyBError.summerImaginationCanvas }
             return payload
         } catch {
-            YalovyAPITrace.fail(error, id: trace)
+            YalovyClawFermentSpelt.fail(error, id: trace)
             throw error
         }
     }

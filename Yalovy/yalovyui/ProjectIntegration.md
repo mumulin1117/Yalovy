@@ -6,11 +6,11 @@
 
 全局搜索 `#warning` 或 `【新项目接入】`。Swift 标记会显示在 Xcode 编译警告中；H5 的 JavaScript/CSS 使用注释标记，不产生运行时日志或界面元素。
 
-标记覆盖环境、两套后台协议、持久化、品牌资源、工程能力、A 控制器/资源入口、H5 项目常量、store/旧路由和测试网页按钮适配。仅在迁移时按提示核对；当前配置与业务行为保持不变。通用桥协议、可信来源校验、Ably/StoreKit 状态机及加载生命周期继续复用。
+标记覆盖正式环境、登录注册与 B 后台协议、持久化、品牌资源、工程能力、A 控制器/资源入口、H5 项目常量、store/旧路由和正式网页按钮消息。仅在迁移时按提示核对；当前配置与业务行为保持不变。通用桥协议、可信来源校验、Ably/StoreKit 状态机及加载生命周期继续复用。
 
 ## 配置入口
 
-- `AnniversaryMemoir.swift`：唯一环境开关 `Environment.isDebug`；两套启动/认证接口、App ID、版本规则、字段映射，以及 B 消息、订阅就绪通知、验单和回传配置。
+- `AnniversaryMemoir.swift`：按用途分组的正式配置常量；登录注册接口、App ID、服务版本，以及 B 消息、订阅就绪通知、验单和回传配置。
 - `RegistrationWelcome/AboutYalo/yalovy-project.js`：A 页面根节点、Pinia store ID、主页路径、展示账户缓存键、已有示例账户邮箱及默认展示资料。当前值保持原 Yalovy 行为。
 - `RegistrationWelcome/assets/yalovy-theme.css`：现有注册主题；`AboutYalo/status.css` 与同名图片资源管理加载页外观。替换新项目品牌资源时保留引用路径。
 - `CoatPortrait.swift`：现有 App 的入口适配和 `journalEntry()` 资源准备；`SceneDelegate` 原有闭包提供 A 控制器。目标项目在这些位置连接自己的主页资源与控制器。
@@ -19,7 +19,7 @@
 
 ## 可复用部分
 
-`YalovyRegistrationService` 保留五个接口的原生传输、字段转换、返回地址校验、取消、重定向限制及没有可见注册页时的 Open 刷新。其前半部分的 `YalovyAPITrace` 是全项目共用日志，B 长连接、订阅和验单也会调用。
+`YalovyRegistrationService` 保留五个接口的原生原字节传输、返回地址校验、取消、重定向限制及没有可见注册页时的 Open 刷新。其前半部分的 `YalovyAPITrace` 是全项目共用日志，B 长连接、订阅和验单也会调用。
 
 `YalovyRegistrationContext` 同时提供 H5 上下文、有序入口 Query 和 canonical Header。Query 使用 `deviceId`，HTTP 使用 `deviceNo`；可选 pushToken 不进入身份 Header。新项目继续通过这一处身份生成逻辑接入。
 
@@ -32,7 +32,7 @@ H5 的启动重试、注册表单、活体运行时、结果轮询、错误 UI�
 ## 迁移顺序
 
 1. 携带完整 `RegistrationWelcome` 文件夹及当前接入依赖。Xcode 继续将整个文件夹复制为同名资源目录；仅拷贝两个 Registration Swift 文件不足以包含 B 长连接、支付、推送、设备号和加载能力。
-2. 在 `AnniversaryMemoir` 填写目标项目的两套接口及字段，核对 App ID、版本规则、B 消息、订阅就绪通知和验单配置。原生环境上下文仍是 App 内唯一 API 配置来源。
+2. 在 `AnniversaryMemoir` 填写目标项目的正式登录注册与 B 接口及字段，核对 App ID、版本规则、B 消息、订阅就绪通知和验单配置。原生环境上下文仍是 App 内唯一 API 配置来源。
 3. 连接目标项目主页控制器及 A 资源入口，按目标 store 核对 `yalovy-project.js`。如果 store 的字段、方法或框架发生变化，需要适配 `yalovy-journal-session.js`，不能只更换 store ID。
 4. 核对主题、同名资源、Xcode Bundle ID、相机/麦克风权限、签名、推送及真实内购商品配置。设备号继续通过目标 App 的 Keychain 实现，迁移现有 App 时不修改旧持久化键。
 5. 保留 request/cancel/handoff/trace v2、欢迎/准则 v1、B 原消息及 UUID/来源校验。完整编译后按下面的回归范围验证。
@@ -41,7 +41,7 @@ H5 的启动重试、注册表单、活体运行时、结果轮询、错误 UI�
 
 ## 内购与静默补单
 
-`SeasonalKeepsake` 复用现有 StoreKit 支付、收据和 `PuppyPlayfulness.confirm` 验单链路。业务订单、商品、苹果交易号和收据快照保存在 Application Support 的 `YalovyPurchases/<purchaseRecordsKey>.json`，采用原子写入；测试与正式使用各自的缓存键。仅在该文件不存在时导入旧 UserDefaults；文件损坏或不可写时停止新付款，不能用空队列覆盖历史记录。
+`SeasonalKeepsake` 复用现有 StoreKit 支付、收据和 `PuppyPlayfulness.confirm` 验单链路。业务订单、商品、苹果交易号和收据快照保存在 Application Support 的 `YalovyPurchases/<purchaseRecordsKey>.json`，采用原子写入；继续使用正式历史缓存键 `yalovy.b.purchases`。仅在该文件不存在时导入旧 UserDefaults；文件损坏或不可写时停止新付款，不能用空队列覆盖历史记录。
 
 后台确认成功后先持久化 confirmed，再结束对应苹果交易，遵循 [Apple 先交付再完成交易的要求](https://developer.apple.com/documentation/storekit/finishing-a-transaction)。已确认或取消的订单保留轻量终态用于防重，已确认订单移出待补单并清除收据。已归属、待验单的旧订单不占前台购买锁；无法归属的交易仍保留，不按商品猜测业务订单。
 
@@ -60,13 +60,12 @@ node Yalovy/yalovyui/Verification/ApiChecks.cjs
 node Yalovy/yalovyui/Verification/OpenRetryChecks.cjs
 node Yalovy/yalovyui/Verification/ScriptChecks.cjs
 node Yalovy/yalovyui/Verification/LoadingChecks.cjs
-node Yalovy/yalovyui/Verification/TestEntryChecks.cjs
 ```
 
-环境检查在临时副本编译 normal/test，不切换工作区环境、不请求后台。ScriptChecks 验证原 Amy 档案、业务数据、账户恢复/退出/删除、旧 splash 防护，并用另一组项目配置验证迁移入口。
+环境检查在临时副本编译唯一正式配置，不请求后台。ScriptChecks 验证原 Amy 档案、业务数据、账户恢复/退出/删除、旧 splash 防护，并用另一组项目配置验证迁移入口。
 
 StorePurchaseChecks 编译实际内购源码，以离线框架/后台替身验证原子持久化、旧数据迁移、重启补单、按订单防重、首次验单等待、静默定时重试和交易完成顺序，不会发起真实购买。
 
 另完成 Debug/Release 编译，核对 App 内资源包含 `AboutYalo/yalovy-project.js`。真机验收覆盖冷启动及弱网重试、登录/注册/活体、欢迎与准则按钮、进入 A 主页、退出、B 长连接、内购取消/结果回传和待验单恢复；编译与离线检查不能替代这些后台及设备验收。
 
-详细协议见 `RegistrationIntegration.md`，环境说明见 `EnvironmentConfiguration.md`，历次验证记录见 `RegistrationIntegration.json`。
+详细协议见 `RegistrationIntegration.md`，环境说明见 `EnvironmentConfiguration.md`，接入清单和验证记录见 `RegistrationIntegration.json`。

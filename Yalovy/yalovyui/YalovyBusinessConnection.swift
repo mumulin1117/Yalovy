@@ -24,16 +24,16 @@ private actor YalovyIssuedCredentials {
             request.httpMethod = "POST"
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
             request.httpBody = body // Preserve signed values exactly; never generate a MAC on-device.
-            let trace = YalovyAPITrace.begin(request, service: "business-token")
+            let trace = YalovyClawFermentSpelt.begin(request, service: "business-token")
             do {
                 let (data, response) = try await URLSession.shared.data(for: request)
-                YalovyAPITrace.receive(data, response: response, id: trace)
+                YalovyClawFermentSpelt.receive(data, response: response, id: trace)
                 guard let response = response as? HTTPURLResponse, (200..<300).contains(response.statusCode),
                       data.count <= 1_048_576, let value = try JSONSerialization.jsonObject(with: data) as? [String: Any],
                       value["token"] is String else { throw YalovyRegistrationError.unavailable }
                 return value
             } catch {
-                YalovyAPITrace.fail(error, id: trace)
+                YalovyClawFermentSpelt.fail(error, id: trace)
                 throw error
             }
         }

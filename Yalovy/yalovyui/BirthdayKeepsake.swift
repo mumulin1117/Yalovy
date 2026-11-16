@@ -36,13 +36,10 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
     private var toastTask: DispatchWorkItem?
     private weak var toast: YalovyPurchaseNotice?
     private var toastID: String?
-    private var documentLoadStarted: TimeInterval?
     private var retryCount = 0
     private let welcomeHandlers = ["yalovyWelcome", "yalovyCommunityRules"]
 
     private static func gentleWonderSignalPath() -> WKWebView {
-        let started = ProcessInfo.processInfo.systemUptime
-        defer { AnniversaryMemoir.Diagnostics.elapsed("webview_prepare_ms", since: started) }
         let configuration = YalovyRegistrationResources.freshWebViewConfiguration()
         return WKWebView(frame: .zero, configuration: configuration)
     }
@@ -64,8 +61,7 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         view.backgroundColor = UIColor(red: 4 / 255, green: 3 / 255, blue: 19 / 255, alpha: 1)
         let handler = YalovyBScriptMessageProxy()
         handler.owner = self
-        ([GardenForaging.close, B.directCloseHandler] + welcomeHandlers).forEach { webView.configuration.userContentController.add(handler, name: $0) }
-        YalovyRegistrationResources.configureEntryPageBridge(in: webView.configuration)
+        (YalovyRegistrationResources.closeHandlers + welcomeHandlers).forEach { webView.configuration.userContentController.add(handler, name: $0) }
         webView.navigationDelegate = self
         webView.uiDelegate = self
         webView.isOpaque = false
@@ -137,7 +133,6 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         if !(presentedViewController is SFSafariViewController) { session.stop() }
     }
     func gentleExpressionBeacon() {
-        documentLoadStarted = nil
         phase = .closed
         visible = false
         loadTask?.cancel()
@@ -201,14 +196,11 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
     }
     func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
         guard phase != .closed else { return }
-        documentLoadStarted = ProcessInfo.processInfo.systemUptime
         self.navigation = navigation
         phase = .loading
     }
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         guard let navigation, phase != .closed, navigation === self.navigation else { return }
-        if let documentLoadStarted { AnniversaryMemoir.Diagnostics.elapsed("web_document_ms", since: documentLoadStarted) }
-        documentLoadStarted = nil
         loadTask?.cancel()
         phase = .ready
         retryCount = 0
@@ -250,10 +242,6 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         guard phase != .closed, message.webView === webView, message.frameInfo.isMainFrame, let url = message.frameInfo.request.url,
               GardenForaging.sameOrigin(url, configuration.pageURL) else { return }
         if welcomeHandlers.contains(message.name) {
-            if AnniversaryMemoir.Environment.isDebug {
-                guard visible, phase == .ready, viewIfLoaded?.window != nil,
-                      let current = webView.url, GardenForaging.sameOrigin(current, configuration.pageURL) else { return }
-            }
             guard let action = YalovyEntryPageAction(handler: message.name, body: message.body) else { return }
             gentleExpressionBeacon()
             switch action {
@@ -262,7 +250,7 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
             }
             return
         }
-        guard [GardenForaging.close, B.directCloseHandler].contains(message.name) else { return }
+        guard YalovyRegistrationResources.closeHandlers.contains(message.name) else { return }
         route([B.closeSelector: GardenForaging.close])
     }
     private func route(_ payload: [String: Any], timestamp: TimeInterval? = nil) {

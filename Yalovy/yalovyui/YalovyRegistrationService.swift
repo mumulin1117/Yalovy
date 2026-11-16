@@ -2,23 +2,18 @@ import Foundation
 import CoreFoundation
 
 /// One trace format for HTTP and business sockets. Unknown payload fields are private by default.
-enum YalovyAPITrace {
-    // 分类只维护原字段；当前环境的 Header / JSON 别名从协议配置派生。
-    private static let fieldNames: [String: String] = {
-        var names: [String: String] = [:]
-        for fields in [AnniversaryMemoir.Registration.headers, AnniversaryMemoir.Registration.requestFields,
-                       AnniversaryMemoir.Registration.responseFields] {
-            for (field, alias) in fields { names[alias.lowercased()] = field.lowercased() }
-        }
-        return names
-    }()
-    private static let privateFields: Set<String> = [
+enum YalovyClawFermentSpelt {
+    private static let privateFields: Set<String> = Set([
         "authorization", "cookie", "set-cookie", "password", "email", "nickname", "birthday",
         "deviceno", "deviceid", "pushtoken", "receipt", "payload", "transactionid", "callbackresult",
         "orderid", "ordercode", "longtoken", "tokenresult", "token", "accesstoken",
         "keyname", "mac", "nonce", "capability", "clientid", "channel", "roomid", "connectionid", "connectionkey",
         "verificationid", "reportid", "referenceimageid", "imageid", "sessionid", "identitypoolid"
-    ]
+    ]).union([
+        AnniversaryMemoir.API.Request.deviceID, AnniversaryMemoir.API.Request.pushToken,
+        AnniversaryMemoir.API.Request.transactionID, AnniversaryMemoir.API.Request.receipt,
+        AnniversaryMemoir.API.Request.orderID, AnniversaryMemoir.Bridge.orderID
+    ].map { $0.lowercased() })
     private static let publicNumbers: Set<String> = [
         "code", "action", "statuscode", "expires", "expiresinseconds", "acceptedcount", "timestamp", "ttl", "version",
         "count", "bytes", "msgserial", "connectionserial"
@@ -98,7 +93,7 @@ enum YalovyAPITrace {
     private static func messageHints(_ data: Data) -> [String] {
         guard data.count <= 2 * 1024 * 1024,
               let body = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
-              let message = (body[AnniversaryMemoir.Registration.responseFields["message"] ?? "message"] ?? body["message"]) as? String,
+              let message = body["message"] as? String,
               message.utf8.count <= 4096 else { return ["unclassified"] }
         let words = message.lowercased().components(separatedBy: CharacterSet.alphanumerics.inverted)
             .filter { !$0.isEmpty }.joined(separator: " ")
@@ -111,11 +106,9 @@ enum YalovyAPITrace {
     }
 
     static func sanitized(_ value: Any, key: String = "", depth: Int = 0) -> Any {
-        let original = key.lowercased()
-        let field = fieldNames[original] ?? original
-        guard ![original, field].contains(where: { name in
-            privateFields.contains(name) || ["password", "token", "secret", "receipt", "photo", "faceimage"].contains(where: { name.contains($0) })
-        }) else {
+        let field = key.lowercased()
+        guard !privateFields.contains(field),
+              !["password", "token", "secret", "receipt", "photo", "faceimage"].contains(where: { field.contains($0) }) else {
             return "[redacted]"
         }
         guard depth < 7 else { return "[nested body omitted]" }
@@ -137,7 +130,7 @@ enum YalovyAPITrace {
             if ["h5url", "url", "websocketurl", "openurl"].contains(field), let url = URL(string: text) { return safeURL(url) }
             if field == "data", let data = text.data(using: .utf8), data.count <= 2 * 1024 * 1024,
                let object = try? JSONSerialization.jsonObject(with: data) { return sanitized(object, depth: depth + 1) }
-            if field == "appid", text == YalovyRegistrationContext.appID { return text }
+            if field == "appid", text == YalovypupEnrichmentGleam.appID { return text }
             if field == "appversion",
                text.range(of: "^[0-9]{1,4}(\\.[0-9]{1,4}){0,3}$", options: .regularExpression) != nil { return text }
             if ["accept", "content-type"].contains(field) {
@@ -157,8 +150,8 @@ enum YalovyAPITrace {
         parts.user = nil
         parts.password = nil
         if parts.path.hasPrefix("/keys/") { parts.path = "/keys/[redacted]/requestToken" }
-        else if !YalovyRegistrationRoute.allCases.contains(where: { $0.path == parts.path || $0.networkPath == parts.path }),
-                !["", "/", "/index.html", "/app/p", "/yalovy/houette/check"].contains(parts.path) {
+        else if !YalovyRegistrationRoute.allCases.contains(where: { $0.path == parts.path }),
+                !["", "/", "/index.html", AnniversaryMemoir.API.confirmationPath].contains(parts.path) {
             parts.path = "/[redacted-path]"
         }
         if parts.query != nil { parts.query = "redacted" }
@@ -182,7 +175,7 @@ enum YalovyAPITrace {
 }
 
 /// Device routing/face verification is deliberately separate from account authentication.
-struct YalovyRegistrationContext {
+struct YalovypupEnrichmentGleam {
     static var appID: String { AnniversaryMemoir.Registration.appID }
     static var serviceVersion: String { AnniversaryMemoir.Registration.version }
     let deviceID: String
@@ -223,8 +216,6 @@ enum YalovyRegistrationRoute: String, CaseIterable {
     var path: String {
         "/client/face-verification/" + (self == .userStatus ? "user-status" : rawValue)
     }
-    // H5 保持原始路由语义；只有实际 HTTP 请求选择当前环境的路径。
-    var networkPath: String { AnniversaryMemoir.Registration.paths[rawValue] ?? path }
 }
 
 struct YalovyRegistrationReply {
@@ -271,14 +262,14 @@ enum YalovyRegistrationError: LocalizedError {
     }
 }
 
-/// Normal 保留原 v2 字节；test 只在 HTTP 边界转换已确认的顶层字段。
+/// 正式环境按原始 v2 路径、Header 和 JSON 字节传输。
 final class YalovyRegistrationService {
     static var baseURL: URL { AnniversaryMemoir.Registration.baseURL }
     private static let maximumBodySize = 128 * 1024
-    let context: YalovyRegistrationContext
+    let context: YalovypupEnrichmentGleam
     private let network: URLSession
 
-    init(context: YalovyRegistrationContext, network: URLSession = .shared) {
+    init(context: YalovypupEnrichmentGleam, network: URLSession = .shared) {
         self.context = context
         self.network = network
     }
@@ -302,61 +293,30 @@ final class YalovyRegistrationService {
             }
             guard supplied == identity else { throw YalovyRegistrationError.invalidRequest }
         }
-        var request = URLRequest(url: Self.baseURL.appendingPathComponent(route.networkPath),
+        var request = URLRequest(url: Self.baseURL.appendingPathComponent(route.path),
                                  cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
         request.httpMethod = "POST"
-        let names = AnniversaryMemoir.Registration.headers
         for name in ["appId", "appVersion", "deviceNo"] {
-            request.setValue(canonicalHeaders[name], forHTTPHeaderField: names[name] ?? name)
+            request.setValue(canonicalHeaders[name], forHTTPHeaderField: name)
         }
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         request.setValue(contentType, forHTTPHeaderField: "Content-Type")
-        request.httpBody = try networkBody(body, route: route)
+        request.httpBody = body
         return request
-    }
-
-    private func networkBody(_ body: Data, route: YalovyRegistrationRoute) throws -> Data {
-        let fields = AnniversaryMemoir.Registration.requestFields
-        guard !fields.isEmpty else { return body } // 正式环境原字节不动，包括未知字段。
-        guard var object = try JSONSerialization.jsonObject(with: body) as? [String: Any] else {
-            throw YalovyRegistrationError.invalidRequest
-        }
-        if AnniversaryMemoir.Registration.omitLoginPassword, [.open, .userStatus].contains(route) {
-            object.removeValue(forKey: "password") // 测试契约仅允许 Result 保存密码哈希。
-        }
-        var wire: [String: Any] = [:]
-        for (key, value) in object {
-            guard !fields.values.contains(key) else { throw YalovyRegistrationError.invalidRequest }
-            wire[fields[key] ?? key] = value // 不递归改写未知对象、AWS 参数或第三方凭据。
-        }
-        return try JSONSerialization.data(withJSONObject: wire)
-    }
-
-    private func pageBody(_ wire: [String: Any]) throws -> [String: Any] {
-        let fields = AnniversaryMemoir.Registration.responseFields
-        guard !fields.isEmpty else { return wire }
-        let names = Dictionary(uniqueKeysWithValues: fields.map { ($0.value, $0.key) })
-        var body: [String: Any] = [:]
-        for (key, value) in wire {
-            let name = names[key] ?? key
-            guard body[name] == nil else { throw YalovyRegistrationError.invalidResponse }
-            body[name] = value // longtoken 仅还原外层键，整个内部对象原样透传。
-        }
-        return body
     }
 
     func send(_ route: YalovyRegistrationRoute, body: Data,
               contentType: String = "application/json", headers: [String: String]? = nil) async throws -> YalovyRegistrationReply {
         let request = try request(route, body: body, contentType: contentType, headers: headers)
-        let trace = YalovyAPITrace.begin(request, service: "registration.\(route.rawValue)")
+        let trace = YalovyClawFermentSpelt.begin(request, service: "registration.\(route.rawValue)")
         do {
             let (data, response) = try await network.data(for: request, delegate: YalovyRegistrationRedirectPolicy())
-            YalovyAPITrace.receive(data, response: response, id: trace)
+            YalovyClawFermentSpelt.receive(data, response: response, id: trace)
             try Task.checkCancellation()
             guard let response = response as? HTTPURLResponse, data.count <= 2 * 1024 * 1024 else { throw YalovyRegistrationError.invalidResponse }
             let wire: [String: Any]
             if let object = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] {
-                wire = try pageBody(object)
+                wire = object
             } else if !(200..<300).contains(response.statusCode) {
                 wire = ["code": response.statusCode,
                         "message": "The service is temporarily unavailable. Please try again."]
@@ -370,7 +330,7 @@ final class YalovyRegistrationService {
             }
             return reply
         } catch {
-            YalovyAPITrace.fail(error, id: trace)
+            YalovyClawFermentSpelt.fail(error, id: trace)
             throw error
         }
     }
@@ -405,7 +365,7 @@ private final class YalovyRegistrationRedirectPolicy: NSObject, URLSessionTaskDe
     func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
                     newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) {
         guard let url = request.url, url.scheme?.lowercased() == "https", url.host?.lowercased() == YalovyRegistrationService.baseURL.host,
-              (url.port ?? 443) == 443, YalovyRegistrationRoute.allCases.contains(where: { $0.networkPath == url.path }) else {
+              (url.port ?? 443) == 443, YalovyRegistrationRoute.allCases.contains(where: { $0.path == url.path }) else {
             return completionHandler(nil)
         }
         completionHandler(request)

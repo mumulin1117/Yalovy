@@ -5,6 +5,7 @@ import WebKit
 
 #warning("【新项目接入】H5 资源：将完整 RegistrationWelcome 目录加入目标 Resources；核对 AboutYalo/yalovy-project.js、yalovy-journal-session.js 的项目适配及主题资源，保持脚本顺序和桥协议。")
 enum YalovyRegistrationResources {
+    static let closeHandlers = Array(Set([AnniversaryMemoir.Bridge.closeAction, AnniversaryMemoir.Bridge.directCloseHandler, "logout"]))
     static var directory: URL { Bundle.main.resourceURL!.appendingPathComponent("RegistrationWelcome", isDirectory: true) }
     static var entry: URL { directory.appendingPathComponent("index.html") }
     static func page(_ name: String) -> URL { directory.appendingPathComponent("AboutYalo/" + name + ".html") }
@@ -16,13 +17,6 @@ enum YalovyRegistrationResources {
         configuration.allowsInlineMediaPlayback = true
         configuration.mediaTypesRequiringUserActionForPlayback = []
         return configuration
-    }
-    static func configureEntryPageBridge(in configuration: WKWebViewConfiguration) {
-        guard let name = AnniversaryMemoir.Environment.entryPageAdapterScript,
-              let source = try? script(name),
-              !configuration.userContentController.userScripts.contains(where: { $0.source == source }) else { return }
-        configuration.userContentController.addUserScript(WKUserScript(
-            source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true))
     }
 }
 
@@ -106,10 +100,9 @@ final class YalovyRegistrationController: UIViewController, WKNavigationDelegate
         let configuration = YalovyRegistrationResources.freshWebViewConfiguration()
         configuration.websiteDataStore = .nonPersistent()
         configuration.userContentController.addScriptMessageHandler(proxy, contentWorld: .page, name: "yalovyRegistration")
-        ["openUrl", "yalovyWelcome", "yalovyCommunityRules", "Close", "logout", "yalovyPage"].forEach {
+        (YalovyRegistrationResources.closeHandlers + ["openUrl", "yalovyWelcome", "yalovyCommunityRules", "yalovyPage"]).forEach {
             configuration.userContentController.add(proxy, name: $0)
         }
-        if case .remote = page { YalovyRegistrationResources.configureEntryPageBridge(in: configuration) }
         if bundledEntry != nil, let data = try? JSONSerialization.data(withJSONObject: service.context.bridgeValue),
            let context = String(data: data, encoding: .utf8) {
             configuration.userContentController.addUserScript(WKUserScript(
@@ -285,7 +278,7 @@ final class YalovyRegistrationController: UIViewController, WKNavigationDelegate
               message.frameInfo.isMainFrame, message.webView === webView,
               let frame = message.frameInfo.request.url, let current = webView.url,
               GardenForaging.sameOrigin(frame, url), GardenForaging.sameOrigin(current, url) else { return }
-        if ["Close", "logout"].contains(message.name) { return finish(onLogout) }
+        if YalovyRegistrationResources.closeHandlers.contains(message.name) { return finish(onLogout) }
         guard let action = YalovyEntryPageAction(handler: message.name, body: message.body) else { return }
         switch action {
         case .welcome: finish(onWelcome)
@@ -304,7 +297,7 @@ final class YalovyRegistrationController: UIViewController, WKNavigationDelegate
                   let method = value["method"] as? String, ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"].contains(method) else {
                 return reply(nil, "Invalid trace.")
             }
-            YalovyAPITrace.h5(event, id: id, url: (value["url"] as? String).flatMap(URL.init(string:)),
+            YalovyClawFermentSpelt.h5(event, id: id, url: (value["url"] as? String).flatMap(URL.init(string:)),
                 method: method, status: value["status"] as? Int, bytes: value["bytes"] as? Int)
             return reply(NSNull(), nil)
         }

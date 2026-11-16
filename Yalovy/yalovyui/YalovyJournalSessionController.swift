@@ -88,9 +88,6 @@ final class YalovyJournalSessionController: UIViewController {
               let body = message.body as? [String: Any], let event = body["event"] as? String else { return }
         switch event {
         case "entered" where !entered:
-            #if DEBUG
-            print("[Yalovy flow] journal.entered")
-            #endif
             entered = true
             timeout?.cancel()
             // The original controller's launch image must not reappear above the ready community.
@@ -100,9 +97,6 @@ final class YalovyJournalSessionController: UIViewController {
             cover.removeFromParent()
             onPresentationReady?()
         case "logout" where entered:
-            #if DEBUG
-            print("[Yalovy flow] journal.logout")
-            #endif
             onLogout?()
         case "failed": showFailure()
         default: break

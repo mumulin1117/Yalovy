@@ -55,24 +55,6 @@ private final class EnvironmentFixture: URLProtocol {
 @main
 private struct EnvironmentChecks {
     private static var checks = 0
-    private static let test = AnniversaryMemoir.Environment.isDebug
-    private static let paths = [
-        "open": "/simple3/echo/cinder/mosaic/simplex", "userStatus": "/demo9/drift/canvas/petal",
-        "session": "/spark6/simple/fresh", "result": "/calm3/echo/horizon",
-        "decline": "/practice5/tundra/simplex/tundra/canvas"
-    ]
-    private static let requestNames = [
-        "appId": "rippleSimplexSample", "appVersion": "amberCinderSandbox", "deviceNo": "trialWhisperBreeze",
-        "email": "pebbleCleanPebble", "password": "rippleOpenFriendly", "nickname": "sampleBreezeCinder",
-        "birthday": "echoSandboxHarbor", "pushToken": "casualClearPebble", "consent": "friendlyOrbitSpark",
-        "verificationId": "amberPebblePetal", "referenceImageId": "mockHorizonGentle", "reason": "gentleMosaicSmall"
-    ]
-    private static let responseNames = [
-        "code": "glowQuietSpark", "message": "meadowWhisperFriendly", "isNewUser": "trialMosaicSandbox",
-        "h5Url": "quietSimplexQuiet", "longtoken": "openSimplexHorizon", "verificationId": "amberPebblePetal",
-        "status": "freshBreezeClean", "accessMode": "brightFableMini", "sessionId": "smoothSandboxAcorn",
-        "region": "canvasStarterMosaic", "identityPoolId": "petalSmallSimplex", "expiresInSeconds": "lumenSparkSandbox"
-    ]
     private static func expect(_ condition: @autoclosure () -> Bool, _ label: String) {
         checks += 1
         if !condition() { fatalError("FAILED: " + label) }
@@ -92,10 +74,6 @@ private struct EnvironmentChecks {
     private static func equal(_ lhs: [String: Any], _ rhs: [String: Any]) -> Bool {
         NSDictionary(dictionary: lhs).isEqual(to: rhs)
     }
-    private static func wire(_ value: [String: Any]) -> [String: Any] {
-        guard test else { return value }
-        return Dictionary(uniqueKeysWithValues: value.map { (responseNames[$0.key] ?? $0.key, $0.value) })
-    }
     private static func waitForRequest() async throws {
         let deadline = ProcessInfo.processInfo.systemUptime + 2
         while EnvironmentFixture.captured.isEmpty, ProcessInfo.processInfo.systemUptime < deadline {
@@ -104,11 +82,7 @@ private struct EnvironmentChecks {
         expect(!EnvironmentFixture.captured.isEmpty, "fixture receives request")
     }
     private static func privacyChecks() throws {
-        let mappings = [AnniversaryMemoir.Registration.headers,
-            AnniversaryMemoir.Registration.requestFields, AnniversaryMemoir.Registration.responseFields]
-        func names(_ canonical: String) -> Set<String> {
-            Set([canonical] + mappings.compactMap { $0[canonical] })
-        }
+        func names(_ canonical: String) -> Set<String> { [canonical] }
         // A private outer field must hide the whole value, even when nested keys are ordinarily public.
         let nestedPrivate: [String: Any] = ["code": 817233, "status": "PENDING", "expiresInSeconds": 817234,
             "appId": YalovyRegistrationContext.appID, "deep": ["timestamp": 817235, "privateValue": "private-object-value"]]
@@ -155,9 +129,8 @@ private struct EnvironmentChecks {
             ("smileFurryMemory", url), ("whiskerCollarOwner", YalovyRegistrationContext.appID),
             ("cornerTreatTreat", YalovyRegistrationContext.appID), ("warmthRoutineMoment", "1.2"),
             ("snuggleFetchSharing", "1.2"), ("feedFriendshipMemory", "ap-northeast-1"),
-            ("glowQuietSpark", 817238), ("freshBreezeClean", "PENDING"), ("quietSimplexQuiet", url)]
-        let activeAliases = Set(mappings.flatMap { $0.values })
-        for (field, value) in legacy where !activeAliases.contains(field) {
+            ("unrecognizedCode", 817238), ("unrecognizedStatus", "PENDING"), ("unrecognizedURL", url)]
+        for (field, value) in legacy {
             let hidden = YalovyAPITrace.sanitized(value, key: field) as? String
             expect(hidden == (value is String ? "[redacted text]" : "[redacted]"), "inactive/retired aliases are unknown fields rather than public diagnostics")
         }
@@ -178,17 +151,17 @@ private struct EnvironmentChecks {
             expect(record["messageHints"] as? [String] == ["aws", "open", "failed"], "canonical and active message alias use fixed hints")
             expect((record["body"] as? [String: Any])?[field] as? String == "[redacted text]", "message hint extraction preserves original key and hides text")
         }
-        for field in ["moodGallerySnuggle", "meadowWhisperFriendly"] where !activeAliases.contains(field) {
+        for field in ["moodGallerySnuggle", "unrecognizedMessage"] {
             let record = YalovyAPITrace.responseRecord(try json([field: "AWS Open failed"]),
                 response: HTTPURLResponse(url: YalovyRegistrationService.baseURL, statusCode: 503, httpVersion: nil, headerFields: nil)!, id: "fixture")
             expect(record["messageHints"] as? [String] == ["unclassified"], "retired message aliases no longer affect diagnostic hints")
         }
     }
     static func main() async throws {
-        let expectedEnvironment = test ? "test" : "normal"
-        let expectedBase = test ? "https://getaway.d9venk431vi8tyj0ubz5.shop" : "https://yalovymuse.online"
-        let expectedAppID = test ? "12211337" : "39400055"
-        let expectedVersion = test ? "1.2" : "1.0.0"
+        let expectedEnvironment = "normal"
+        let expectedBase = "https://yalovymuse.online"
+        let expectedAppID = "39400055"
+        let expectedVersion = "1.2" // The runner's fixture App Version.
         let identityTokens: [String?] = [nil, "", "push +/&中文"]
         for token in identityTokens {
             let identity = YalovyRegistrationContext(deviceID: "device +/&中文", pushToken: token)
@@ -208,17 +181,17 @@ private struct EnvironmentChecks {
         for route in YalovyRegistrationRoute.allCases {
             expect(route.path == canonicalPaths[route.rawValue], "shared route prefix preserves each canonical path")
         }
-        expect(CommandLine.arguments.last == expectedEnvironment, "runner selects intended source-copy environment")
+        expect(CommandLine.arguments.last == expectedEnvironment, "runner selects intended production source configuration")
         expect(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String == "1.2", "real fixture Bundle version")
         expect(AnniversaryMemoir.Registration.environment == expectedEnvironment, "single registration environment")
         expect(YalovyRegistrationContext.appID == expectedAppID, "matching project identity")
-        expect(YalovyRegistrationContext.serviceVersion == expectedVersion, "test actual version and normal historical version")
+        expect(YalovyRegistrationContext.serviceVersion == expectedVersion, "registration requests follow the App Version")
         expect(YalovyRegistrationService.baseURL.absoluteString == expectedBase, "matching registration base URL")
-        expect(AnniversaryMemoir.Environment.apiBaseURL.absoluteString == (test ? "https://api.zwwtesttop.top" : "https://yalo.zuid600r.link"), "matching B base URL")
-        expect(AnniversaryMemoir.API.bootstrapPath == (test ? "/app/open" : "/yalovy/houette/start"), "matching B ready route")
-        expect(AnniversaryMemoir.API.confirmationPath == (test ? "/app/p" : "/yalovy/houette/check"), "matching B receipt route")
-        expect(AnniversaryMemoir.Bridge.purchaseSelector == (test ? "event" : "growthAlmanac"), "matching B incoming selector")
-        expect(AnniversaryMemoir.Storage.purchaseRecordsKey == (test ? "yalovy.b.purchases.debug" : "yalovy.b.purchases"), "isolated B purchase storage")
+        expect(AnniversaryMemoir.Environment.apiBaseURL.absoluteString == "https://yalo.zuid600r.link", "matching B base URL")
+        expect(AnniversaryMemoir.API.bootstrapPath == "/yalovy/houette/start", "matching B ready route")
+        expect(AnniversaryMemoir.API.confirmationPath == "/yalovy/houette/check", "matching B receipt route")
+        expect(AnniversaryMemoir.Bridge.purchaseSelector == "growthAlmanac", "matching B incoming selector")
+        expect(AnniversaryMemoir.Storage.purchaseRecordsKey == "yalovy.b.purchases", "production historical purchase storage remains unchanged")
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [EnvironmentFixture.self]
         let network = URLSession(configuration: configuration)
@@ -227,32 +200,25 @@ private struct EnvironmentChecks {
         let context = service.context.bridgeValue
         expect(context["registrationEnvironment"] as? String == expectedEnvironment, "H5 receives selected environment")
         expect(context["appId"] as? String == expectedAppID && context["appVersion"] as? String == expectedVersion, "H5 and native identity agree")
-        expect(context["deviceId"] as? String == "private-device" && context["pushToken"] as? String == "private-push", "identity remains stable across environments")
+        expect(context["deviceId"] as? String == "private-device" && context["pushToken"] as? String == "private-push", "persisted identity remains unchanged")
         let bridgePaths = context["paths"] as! [String: String]
         let headers = ["Content-Type": "application/json", "appId": expectedAppID,
             "appVersion": expectedVersion, "deviceNo": "private-device"]
-        let opaque: [String: Any] = ["email": "nested-email", "pebbleCleanPebble": "nested-alias",
-            "password": "nested-password", "code": 99, "glowQuietSpark": 98, "nested": ["status": "custom"]]
+        let opaque: [String: Any] = ["email": "nested-email", "unknownEmailField": "nested-alias",
+            "password": "nested-password", "code": 99, "unrecognizedCode": 98, "nested": ["status": "custom"]]
         let raw = Data(" { \"password\" : \"private-password\", \"email\":\"private-email@example.com\", \"unknown\":{\"password\":\"nested-secret\"} }\n".utf8)
         for route in YalovyRegistrationRoute.allCases {
             let request = try service.request(route, body: raw, headers: headers)
             expect(route.path.hasPrefix("/client/face-verification/"), "canonical H5 route unchanged")
             expect(bridgePaths[route.rawValue] == route.path, "H5 context keeps canonical paths")
-            expect(request.url?.absoluteString == expectedBase + (test ? paths[route.rawValue]! : route.path), "five matching network routes")
+            expect(request.url?.absoluteString == expectedBase + route.path, "five matching network routes")
             expect(request.httpMethod == "POST" && request.timeoutInterval == 20, "bounded existing POST transport")
-            let identityNames = test ? ["calmDemoQuiet", "nexusPlainFable", "horizonSimpleFriendly"] : ["appId", "appVersion", "deviceNo"]
+            let identityNames = ["appId", "appVersion", "deviceNo"]
             for (name, value) in zip(identityNames, [expectedAppID, expectedVersion, "private-device"]) {
                 expect(request.value(forHTTPHeaderField: name) == value, "matching wire identity header")
             }
-            expect(request.value(forHTTPHeaderField: test ? "appId" : "calmDemoQuiet") == nil, "no mixed identity headers")
-            if test {
-                let body = try object(request.httpBody!)
-                expect(body["pebbleCleanPebble"] as? String == "private-email@example.com" && body["email"] == nil, "wire email alias only")
-                expect((body["rippleOpenFriendly"] == nil) == [.open, .userStatus].contains(route), "only login Open and user-status omit password")
-                expect(equal(body["unknown"] as! [String: Any], ["password": "nested-secret"]), "unknown request object remains opaque")
-            } else {
-                expect(request.httpBody == raw, "normal preserves exact JSON bytes and password")
-            }
+            expect(request.value(forHTTPHeaderField: "unexpectedIdentity") == nil, "no mixed identity headers")
+            expect(request.httpBody == raw, "production preserves exact JSON bytes and password")
         }
         let allFields: [String: Any] = ["appId": expectedAppID, "appVersion": expectedVersion, "deviceNo": "private-device",
             "email": "private-email@example.com", "password": "private-password", "nickname": "private-name",
@@ -261,42 +227,35 @@ private struct EnvironmentChecks {
         let resultRequest = try service.request(.result, body: json(allFields))
         let resultBody = try object(resultRequest.httpBody!)
         for (key, value) in allFields {
-            let target = test ? requestNames[key] ?? key : key
+            let target = key
             expect(NSDictionary(dictionary: [target: resultBody[target]!]).isEqual(to: [target: value]), "complete request mapping including Result password")
         }
         expect(equal(resultBody["unknown"] as! [String: Any], opaque), "nested canonical and alias keys unchanged")
         for route in [YalovyRegistrationRoute.open, .userStatus] {
-            let mixed = try json(["email": "one@example.com", "pebbleCleanPebble": "two@example.com"])
-            if test { reject({ _ = try service.request(route, body: mixed) }, "reject aliased or ambiguous request input") }
-            else {
-                let unchanged = try service.request(route, body: mixed)
-                expect(unchanged.httpBody == mixed, "normal unknown alias bytes untouched")
-            }
+            let mixed = try json(["email": "one@example.com", "unknownEmailField": "two@example.com"])
+            let unchanged = try service.request(route, body: mixed)
+            expect(unchanged.httpBody == mixed, "unknown field bytes untouched")
         }
-        var aliasHeaders = headers; aliasHeaders["calmDemoQuiet"] = expectedAppID
+        var aliasHeaders = headers; aliasHeaders["unexpectedIdentity"] = expectedAppID
         reject({ _ = try service.request(.open, body: raw, headers: aliasHeaders) }, "H5 cannot inject wire-alias headers")
         var wrong = headers; wrong["appId"] = "other-project"
         reject({ _ = try service.request(.open, body: raw, headers: wrong) }, "environment identity mismatch rejected")
         let token: [String: Any] = ["keyName": "private-key", "nonce": "private-nonce", "mac": "private-mac",
             "capability": "{\"channel\":[\"subscribe\"]}", "timestamp": 123, "email": "private-nested-email",
-            "glowQuietSpark": 999, "nested": opaque]
+            "unrecognizedCode": 999, "nested": opaque]
         let successful: [String: Any] = ["code": 0, "message": "ok", "isNewUser": false,
             "h5Url": "https://fixture.example/index.html?token=private-url#private-fragment", "longtoken": token, "unknown": opaque]
-        EnvironmentFixture.reset([.http(200, try json(wire(successful)))])
+        EnvironmentFixture.reset([.http(200, try json(successful))])
         let reply = try await service.send(.open, body: raw)
         expect(reply.succeeded && equal(reply.body, successful), "successful wire envelope restored for H5")
         expect(equal(reply.body["longtoken"] as! [String: Any], token), "signed longtoken is entirely opaque")
         expect(equal(YalovyRegistrationDestination(reply: reply)!.credential!, token), "business connection receives exact credential")
         let session: [String: Any] = ["code": 0, "message": "ok", "verificationId": "private-verification", "status": "ACTION_REQUIRED",
             "accessMode": "NONE", "sessionId": "private-aws-session", "region": "ap-northeast-1", "identityPoolId": "private-pool", "expiresInSeconds": 180]
-        EnvironmentFixture.reset([.http(200, try json(wire(session)))])
+        EnvironmentFixture.reset([.http(200, try json(session))])
         let sessionReply = try await service.send(.session, body: json(["consent": true]))
-        expect(equal(sessionReply.body, session), "session aliases restored without changing AWS values")
-        if test {
-            EnvironmentFixture.reset([.http(200, try json(["glowQuietSpark": 0, "code": 0, "meadowWhisperFriendly": "ok"]))])
-            await rejectAsync({ _ = try await service.send(.userStatus, body: raw) }, "ambiguous response aliases rejected")
-        }
-        EnvironmentFixture.reset([.http(503, try json(wire(["code": 503, "message": "AWS Open failed private-email@example.com"])))])
+        expect(equal(sessionReply.body, session), "session preserves fields and AWS values")
+        EnvironmentFixture.reset([.http(503, try json(["code": 503, "message": "AWS Open failed private-email@example.com"]))])
         let errorReply = try await service.send(.open, body: raw)
         expect(errorReply.status == 503 && errorReply.body["code"] as? Int == 503 && !errorReply.succeeded, "HTTP and business error preserved")
         expect(errorReply.body["message"] as? String == "AWS Open failed private-email@example.com", "H5 receives original error text")
@@ -307,7 +266,7 @@ private struct EnvironmentChecks {
         await rejectAsync({ _ = try await service.send(.open, body: raw) }, "invalid successful envelope rejected")
         let nullToken = YalovyRegistrationReply(status: 200, body: ["code": 0, "h5Url": "https://fixture.example", "longtoken": NSNull()])
         expect(YalovyRegistrationDestination(reply: nullToken)?.credential == nil, "null token never creates credentials")
-        EnvironmentFixture.reset([.failure, .http(200, try json(wire(successful)))])
+        EnvironmentFixture.reset([.failure, .http(200, try json(successful))])
         let recovered = try await service.sendOpen()
         expect(recovered.succeeded, "Open retries failed transport to mapped success")
         let retried = EnvironmentFixture.captured
@@ -316,8 +275,8 @@ private struct EnvironmentChecks {
         let secondBody = try object(retried[1].body)
         expect(retried[0].url == retried[1].url && equal(firstBody, secondBody), "retry keeps environment and body identity")
         let startup = try object(retried[0].body)
-        expect(startup[test ? "casualClearPebble" : "pushToken"] as? String == "private-push" && startup.count == 1, "startup only carries this request push token")
-        for stub in [EnvironmentFixture.Stub.http(503, try json(wire(["code": 503, "message": "failed"]))), .pending] {
+        expect(startup["pushToken"] as? String == "private-push" && startup.count == 1, "startup only carries this request push token")
+        for stub in [EnvironmentFixture.Stub.http(503, try json(["code": 503, "message": "failed"])), .pending] {
             EnvironmentFixture.reset([stub])
             let task = Task { try await service.sendOpen() }
             try await waitForRequest()
@@ -332,18 +291,18 @@ private struct EnvironmentChecks {
         }
         let requestRecord = YalovyAPITrace.requestRecord(resultRequest, service: "fixture", id: "fixture")
         let requestLog = String(decoding: try json(requestRecord), as: UTF8.self)
-        let responseLog = String(decoding: try json(YalovyAPITrace.responseRecord(try json(wire(successful)),
+        let responseLog = String(decoding: try json(YalovyAPITrace.responseRecord(try json(successful),
             response: HTTPURLResponse(url: resultRequest.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!, id: "fixture")), as: UTF8.self)
         for secret in ["private-device", "private-push", "private-password", "private-email@example.com", "private-name", "1999-12-25",
                        "private-verification", "private-image", "private-key", "private-nonce", "private-mac", "private-url", "private-fragment", "nested-password"] {
-            expect(!requestLog.contains(secret) && !responseLog.contains(secret), "both environment logs redact private values")
+            expect(!requestLog.contains(secret) && !responseLog.contains(secret), "production logs redact private values")
         }
         expect(requestLog.contains(expectedAppID) && requestLog.contains(expectedVersion), "selected app/version remain diagnostic")
-        expect((requestRecord["url"] as? String)?.contains(test ? paths["result"]! : YalovyRegistrationRoute.result.path) == true, "selected network path remains diagnostic")
-        let errorLog = YalovyAPITrace.responseRecord(try json(wire(["code": 503, "message": "AWS Open failed private-email@example.com"])),
+        expect((requestRecord["url"] as? String)?.contains(YalovyRegistrationRoute.result.path) == true, "selected network path remains diagnostic")
+        let errorLog = YalovyAPITrace.responseRecord(try json(["code": 503, "message": "AWS Open failed private-email@example.com"]),
             response: HTTPURLResponse(url: resultRequest.url!, statusCode: 503, httpVersion: nil, headerFields: nil)!, id: "fixture")
-        expect(errorLog["messageHints"] as? [String] == ["aws", "open", "failed"], "test and normal errors retain only fixed diagnostic hints")
+        expect(errorLog["messageHints"] as? [String] == ["aws", "open", "failed"], "production errors retain only fixed diagnostic hints")
         try privacyChecks()
-        print("PASS: \(checks) \(expectedEnvironment) environment assertions; source copies, fixture HTTP only.")
+        print("PASS: \(checks) \(expectedEnvironment) environment assertions; production source, fixture HTTP only.")
     }
 }

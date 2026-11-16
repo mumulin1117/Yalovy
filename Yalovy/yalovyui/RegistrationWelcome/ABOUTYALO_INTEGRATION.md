@@ -11,7 +11,7 @@
 
 ## HTTP 协议
 
-App 内的域名与项目身份统一由 `AnniversaryMemoir.Environment.isDebug` 选择；普通浏览器预览仍使用 `config/face-config.js` 的正式域名。H5 路径和配置键沿用新版原始语义：
+App 内的域名与项目身份统一读取 `AnniversaryMemoir` 的正式配置；普通浏览器预览仍使用 `config/face-config.js` 的正式域名。H5 路径和配置键沿用新版原始语义：
 
 - `openPath`: `/client/face-verification/open`
 - `userStatusPath`: `/client/face-verification/user-status`
@@ -19,9 +19,9 @@ App 内的域名与项目身份统一由 `AnniversaryMemoir.Environment.isDebug`
 - `resultPath`: `/client/face-verification/result`
 - `declinePath`: `/client/face-verification/decline`
 
-宿主通过入口 Query 传入同一环境的 `appId`、`appVersion`、`deviceId` 和可选的 `pushToken`，均位于 `#` 之前。只有有效原生桥、明确的 `registrationEnvironment` 和匹配 Query 的完整上下文才会同步 face 配置；旧上下文、无效配置及普通浏览器保留随包配置。编译模块读取配置前同步，模块本身不修改。
+宿主通过入口 Query 传入同一环境的 `appId`、`appVersion`、`deviceId` 和可选的 `pushToken`，均位于 `#` 之前。只有有效原生桥、`registrationEnvironment: "normal"` 和匹配 Query 的完整上下文才会同步 face 配置；旧上下文、无效配置及普通浏览器保留随包配置。编译模块读取配置前同步，模块本身不修改。
 
-H5 到原生桥保留原始 Header 和 JSON 文本。正式环境按原字节发送；测试环境在原生 HTTP 边界按 `test-12211337.txt` 转换顶层 Header/字段/路径，响应还原为 H5 的原始语义，凭据内部不转换。测试 Open/user-status 不发送密码，Result 可提交可选密码；页面输入和仅活体流程不变。
+H5 到原生桥保留原始 Header 和 JSON 文本，正式接口按原字节发送，响应字段及凭据内部原样透传。已删除测试环境的路径、Header 和字段转换；页面输入与仅活体流程保持不变。
 
 ## 原生桥版本
 

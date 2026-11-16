@@ -11,7 +11,7 @@
     const context = window.__YALOVY_CONTEXT__;
     const channel = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.yalovyRegistration;
     if (!channel || typeof channel.postMessage !== 'function' || !context || typeof context !== 'object' || Array.isArray(context) ||
-        !['test', 'normal'].includes(context.registrationEnvironment)) return fallback;
+        context.registrationEnvironment !== 'normal') return fallback;
     if (!['appId', 'appVersion', 'deviceId'].every(name =>
       typeof context[name] === 'string' && context[name] && context[name] === identity(name))) return fallback;
     try {

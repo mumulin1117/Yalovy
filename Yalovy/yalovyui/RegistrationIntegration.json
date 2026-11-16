@@ -1,6 +1,6 @@
 {
-  "revision": "dist2-aboutyalo-v2",
-  "updated": "2026-11-13",
+  "revision": "dist2-aboutyalo-v2-production-only",
+  "updated": "2026-11-16",
   "scope": "Preserve AboutYalo loading, UUID-bound display identity and journal recovery; forward the supplied v2 protocol without alias conversion.",
   "bundle": {
     "source": "Personalized latest dist 2 supplied in this chat",
@@ -14,13 +14,13 @@
       "assets/face-runtime.js": "73ff8b22a1e4abd51a632ebed971f1ce58b24482368107938c18810ef07da44f",
       "assets/face-runtime.css": "3d6e8b7ba05dbe37f1caeed27ff194c09a7b4b0e8483bc89edb3de6e33052e19"
     },
-    "files": 42,
+    "files": 41,
     "originalSourceBuild": "Not available; supplied compiled module is unchanged."
   },
   "api": {
     "baseUrl": "https://yalovymuse.online",
     "appId": "39400055",
-    "appVersion": "1.0.0",
+    "appVersion": "CFBundleShortVersionString (App Version)",
     "deviceId": "existing persistent Keychain device ID",
     "identitySource": "entry Query before the hash",
     "headers": [
@@ -36,30 +36,10 @@
       "result": "/client/face-verification/result",
       "decline": "/client/face-verification/decline"
     },
-    "request": "H5 keeps canonical v2 JSON UTF-8/base64. Normal sends exact bytes; test maps documented top-level fields at native HTTP boundary and omits password only in Open/user-status.",
-    "response": "Canonical v2 envelope at H5 boundary. Test wire aliases normalized only at top level; opaque longtoken and unknown nested objects remain unchanged.",
+    "request": "Original v2 paths/headers/JSON bytes; no alias conversion.",
+    "response": "Original v2 envelope; opaque longtoken and unknown nested objects unchanged.",
     "obsoletePhotoUpload": false,
-    "environmentSource": "AnniversaryMemoir.Environment.isDebug",
-    "test": {
-      "baseUrl": "https://getaway.d9venk431vi8tyj0ubz5.shop",
-      "appId": "12211337",
-      "version": "actual CFBundleShortVersionString",
-      "contract": "test-12211337.txt Revision 1",
-      "mode": "LIVENESS_ONLY",
-      "paths": {
-        "open": "/simple3/echo/cinder/mosaic/simplex",
-        "userStatus": "/demo9/drift/canvas/petal",
-        "session": "/spark6/simple/fresh",
-        "result": "/calm3/echo/horizon",
-        "decline": "/practice5/tundra/simplex/tundra/canvas"
-      }
-    },
-    "normal": {
-      "baseUrl": "https://yalovymuse.online",
-      "appId": "39400055",
-      "serviceVersion": "1.0.0",
-      "request": "Original v2 paths/headers/JSON bytes"
-    }
+    "environmentSource": "AnniversaryMemoir grouped constants (production only)"
   },
   "bridges": {
     "yalovyRegistration": {
@@ -87,17 +67,15 @@
     "openUrl": "exact server HTTPS destination from current Open/Result only; no success/failure substitution",
     "yalovyPage": "existing status document actions and UUID-bound monotonic visual progress",
     "yalovyJournalSession": "existing original A document, one-shot presentation, restore/sign_out/successful deletion",
-    "testEntryAdapter": {
-      "enabledBy": "AnniversaryMemoir.Environment.isDebug only",
-      "script": "AboutYalo/yalovy-test-entry.js",
-      "input": "ReactNativeWebView.postMessage('enter')",
-      "welcome": "unique button#get-started -> original yalovyWelcome v1",
-      "communityRules": "unique button#agree -> original yalovyCommunityRules v1",
-      "containers": [
-        "Registration remote",
-        "Birthday B WebView"
-      ],
-      "sourceHTML": "unchanged; no deployed URL or page-title dependency"
+    "yalovyWelcome": {
+      "action": "continue",
+      "source": "yalovy-welcome",
+      "version": 1
+    },
+    "yalovyCommunityRules": {
+      "action": "acknowledge",
+      "source": "yalovy-community-rules",
+      "version": 1
     }
   },
   "flows": {
@@ -125,120 +103,63 @@
     "protectedNonUIStateFiles": 241,
     "protectedCodeChanges": 0,
     "volatileUIState": "Xcode .xcuserstate excluded; user state is not restored or edited.",
-    "environmentScope": "Only app yalovyui reorganized. External dist 2, compiled module/UI, AWS runtime and loading bytes unchanged; journal project defaults moved without changing their values."
+    "environmentScope": "Production-only native configuration and AboutYalo context validation; compiled registration module, AWS runtime, business content, device identity and production pending orders preserved."
   },
   "verification": {
-    "apiHelperAssertions": 27,
+    "date": "2026-11-16",
+    "productionEnvironmentAssertions": 196,
+    "nativeTransportPrivacyAssertions": 192,
+    "storePurchaseAssertions": 138,
+    "h5APIAssertions": 74,
     "startupRetryAssertions": 74,
     "loadingAssertions": 106,
-    "nativeTransportAssertions": 140,
-    "displayAndRestoreScriptChecks": "passed",
-    "realUIKitWKWebView": {
-      "checks": 26,
-      "failures": [],
-      "realAPIRequests": 0,
-      "realBiometricSessions": 0
-    },
-    "browserMockComparison": {
-      "passed": true,
-      "matchedRequestsPerRun": 4,
-      "viewports": [
-        "390x844",
-        "320x568"
-      ]
-    },
-    "simulatorBuild": "passed: Debug, code signing disabled",
-    "iosDeviceCompile": "passed: Debug generic iOS, code signing disabled; no installation",
+    "displayAndRestoreScriptChecks": "passed; original Amy/business state and alternate project configuration",
+    "compiledModuleAndRuntime": "unchanged; digest assertions passed",
+    "debugBuild": "passed: generic iOS, signing disabled; production configuration",
+    "releaseBuild": "passed: generic iOS, signing disabled; production configuration",
     "logs": {
-      "simulator": "/tmp/yalovy-dist2-audit/simulator-final-build.log",
-      "device": "/tmp/yalovy-dist2-audit/device-final-build.log",
-      "nativeRuntime": "/tmp/yalovy-dist2-audit/native-harness-console.log",
-      "nativeTransport": "/tmp/yalovy-dist2-audit/protocol-checks.log"
+      "environment": "/tmp/yalovy-production-environment-checks-20261116.log",
+      "storePurchase": "/tmp/yalovy-production-store-checks-20261116.log",
+      "debugBuild": "/tmp/yalovy-production-only-debug-20261116.log",
+      "releaseBuild": "/tmp/yalovy-production-only-release-20261116.log"
     },
-    "realAPIs": "not called",
-    "realAWSBiometricSession": "not created",
-    "physicalDeviceInstall": "not performed",
-    "purchase": "not performed",
-    "bundledResourcesPerBuild": 40,
+    "realAPIRequests": 0,
+    "physicalDeviceInstall": false,
+    "purchase": false,
+    "bundledResourcesPerBuild": 41,
     "allBundleCopiesMatch": true,
-    "protectedNonUIStateFiles": 241,
-    "unchangedProtectedFiles": 241,
-    "nativeSourceSha256": {
-      "YalovyRegistrationService.swift": "f9131bd51c74ae5eac037361ad0672180fce23d76967ade5a3e10019acff2bf3",
-      "YalovyRegistrationController.swift": "b1833df8cb61d199742665fe23706e9ec42fb574ff3e1f1a95c14563c1e6005b"
-    },
-    "lateIdentityEditRegression": "passed: an in-flight request keeps its own presentation snapshot",
-    "unifiedEnvironment": {
-      "selectedAtVerification": "test (isDebug=true)",
-      "nativeFixtureAssertions": {
-        "normal": 118,
-        "test": 129,
-        "existingProtocolNormal": 140
-      },
-      "h5APIAssertions": 90,
-      "startupRetryAssertions": 74,
-      "loadingAssertions": 106,
-      "runner": "Verification/RunEnvironmentChecks.sh",
-      "fixtureLogs": "/tmp/yalovy-environment-checks.OPz1IP",
-      "liveRequests": "Test Open and Ably token exchange observed",
-      "biometricSessions": 0,
-      "physicalDeviceInstall": true,
-      "testOpen": {
-        "status": 200,
-        "appId": "12211337",
-        "appVersion": "1.2",
-        "wirePath": "/simple3/echo/cinder/mosaic/simplex"
-      },
-      "businessToken": {
-        "status": 401,
-        "code": 40104,
-        "meaning": "Token request timestamp outside permitted window; backend credentials need renewal/time synchronization."
-      },
-      "deviceConsole": "/tmp/yalovy-unified-environment-device-console.log",
-      "debugBuild": "passed",
-      "releaseBuild": "passed"
-    },
-    "testEntryAdapter": {
-      "nodeAssertionsWithActualHTML": 47,
-      "realWKWebViewAssertions": {
-        "test": 45,
-        "normal": 25
-      },
-      "realWKResults": "/tmp/yalovy-entry-adapter-wk",
-      "debugBuild": "passed",
-      "releaseBuild": "passed",
-      "loadingAssertions": 106,
-      "scriptChecks": "passed",
-      "backendRequestsForFixtureChecks": 0
-    },
-    "traceCleanup": {
-      "normalAssertions": 175,
-      "testAssertions": 207,
-      "protocolAssertions": 192,
-      "logs": "/tmp/yalovy-environment-checks.zFafIh",
-      "scope": "Only YalovyAPITrace; canonical classes and environment-derived aliases, legacy aliases removed. B roomId sensitive object redaction added. Transport section byte-identical to pre-cleanup source.",
-      "realAPIRequests": 0,
-      "deviceInstall": false
-    },
-    "projectOrganization": {
-      "date": "2026-11-13",
-      "normalAssertions": 196,
-      "testAssertions": 228,
-      "nativeTransportAssertions": 192,
-      "h5APIAssertions": 90,
-      "startupRetryAssertions": 74,
-      "loadingAssertions": 106,
-      "testEntryAssertions": 43,
-      "scriptChecks": "passed: original default flows and alternate project configuration",
-      "debugBuild": "passed: signed generic iOS",
+    "retiredTestConfigurationAbsentFromApp": true,
+    "configurationSimplification": {
+      "date": "2026-11-16",
+      "linesBefore": 237,
+      "linesAfter": 123,
+      "configurationValuesCompared": 57,
+      "receiptConfirmationCasesCompared": 2,
+      "allConfigurationValuesUnchanged": true,
+      "productionEnvironmentAssertions": 196,
+      "nativeTransportPrivacyAssertions": 192,
+      "debugBuild": "passed: generic iOS, signing disabled",
       "releaseBuild": "passed: generic iOS, signing disabled",
-      "bundledResourcesPerBuild": 42,
-      "allBundleCopiesMatch": true,
-      "compiledModuleAndRuntime": "unchanged; existing digest assertions passed",
-      "logs": "/tmp/yalovy-portable-organize-7ok_6eda",
       "realAPIRequests": 0,
       "physicalDeviceInstall": false,
-      "purchase": false
+      "logs": {
+        "comparison": "/tmp/yalovy-anniversary-simplify-20261116-compare.log",
+        "checks": "/tmp/yalovy-anniversary-simplify-20261116-checks.log",
+        "debugBuild": "/tmp/yalovy-anniversary-simplify-20261116-debug.log",
+        "releaseBuild": "/tmp/yalovy-anniversary-simplify-20261116-release.log"
+      }
+    },
+    "appVersionBinding": {
+      "date": "2026-11-16",
+      "source": "CFBundleShortVersionString / MARKETING_VERSION",
+      "builtAppVersions": {
+        "Debug": "1.2",
+        "Release": "1.2"
+      },
+      "productionEnvironmentAssertions": 196,
+      "nativeTransportPrivacyAssertions": 192,
+      "realAPIRequests": 0,
+      "physicalDeviceInstall": false
     }
   },
   "portability": {

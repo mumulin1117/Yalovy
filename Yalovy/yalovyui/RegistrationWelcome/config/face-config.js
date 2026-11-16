@@ -1,4 +1,4 @@
-// 测试接口。正式交付时按后台契约替换此文件，不在这里填写宿主身份参数。
+// 正式接口。宿主身份通过入口 Query 传入，不在这里填写。
 window.__REGISTRATION_FACE_CONFIG__ = {
   baseUrl: 'https://yalovymuse.online',
   openPath: '/client/face-verification/open',
