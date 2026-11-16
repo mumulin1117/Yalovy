@@ -25,6 +25,10 @@
 
 `YalovyRegistrationResources.freshWebViewConfiguration()` 每次创建独立配置，只共享原有播放选项。注册页继续使用非持久 WebView，B 页面继续使用默认数据存储；各自的桥、手势、来源校验和生命周期保留在原容器内。
 
+加密注册资源在后台准备，先显示原有启动图，再加载原有 H5。首次还原后保存资源包与各文件的 SHA-256；后续启动校验一致即可复用，资源包更新、文件缺失或内容损坏时重新解密还原。像素复制复用系统 vImage 批量转换；无需资源生成工具或新增 H5，原 A 仍沿用原来的资源准备入口。
+
+App 内 bootstrap 使用透明背景，连续保留原启动图，首次及后续页面交接均保留原宠物牵引动画（系统开启减少动态效果时直接交接）。远程欢迎/社区准则容器禁用外层滚动和回弹。B WebView 在 `didCommit` 开始呈现时交接，后续资源继续加载；原 `didFinish` 仍负责业务消息就绪、排队回传和完成超时取消，错误重试入口保留。
+
 `YalovyEntryHostController` 管理页面交接，统一 loading 后进入登录页或 A 主页的动作。`YalovyJournalSessionController` 注入配置和 A 会话适配；项目专属的 A 资源查找及旧入口脚本处理集中在 `CoatPortrait.journalEntry()`。
 
 H5 的启动重试、注册表单、活体运行时、结果轮询、错误 UI、宠物加载及牵引动画继续使用当前实现。`yalovy-project.js` 在原有同一个 documentEnd 注入脚本内、会话适配代码之前同步执行，无新增网页请求或消息桥。
@@ -67,7 +71,7 @@ node Yalovy/yalovyui/Verification/LoadingChecks.cjs
 
 StorePurchaseChecks 编译实际内购源码，以离线框架/后台替身验证原子持久化、旧数据迁移、重启补单、按订单防重、首次验单等待、静默定时重试和交易完成顺序，不会发起真实购买。
 
-资源检查使用实际解包器，逐文件比较已生成 PNG 与 RegistrationWelcome 源文件，并检查原 A 资源、缓存复用及必需入口，不生成或修改资源。
+资源检查使用实际解包器，逐文件比较已生成 PNG 与 RegistrationWelcome 源文件，并检查原 A 资源、缓存复用、跨启动文件校验、缺失/损坏缓存恢复及必需入口，不生成或修改源资源。
 
 另完成 Debug/Release 编译，核对 App 只携带 `registrationPortrait.png`，运行时还原后包含 `AboutYalo/yalovy-project.js`。真机验收覆盖冷启动及弱网重试、登录/注册/活体、欢迎与准则按钮、进入 A 主页、退出、B 长连接、内购取消/结果回传和待验单恢复；编译与离线检查不能替代这些后台及设备验收。
 

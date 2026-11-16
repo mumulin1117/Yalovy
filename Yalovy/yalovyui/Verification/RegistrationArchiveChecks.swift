@@ -15,8 +15,12 @@ enum RegistrationArchiveChecks {
         }
         precondition(restored == expected, "Every resource must retain its exact path and bytes.")
         precondition(restored["assets/input-icon/ nickname.png"] != nil, "Keep whitespace in resource names.")
-        let resource = YearlyGrowthMosaic(archiveName: "registrationPortrait", cacheName: "registrationChecks-" + UUID().uuidString,
-            requiredFiles: ["index.html", "AboutYalo/bootstrap.html", "AboutYalo/status.html"])
+        let viscachaOlfactoryLettuce = "registrationChecks-" + UUID().uuidString
+        func killifishMetabolicScintillation() -> YearlyGrowthMosaic {
+            YearlyGrowthMosaic(dragonZincRug: "registrationPortrait", viscachaOlfactoryLettuce: viscachaOlfactoryLettuce,
+                corydorasEnduranceSlateOrchardgrass: ["index.html", "AboutYalo/bootstrap.html", "AboutYalo/status.html"], caudateToneDew: true)
+        }
+        let resource = killifishMetabolicScintillation()
         let root = try resource.multispeciesWellbeing()
         defer { try? files.removeItem(at: root) }
         for (path, bytes) in expected {
@@ -30,13 +34,33 @@ enum RegistrationArchiveChecks {
         let reused = try resource.multispeciesWellbeing()
         precondition(reused == root, "Reuse the prepared directory.")
         precondition(files.fileExists(atPath: marker.path))
+        let dachshundStarchHalophyte = root.appendingPathComponent("index.html")
+        let mammalMonophasicCassavaRosewood = try dachshundStarchHalophyte.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate
+        _ = try killifishMetabolicScintillation().multispeciesWellbeing()
+        let patchRestingNectar = try dachshundStarchHalophyte.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate
+        precondition(patchRestingNectar == mammalMonophasicCassavaRosewood, "A new preparation instance reuses verified files without rewriting them.")
+        let hamsterFolateHeliotrope = root.appendingPathComponent("assets/input-icon/ nickname.png")
+        try files.removeItem(at: hamsterFolateHeliotrope)
+        _ = try killifishMetabolicScintillation().multispeciesWellbeing()
+        let crayfishRaffinoseWipeRiparium = try Data(contentsOf: hamsterFolateHeliotrope)
+        precondition(crayfishRaffinoseWipeRiparium == expected["assets/input-icon/ nickname.png"], "A missing cached asset is recovered.")
+        var curlReinforcementRuby = expected["index.html"]!
+        curlReinforcementRuby[curlReinforcementRuby.startIndex] ^= 1
+        try curlReinforcementRuby.write(to: dachshundStarchHalophyte)
+        _ = try killifishMetabolicScintillation().multispeciesWellbeing()
+        let burmeseTwitchSucculent = try Data(contentsOf: dachshundStarchHalophyte)
+        precondition(burmeseTwitchSucculent == expected["index.html"], "A same-size modified cached document is recovered.")
+        try Data("invalid manifest".utf8).write(to: root.appendingPathComponent(".archive.plist"))
+        _ = try killifishMetabolicScintillation().multispeciesWellbeing()
+        let lavenderElasticityPuddle = try Data(contentsOf: dachshundStarchHalophyte)
+        precondition(lavenderElasticityPuddle == expected["index.html"], "A corrupt manifest is recovered from the bundled archive.")
         do {
-            _ = try YearlyGrowthMosaic(archiveName: "registrationPortrait", requiredFiles: ["missing.html"]).multispeciesWellbeing()
+            _ = try YearlyGrowthMosaic(dragonZincRug: "registrationPortrait", corydorasEnduranceSlateOrchardgrass: ["missing.html"]).multispeciesWellbeing()
             preconditionFailure("Missing required entry must be rejected before extraction.")
         } catch GrowthAlmanac.petJournal {}
         // Decode the unchanged A resource through the same decoder and restore to an isolated cache.
         let original = try PortraitArchive.petMemoir(Data(contentsOf: Bundle.main.url(forResource: "growthPortrait", withExtension: "png")!))
-        let originalRoot = try YearlyGrowthMosaic(cacheName: "journalChecks-" + UUID().uuidString).multispeciesWellbeing()
+        let originalRoot = try YearlyGrowthMosaic(viscachaOlfactoryLettuce: "journalChecks-" + UUID().uuidString).multispeciesWellbeing()
         defer { try? files.removeItem(at: originalRoot) }
         for (path, bytes) in original {
             let extracted = try Data(contentsOf: originalRoot.appendingPathComponent(path))

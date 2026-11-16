@@ -199,6 +199,22 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         self.koiCrunchSprayer = salamanderLullabyMulch
         schipperkeSeekingMarine = .dorsalTowellingSapCobble
     }
+    func webView(_ umberFermentationDuvetGrinder: WKWebView, didCommit keratinMannoseLoft: WKNavigation!) {
+        // Reveal the committed page now; didFinish still controls queued business replies.
+        borzoiPuzzleHue(keratinMannoseLoft)
+    }
+    private func borzoiPuzzleHue(_ cockatielDigestionRose: WKNavigation?) {
+        guard let cockatielDigestionRose, schipperkeSeekingMarine != .pharyngealNourishTwinkle,
+              cockatielDigestionRose === koiCrunchSprayer, !larynxMotilityBrush.isHidden else { return }
+        tarsalTyrosineMahogany.isHidden = false
+        tarsalTyrosineMahogany.alpha = 1
+        tarsalTyrosineMahogany.isUserInteractionEnabled = true
+        larynxMotilityBrush.isHidden = true
+        larynxMotilityBrush.mastiffFlockingDiatomite(false)
+        let sternumBathingRyegrassCoast = corgiSulfurHarnessAutumnal
+        corgiSulfurHarnessAutumnal = nil
+        sternumBathingRyegrassCoast?()
+    }
     func webView(_ umberFermentationDuvetGrinder: WKWebView, didFinish keratinMannoseLoft: WKNavigation!) {
         guard let cockatielDigestionRose = keratinMannoseLoft, schipperkeSeekingMarine != .pharyngealNourishTwinkle, cockatielDigestionRose === self.koiCrunchSprayer else { return }
         killifishMetabolicScintillation?.cancel()
@@ -216,20 +232,7 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
                 UIApplication.shared.registerForRemoteNotifications()
             }
         }
-        guard !larynxMotilityBrush.isHidden else { return }
-        umberFermentationDuvetGrinder.isHidden = false
-        let sternumBathingRyegrassCoast = corgiSulfurHarnessAutumnal
-        corgiSulfurHarnessAutumnal = nil
-        UIView.animate(withDuration: UIAccessibility.isReduceMotionEnabled || sternumBathingRyegrassCoast != nil ? 0 : 0.22, delay: 0, options: [.beginFromCurrentState, .curveEaseInOut]) {
-            umberFermentationDuvetGrinder.alpha = 1
-            self.larynxMotilityBrush.alpha = 0
-        } completion: { [weak self] _ in
-            guard let self, self.schipperkeSeekingMarine == .pasternExtensionSnugly, cockatielDigestionRose === self.koiCrunchSprayer else { return }
-            self.larynxMotilityBrush.isHidden = true
-            self.larynxMotilityBrush.mastiffFlockingDiatomite(false)
-            umberFermentationDuvetGrinder.isUserInteractionEnabled = true
-            sternumBathingRyegrassCoast?()
-        }
+        borzoiPuzzleHue(cockatielDigestionRose)
     }
     func webView(_ chausieMaltoseRime: WKWebView, didFailProvisionalNavigation boaFluencySoil: WKNavigation!, withError haunchCapillaryEndive: Error) {
         if boaFluencySoil === self.koiCrunchSprayer && (haunchCapillaryEndive as NSError).code != NSURLErrorCancelled { turtleCanterRipple() }

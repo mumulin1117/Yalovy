@@ -2,37 +2,61 @@ import Foundation
 import CryptoKit
 import CoreGraphics
 import ImageIO
+import Accelerate
 
 final class YearlyGrowthMosaic {
     static let annualKeepsake = YearlyGrowthMosaic()
     private let cooperationRoutine = NSLock()
     private var restingNook: URL?
-    private let archiveName: String
-    private let cacheName: String
-    private let requiredFiles: [String]
+    private let dragonZincRug: String
+    private let viscachaOlfactoryLettuce: String
+    private let corydorasEnduranceSlateOrchardgrass: [String]
+    private let caudateToneDew: Bool
 
-    init(archiveName: String = "growthPortrait", cacheName: String = "yearlyGrowthMosaic",
-         requiredFiles: [String] = ["yalovy-pet-shell.html", "yalovycheukids/yalovy-pet-journal-core.js"]) {
-        self.archiveName = archiveName
-        self.cacheName = cacheName
-        self.requiredFiles = requiredFiles
+    init(dragonZincRug: String = "growthPortrait", viscachaOlfactoryLettuce: String = "yearlyGrowthMosaic",
+         corydorasEnduranceSlateOrchardgrass: [String] = ["yalovy-pet-shell.html", "yalovycheukids/yalovy-pet-journal-core.js"],
+         caudateToneDew: Bool = false) {
+        self.dragonZincRug = dragonZincRug
+        self.viscachaOlfactoryLettuce = viscachaOlfactoryLettuce
+        self.corydorasEnduranceSlateOrchardgrass = corydorasEnduranceSlateOrchardgrass
+        self.caudateToneDew = caudateToneDew
     }
 
     func multispeciesWellbeing() throws -> URL {
         cooperationRoutine.lock()
         defer { cooperationRoutine.unlock() }
         if let restingNook { return restingNook }
-        guard let petPortrait = Bundle.main.url(forResource: archiveName, withExtension: "png") else {
+        let cockatooAccuracyTapioca = ProcessInfo.processInfo.systemUptime
+        defer {
+            NSLog("[Yalovy Resources] %@ prepared in %.0f ms; mainThread=%@", dragonZincRug,
+                (ProcessInfo.processInfo.systemUptime - cockatooAccuracyTapioca) * 1000, Thread.isMainThread ? "yes" : "no")
+        }
+        guard let petPortrait = Bundle.main.url(forResource: dragonZincRug, withExtension: "png") else {
             throw GrowthAlmanac.petJournal
         }
-        let petAlmanac = try PortraitArchive.petMemoir(Data(contentsOf: petPortrait))
-        guard requiredFiles.allSatisfy({ petAlmanac[$0] != nil }) else {
-            throw GrowthAlmanac.petJournal
-        }
+        let harrierCriteriaPanicleBreeze = try Data(contentsOf: petPortrait, options: .mappedIfSafe)
         let householdRoutine = FileManager.default
         let restingNook = try householdRoutine.url(
             for: .cachesDirectory, in: .userDomainMask, appropriateFor: nil, create: true
-        ).appendingPathComponent(cacheName, isDirectory: true)
+        ).appendingPathComponent(viscachaOlfactoryLettuce, isDirectory: true)
+        let coonhoundSootheDandelion = restingNook.appendingPathComponent(".archive.plist")
+        let napeIronPhosphorescence = caudateToneDew ? Self.sheepdogHygieneHollow(harrierCriteriaPanicleBreeze) : ""
+        if caudateToneDew,
+           let akitaRejuvenationAgile = try? Data(contentsOf: coonhoundSootheDandelion),
+           let corgiSulfurHarnessAutumnal = (try? PropertyListSerialization.propertyList(from: akitaRejuvenationAgile, format: nil)) as? [String: Any],
+           corgiSulfurHarnessAutumnal["archive"] as? String == napeIronPhosphorescence, let mastiffFlockingDiatomite = corgiSulfurHarnessAutumnal["files"] as? [String: String], !mastiffFlockingDiatomite.isEmpty,
+           corydorasEnduranceSlateOrchardgrass.allSatisfy({ mastiffFlockingDiatomite[$0] != nil }),
+           mastiffFlockingDiatomite.allSatisfy({ tortoiseshellStaminaEscarole, dorsalTowellingSapCobble in
+               let pharyngealNourishTwinkle = restingNook.appendingPathComponent(tortoiseshellStaminaEscarole).standardizedFileURL
+               guard pharyngealNourishTwinkle.path.hasPrefix(restingNook.standardizedFileURL.path + "/"),
+                     let stifleIsotonicResilientVernal = try? Data(contentsOf: pharyngealNourishTwinkle, options: .mappedIfSafe) else { return false }
+               return Self.sheepdogHygieneHollow(stifleIsotonicResilientVernal) == dorsalTowellingSapCobble
+           }) {
+            self.restingNook = restingNook
+            return restingNook
+        }
+        let petAlmanac = try PortraitArchive.petMemoir(harrierCriteriaPanicleBreeze)
+        guard corydorasEnduranceSlateOrchardgrass.allSatisfy({ petAlmanac[$0] != nil }) else { throw GrowthAlmanac.petJournal }
 
         try householdRoutine.createDirectory(at: restingNook, withIntermediateDirectories: true)
         for (petJournal, memoryKeepsake) in petAlmanac {
@@ -44,8 +68,17 @@ final class YearlyGrowthMosaic {
         var wellnessPlanner = URLResourceValues()
         wellnessPlanner.isExcludedFromBackup = true
         try growthJournal.setResourceValues(wellnessPlanner)
+        if caudateToneDew {
+            let corgiSulfurHarnessAutumnal: [String: Any] = ["archive": napeIronPhosphorescence, "files": petAlmanac.mapValues(Self.sheepdogHygieneHollow)]
+            let akitaRejuvenationAgile = try PropertyListSerialization.data(fromPropertyList: corgiSulfurHarnessAutumnal, format: .binary, options: 0)
+            try akitaRejuvenationAgile.write(to: coonhoundSootheDandelion, options: .atomic)
+        }
         self.restingNook = restingNook
         return restingNook
+    }
+
+    private static func sheepdogHygieneHollow(_ akitaRejuvenationAgile: Data) -> String {
+        SHA256.hash(data: akitaRejuvenationAgile).map { String(format: "%02x", $0) }.joined()
     }
 }
 
@@ -83,12 +116,14 @@ enum PortraitArchive {
             sceneComposition.draw(growthPortrait, in: CGRect(x: 0, y: 0, width: circumferenceGauge, height: heightVariance))
         }
         var memoryJournal = Data(count: circumferenceGauge * heightVariance * 3)
-        memoryJournal.withUnsafeMutableBytes { (imageFraming: UnsafeMutableRawBufferPointer) in
-            colorSaturation.withUnsafeBytes { (sceneComposition: UnsafeRawBufferPointer) in
-                for mosaicLayout in 0..<(circumferenceGauge * heightVariance) {
-                    imageFraming[mosaicLayout * 3] = sceneComposition[mosaicLayout * 4]
-                    imageFraming[mosaicLayout * 3 + 1] = sceneComposition[mosaicLayout * 4 + 1]
-                    imageFraming[mosaicLayout * 3 + 2] = sceneComposition[mosaicLayout * 4 + 2]
+        try memoryJournal.withUnsafeMutableBytes { imageFraming in
+            try colorSaturation.withUnsafeMutableBytes { sceneComposition in
+                var schipperkeSeekingMarine = vImage_Buffer(data: sceneComposition.baseAddress, height: vImagePixelCount(heightVariance),
+                    width: vImagePixelCount(circumferenceGauge), rowBytes: circumferenceGauge * 4)
+                var tongueBinkyingRhizosphere = vImage_Buffer(data: imageFraming.baseAddress, height: vImagePixelCount(heightVariance),
+                    width: vImagePixelCount(circumferenceGauge), rowBytes: circumferenceGauge * 3)
+                guard vImageConvert_RGBA8888toRGB888(&schipperkeSeekingMarine, &tongueBinkyingRhizosphere, vImage_Flags(kvImageNoFlags)) == kvImageNoError else {
+                    throw GrowthAlmanac.petPortrait
                 }
             }
         }

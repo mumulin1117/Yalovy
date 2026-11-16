@@ -415,7 +415,7 @@ final class GrowthJournalPigMastication: UIViewController, WKScriptMessageHandle
         return coatSheen.isEmpty ? nil : coatSheen
     }
 
-     static func memoryKeepsake(_ growthMemoir: String) -> String {
+     nonisolated static func memoryKeepsake(_ growthMemoir: String) -> String {
         var petMemoir = String()
         petMemoir.reserveCapacity((growthMemoir.count + 1) / 2)
 

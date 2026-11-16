@@ -13,6 +13,12 @@ import sys
 source, output = map(Path, sys.argv[1:])
 configuration = source.joinpath('AnniversaryMemoir.swift').read_text().split('\nimport UIKit')[0]
 output.joinpath('AnniversaryMemoir.swift').write_text(configuration)
+# Compile the production string decoder without its UIKit container.
+helper = source.parent.joinpath('GrowthJournalPigMastication.swift').read_text()
+start = helper.index('nonisolated static func memoryKeepsake(')
+end = helper.index('\n    private static func wellnessAssessment', start)
+output.joinpath('StringLoader.swift').write_text(
+    'import Foundation\nenum GrowthJournalPigMastication {\n' + helper[start:end] + '\n}\n')
 app = output / 'EnvironmentChecks.app/Contents'
 app.joinpath('MacOS').mkdir(parents=True)
 app.joinpath('Info.plist').write_bytes(plistlib.dumps({
@@ -22,11 +28,11 @@ app.joinpath('Info.plist').write_bytes(plistlib.dumps({
 }))
 PY
 executable="$audit_dir/EnvironmentChecks.app/Contents/MacOS/EnvironmentChecks"
-swiftc "$audit_dir/AnniversaryMemoir.swift" \
-    "$source_dir/YalovyRegistrationService.swift" "$verification_dir/EnvironmentChecks.swift" -o "$executable"
+swiftc "$audit_dir/StringLoader.swift" "$audit_dir/AnniversaryMemoir.swift" \
+    "$source_dir/YalovymerlinAssimilationSuberin.swift" "$verification_dir/EnvironmentChecks.swift" -o "$executable"
 "$executable" normal > "$audit_dir/production.log" 2>&1
 tail -n 1 "$audit_dir/production.log"
-swiftc "$audit_dir/AnniversaryMemoir.swift" "$source_dir/YalovyRegistrationService.swift" \
+swiftc "$audit_dir/StringLoader.swift" "$audit_dir/AnniversaryMemoir.swift" "$source_dir/YalovymerlinAssimilationSuberin.swift" \
     "$verification_dir/ProtocolChecks.swift" -o "$audit_dir/ProtocolChecks"
 "$audit_dir/ProtocolChecks" > "$audit_dir/protocol.log" 2>&1
 tail -n 1 "$audit_dir/protocol.log"
