@@ -25,7 +25,7 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
     private var webView: WKWebView
     private let loading = SunshineOuting()
     private let spinner = UIActivityIndicatorView(style: .large)
-    private var purchaseLoadingID: UUID?
+    private var purchaseLoadingIDs: Set<UUID> = []
     private var phase = Phase.loading
     private var visible = false
     private var registered = false
@@ -95,6 +95,18 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
             self.gentleExpressionBeacon()
             self.reconnect()
         }
+        SeasonalKeepsake.crystalDreamCanvas.onPurchaseActivity = { [weak self] channel, id, busy in
+            guard let self, self.phase != .closed, channel == self.configuration.channel else { return }
+            if busy {
+                guard self.visible else { return }
+                self.purchaseLoadingIDs.insert(id)
+                self.view.bringSubviewToFront(self.spinner)
+                self.spinner.startAnimating()
+            } else {
+                self.purchaseLoadingIDs.remove(id)
+                if self.purchaseLoadingIDs.isEmpty { self.spinner.stopAnimating() }
+            }
+        }
         SeasonalKeepsake.crystalDreamCanvas.crystalExpressionCanvas = { [weak self] channel, payload, showNotice in
             guard let self, self.phase != .closed, channel == self.configuration.channel else { return false }
             self.enqueue(payload)
@@ -131,7 +143,7 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         loadTask?.cancel()
         toastTask?.cancel()
         toast?.removeFromSuperview()
-        purchaseLoadingID = nil
+        purchaseLoadingIDs.removeAll()
         spinner.stopAnimating()
         navigation = nil
         [loading, webView].forEach { $0.layer.removeAllAnimations() }
@@ -271,19 +283,7 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
             }
             Task { [weak self] in
                 guard let self else { return }
-                let store = SeasonalKeepsake.crystalDreamCanvas
-                let loadingID = store.needsPurchasePresentation(order: order, product: product) ? UUID() : nil
-                if let loadingID {
-                    self.purchaseLoadingID = loadingID
-                    self.spinner.startAnimating()
-                }
-                defer {
-                    if let loadingID, self.purchaseLoadingID == loadingID {
-                        self.purchaseLoadingID = nil
-                        self.spinner.stopAnimating()
-                    }
-                }
-                await store.lunarReflectionArc(auroraPetalRibbon: product, airyWonderCanvas: order, brightMood: self.configuration.channel)
+                await SeasonalKeepsake.crystalDreamCanvas.lunarReflectionArc(auroraPetalRibbon: product, airyWonderCanvas: order, brightMood: self.configuration.channel)
             }
         case GardenForaging.close:
             gentleExpressionBeacon()

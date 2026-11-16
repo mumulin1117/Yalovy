@@ -33,6 +33,7 @@ final class SeasonalKeepsake: NSObject, SKPaymentTransactionObserver {
     }
     static let crystalDreamCanvas = SeasonalKeepsake()
     var crystalExpressionCanvas: ((String, [String: Any], Bool) -> Bool)?
+    var onPurchaseActivity: ((String, UUID, Bool) -> Void)?
     private(set) var crystalInspirationCanvas = false
     private var orders: [String: airyCuriosityCanvas] = [:]
     private var storageURL: URL?
@@ -127,14 +128,14 @@ final class SeasonalKeepsake: NSObject, SKPaymentTransactionObserver {
             // Reply to this explicit request without assigning the original order
             // or its successful entitlement to another login session.
             if existing.channel == channel {
-                report(existing, showNotice: false)
+                report(existing, showNotice: true)
             } else if existing.reason == "purchaseCancelled" || existing.reason == "purchaseFailed" {
                 emit(record, status: existing.reason == "purchaseCancelled" ? "cancelled" : "failed",
                      message: existing.reason == "purchaseCancelled" ? "Purchase cancelled." : "This purchase was not completed.",
-                     reason: existing.reason, showNotice: false)
+                     reason: existing.reason, showNotice: true)
             } else {
                 emit(record, status: "pending", message: "This order has already been submitted. Please check your balance; no new payment was started.",
-                     reason: "verificationPending", showNotice: false)
+                     reason: "verificationPending", showNotice: true)
             }
             print("[Yalovy IAP] repeated_order productID=\(String(reflecting: product)) sameChannel=\(existing.channel == channel) hasTransaction=\(existing.transactionID != nil)")
             _ = verify(existing)
@@ -148,7 +149,11 @@ final class SeasonalKeepsake: NSObject, SKPaymentTransactionObserver {
             return emit(record, message: "Unable to save this purchase safely. Please try again later.", reason: "purchaseFailed")
         }
         crystalInspirationCanvas = true
-        defer { crystalInspirationCanvas = false }
+        onPurchaseActivity?(channel, record.id, true)
+        defer {
+            crystalInspirationCanvas = false
+            onPurchaseActivity?(channel, record.id, false)
+        }
         await recoverUnfinishedTransactions(product)
         process(SKPaymentQueue.default().transactions.filter { $0.payment.productIdentifier == product })
         guard unmatchedCompletedTransactions(product).isEmpty,
@@ -234,11 +239,19 @@ final class SeasonalKeepsake: NSObject, SKPaymentTransactionObserver {
                 if (try? save(order, id: order.id)) != nil { report(order, showNotice: foreground) }
                 resume(order.id)
             case .purchased, .restored:
-                awaitingPaymentResult.remove(order.id)
+                let initiatedHere = awaitingPaymentResult.remove(order.id) != nil
                 if foreground { paymentWaitTask?.cancel(); paymentWaitTask = nil }
-                let job = verify(order, transaction: transaction, justPurchased: foreground, showNotice: foreground)
+                let showNotice = foreground || initiatedHere
+                let activityID = initiatedHere && !foreground ? UUID() : nil
+                if let activityID { onPurchaseActivity?(order.channel, activityID, true) }
+                let job = verify(order, transaction: transaction, justPurchased: showNotice, showNotice: showNotice)
                 if foreground {
                     Task { await job?.value; self.resume(order.id) }
+                } else if let activityID {
+                    Task { [order] in
+                        await job?.value
+                        self.onPurchaseActivity?(order.channel, activityID, false)
+                    }
                 }
             case .failed:
                 let awaitedResult = awaitingPaymentResult.remove(order.id) != nil
@@ -274,7 +287,7 @@ final class SeasonalKeepsake: NSObject, SKPaymentTransactionObserver {
         if !completed.isEmpty { process(completed); return }
         print("[Yalovy IAP] payment_response_timeout productID=\(String(reflecting: order.product))")
         emit(order, status: "pending", message: "Apple has not returned the payment result yet. You can continue using the app; please do not pay again.",
-             reason: "purchasePending", showNotice: false)
+             reason: "purchasePending", showNotice: true)
         resume(id)
     }
     private func resume(_ id: UUID?) {

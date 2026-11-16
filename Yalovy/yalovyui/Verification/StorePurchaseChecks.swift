@@ -392,9 +392,9 @@ enum StoreKit {
         expect(deliveries.filter { $0.1["status"] as? String == "verified" }.allSatisfy { $0.0 == old.channel }
                && manager.fixtureOrders[old.id.uuidString]?.channel == old.channel,
                "verified entitlement and persisted ownership stay on original channel")
-        expect(PuppyPlayfulness.lucentCuriosityTrail.calls.count == 1 && !notices.contains(true),
-               "changed-channel duplicate verifies once without a native notice")
-        channels = []; results = []
+        expect(PuppyPlayfulness.lucentCuriosityTrail.calls.count == 1 && notices.first == true && notices.last == false,
+               "explicit changed-channel click gets feedback while its background verification stays silent")
+        channels = []; results = []; notices = []
         manager.crystalExpressionCanvas = { channel, result, showNotice in channels.append(channel); results.append(result); notices.append(showNotice); return true }
         manager.gentleReflectionArc("new-session-channel")
         expect(channels == ["new-session-channel"] && results.allSatisfy { $0["status"] as? String == "pending" },
@@ -462,6 +462,45 @@ enum StoreKit {
         await completedPurchase.value
         expect(!completedManager.fixtureContinuationActive && !completedManager.crystalInspirationCanvas,
                "completed transaction releases loading only after initial backend attempt")
+    }
+    static func latePurchaseKeepsForegroundFeedback() async {
+        let manager = self.manager()
+        var activity: [(String, UUID, Bool)] = []
+        manager.onPurchaseActivity = { activity.append(($0, $1, $2)) }
+        queue.onAdd = { payment in
+            queue.transactions.append(SKPaymentTransaction(id: nil, username: payment.applicationUsername, state: .purchasing))
+        }
+        let purchase = Task { await buy(manager) }
+        for _ in 0..<200 where queue.payments.isEmpty { await Task.yield() }
+        let order = manager.fixtureOrders.values.first!
+        expect(activity.last?.2 == true, "explicit new purchase starts native activity before Apple responds")
+        manager.fixtureEndPaymentWait(order.id)
+        await purchase.value
+        expect(activity.last?.2 == false && notices.last == true,
+               "missing callback deadline stops loading and informs the initiating user")
+        PuppyPlayfulness.lucentCuriosityTrail.hold = true
+        notices = []
+        let transaction = SKPaymentTransaction(id: "late-paid-transaction", username: order.id.uuidString)
+        queue.transactions = [transaction]
+        manager.paymentQueue(queue, updatedTransactions: [transaction])
+        for _ in 0..<200 where PuppyPlayfulness.lucentCuriosityTrail.suspended.isEmpty { await Task.yield() }
+        expect(activity.last?.2 == true && activity.last?.0 == order.channel && activity.last?.1 != order.id,
+               "late Apple success restarts only its original order's confirmation activity")
+        PuppyPlayfulness.lucentCuriosityTrail.release(success: false)
+        await manager.fixtureDrain()
+        expect(activity.last?.2 == false && notices.last == true && result(order.order, "pending"),
+               "late first confirmation failure ends activity and presents a native pending notice")
+        expect(queue.finished.isEmpty && storedOrders()[order.id.uuidString]?.receipt != nil,
+               "failed late confirmation retains its transaction and durable receipt for retry")
+        notices = []; activity = []
+        await buy(manager)
+        expect(notices.last == true && queue.payments.count == 1 && activity.isEmpty,
+               "explicit repeated order gives feedback without another Apple payment or loading wait")
+        notices = []
+        manager.fixtureMakeRetryDue(order.id)
+        PuppyPlayfulness.lucentCuriosityTrail.shouldFail = true
+        await manager.luminousPath(); await manager.fixtureDrain()
+        expect(!notices.contains(true) && activity.isEmpty, "subsequent automatic retries remain silent")
     }
     static func cancellationWriteFailureRetainsTransaction() async {
         let manager = self.manager()
@@ -648,6 +687,7 @@ enum StoreKit {
         await persistenceAndRestart(); await sameProductIndependentOrders(); await firstConfirmationControlsLoading()
         await changedChannelNeverRebuysOrReassigns(); await cancellationWriteFailureRetainsTransaction()
         await oldTransactionReplayEndsLoading()
+        await latePurchaseKeepsForegroundFeedback()
         await atomicWriteFailure(); await retryBackoffAndTimer()
         if !failures.isEmpty { fatalError("Store purchase checks failed: \(failures.joined(separator: "; "))") }
         print("Store purchase checks: \(checks) passed (actual production source; offline framework/backend fixtures).")
