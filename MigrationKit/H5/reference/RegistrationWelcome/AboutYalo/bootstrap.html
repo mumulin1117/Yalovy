@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#151715">
+  <title>Yalovy</title>
+  <script>if (window.__YALOVY_CONTEXT__) document.documentElement.classList.add('native-startup');</script>
+  <link rel="stylesheet" href="./status.css">
+  <script src="../config/face-config.js"></script>
+  <script src="./yalovy-api.js"></script>
+  <script src="./yalovy-native.js"></script>
+  <script defer src="./pet-runner.js"></script>
+  <script defer src="./loading.js"></script>
+  <script defer src="./bootstrap.js"></script>
+</head>
+<body class="startup">
+  <div id="pet-shade" aria-hidden="true" hidden></div>
+  <canvas id="pet-tow" aria-hidden="true"></canvas>
+  <main class="status" aria-label="Opening Yalovy">
+    <div class="status-feedback">
+      <div class="indicator-slot"><div id="spinner" class="spinner" aria-hidden="true" hidden><div id="pet-mover"><div id="pet-lean"><canvas id="pet-runner" width="528" height="330"></canvas></div></div></div></div>
+      <div class="status-copy"><p id="message" role="status" aria-live="polite" aria-atomic="true" hidden></p></div>
+      <div class="status-actions">
+        <button id="retry" type="button" hidden>Try again</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

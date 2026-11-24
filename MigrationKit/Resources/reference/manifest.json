@@ -1,0 +1,9 @@
+{
+  "scope": "Yalovy 1.2 reference only; regenerate from the target project H5 and matching key",
+  "archive": "registrationPortrait.png",
+  "sha256": "712c1540f5e9facf279f0a1a7027ea2524efeec5a7d932a4c95b856a9fd001cf",
+  "bytes": 4846270,
+  "sourceDirectory": "../../H5/reference/RegistrationWelcome",
+  "decoder": "../../Native/reference/YearlyGrowthMosaic.swift",
+  "runtimeToolBundled": false
+}

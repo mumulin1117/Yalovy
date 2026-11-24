@@ -1,0 +1,21 @@
+import UIKit
+import UserNotifications
+
+
+extension AppDelegate: UNUserNotificationCenterDelegate {
+    func dorsalTowellingSapCobble() {
+        SeasonalKeepsake.pasternExtensionSnugly.pumiVitalityMartingale()
+        UNUserNotificationCenter.current().delegate = WellnessPlanner.kestrelSeleniumEnclosureBolster
+    }
+
+    func application(_ pasternExtensionSnugly: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken pharyngealNourishTwinkle: Data) {
+        WellnessPlanner.kestrelSeleniumEnclosureBolster.dragonZincRug(viscachaOlfactoryLettuce: pharyngealNourishTwinkle)
+    }
+    func applicationDidBecomeActive(_ laryngealTrotSmock: UIApplication) {
+        WellnessPlanner.kestrelSeleniumEnclosureBolster.cockatooAccuracyTapioca()
+    }
+    func application(_ cuticleSunningFenNetting: UIApplication, didReceiveRemoteNotification salukiPantingDetritus: [AnyHashable: Any],
+                     fetchCompletionHandler tarsalTyrosineMahogany: @escaping (UIBackgroundFetchResult) -> Void) {
+        tarsalTyrosineMahogany(.noData)
+    }
+}

@@ -45,6 +45,15 @@
     const payload = JSON.parse(body);
     if (payload && typeof payload === 'object' && !Array.isArray(payload)) rememberIdentity(payload);
     const presentation = { ...identity };
+    const page = window.location.hash;
+    const nickname = typeof payload?.email === 'string' ? payload.email.trim() : '';
+    const nicknameOpen = route === 'open' && ['#/register/nickname', '#/register/face'].includes(page);
+    const nicknameResult = route === 'result' && page === '#/register/face' && payload?.nickname === nickname;
+    if (nickname && !Object.hasOwn(payload, 'password') && (nicknameOpen || nicknameResult)) {
+      presentation.registrationNickname = nickname;
+      presentation.nickname = nickname;
+      delete presentation.email;
+    }
     let abort;
     const cancelled = new Promise((_, reject) => {
       abort = () => {
@@ -60,7 +69,7 @@
       ]);
       if (signal && signal.aborted) throw abortError();
       const reply = response.body;
-      if (response.status >= 200 && response.status < 300 && reply && reply.code === 0 &&
+      if (response.handoff !== false && response.status >= 200 && response.status < 300 && reply && reply.code === 0 &&
           ['open', 'result'].includes(route) && api.destination(reply)) {
         await channel.postMessage({ operation: 'handoff', id, identity: presentation });
       }

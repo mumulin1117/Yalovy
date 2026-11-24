@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "scope": "Yalovy 1.2 参考合同；新项目需按自己的后台合同逐项确认",
+  "provenance": {
+    "project": "Yalovy",
+    "auditDate": "2026-11-16",
+    "gitCommit": "fcad527efa6cb143c48376a1d42a0d443435edf3",
+    "basis": "当前生产 Swift 解码后的真实字段及当前 H5；不将旧文档当作当前实现",
+    "sourceHashes": {
+      "Yalovy/yalovyui/AnniversaryMemoir.swift": "8a738409424668ba667290f2e0b2e66b524e77a830ca88f936f33449d97cc1c0",
+      "Yalovy/yalovyui/BirthdayKeepsake.swift": "3bb8133c8fc0351b9326b853cfb1ff00c47cc2a9dca9519039a8ff9dda882e01",
+      "Yalovy/yalovyui/CoatPortrait.swift": "8b286d3bd635bfb87ae9d813503bab83308982e5fee61d971065c00c4523612f",
+      "Yalovy/yalovyui/GardenForaging.swift": "f28bef7f91d110c943ab3ab73059e478b89f6cab41e904059e9c8ac5d8983103",
+      "Yalovy/yalovyui/MonthlyPlanner.swift": "8dccd894a5de24669c69d808d795832768c23cc11cd62ce5a33682b9696f5662",
+      "Yalovy/yalovyui/PetAlmanac.swift": "864d3ade82711dae8ce30a005c19a34d39110e4da0929bc9222a80de3a9d4d23",
+      "Yalovy/yalovyui/PuppyPlayfulness.swift": "5829ba38cf1f2f473fed2750319a5edbb88b8bdd32d8084f72d7168251585420",
+      "Yalovy/yalovyui/SeasonalKeepsake.swift": "bd7d8512477346400ab10e16e990e41a34fbec170a338e0e1620722bc1779bde",
+      "Yalovy/yalovyui/SunshineOuting.swift": "d949bae1e16d16730d550ab4afb5fa3ab3c802f86af2d94a419880712199108b",
+      "Yalovy/yalovyui/WellnessPlanner.swift": "ee2b6c972c1623a0505f92003f34fe1507b255edf3b18a8e4e870c45c34b599f",
+      "Yalovy/yalovyui/YalovydoveReflexPeaty.swift": "a7fe7f3fb844c1dbd9d5e28be22769c64f0b1fb4e412074f87e3105e0c6baac1",
+      "Yalovy/yalovyui/YalovymerlinAssimilationController.swift": "5161073ec055560d0daaa85ea442910ced39c9cf34a375625239593e07d098e1",
+      "Yalovy/yalovyui/YalovymerlinAssimilationSuberin.swift": "c32cd52943958e96ce3bb36f89de3ab193ddf921c47beb4eed5c81a1d2d3b865",
+      "Yalovy/yalovyui/YalovyplumeIodineQuinoa.swift": "950bb692477a3cb4a690d9b326a7eecbfb54374b895e4ab34848f8909693053f",
+      "Yalovy/yalovyui/YalovysiameseLigninController.swift": "9520023a95338f79cbc00995b3962727be051e313fa01765fa617e553f9c86e3",
+      "Yalovy/YearlyGrowthMosaic.swift": "20d9dbb1e970d8ab7fc713600dd4a9fdb9804050240fb134fc9f8bc3043373cc",
+      "Yalovy/SceneDelegate.swift": "846e71b46d0048f82cb77ab04a6514379685c143a495e084998581e351757623",
+      "Yalovy/AppDelegate.swift": "ccb4687981cc919da754dcca039ca614ed7e9f3e2a81af1f7b6334f306a59c60",
+      "Yalovy/GrowthJournalPigMastication.swift": "17abea82da29db9a0c413545b738646967b66110b134600aa09cadc21405a44d"
+    }
+  },
+  "identity": {
+    "source": "PetAlmanac.swift / ochreSudsMesh.clawFermentSpelt",
+    "currentAudit": "最终 build2 提交已移除固定设备号覆盖；代码会读取主/历史 Keychain，没有历史值时生成并写入。目标真机持久化仍需验收。",
+    "copyFixedOverride": false,
+    "targetRequirement": "接目标 App 已有持久化 deviceId，或完成 Keychain 存取；冷启动、多次启动、更新保留同值，不使用固定测试 ID",
+    "existingKeychainDesign": {
+      "primaryService": "Bundle ID（缺省为参考项目 fallback）",
+      "primaryAccount": "service + .yalovy.device",
+      "legacyService": "Bundle ID + .yalovy",
+      "legacyAccount": "legacyService + .yalovy.device.id",
+      "newValue": "identifierForVendor 或 UUID + -yalovy",
+      "accessible": "kSecAttrAccessibleAfterFirstUnlock"
+    },
+    "namespaceRule": "新 App 使用自己的命名空间；同一已发布 App 迁移保留旧主键和历史读取规则，禁止无迁移改名"
+  },
+  "stores": [
+    {
+      "id": "apns",
+      "medium": "UserDefaults",
+      "referenceKey": "yalovy.b.pushToken",
+      "content": "APNs token；注册 Header 不携带它",
+      "logout": "按目标业务原行为，不随意清除设备级数据"
+    },
+    {
+      "id": "purchase-records",
+      "medium": "Application Support 原子 JSON + UserDefaults 历史导入/兼容写入",
+      "referenceFile": "YalovyPurchases/yalovy.b.purchases.json",
+      "referenceKey": "yalovy.b.purchases",
+      "recordMeaning": [
+        "网页订单号",
+        "商品 ID",
+        "原业务通道",
+        "请求 UUID",
+        "confirmed 标记",
+        "苹果交易号",
+        "终态 reason",
+        "收据快照"
+      ],
+      "legacyCodingKeys": {
+        "webOrderID": "airyWonderCanvaspaliro",
+        "productID": "auroraPetalRibbonpaliro",
+        "channel": "brightMoodpaliro",
+        "requestID": "brightWonderSignalPathpaliro",
+        "confirmed": "candidMoodpaliro",
+        "legacyTransactionID": "celestialRhythmpaliro",
+        "transactionID": "cosmicMoodpaliro",
+        "reason": "cosmicReflectionArcpaliro",
+        "pendingState": "crystalAffinityCanvasepaliro",
+        "receipt": "receipt"
+      },
+      "failure": "存储损坏/不可写时阻止新付款，不能覆盖为空队列",
+      "migration": "仅当原子文件不存在时导入历史 UserDefaults；同一 App 不改 CodingKeys"
+    },
+    {
+      "id": "a-display-account",
+      "medium": "A WKWebView localStorage / A 原 store",
+      "referenceKey": "yalovy.registration.account.v1",
+      "content": "只保存展示账户 accountID；不保存注册密码/认证token/活体结论",
+      "source": "AboutYalo/yalovy-project.js + yalovy-journal-session.js",
+      "rule": "A 自身的 auth_account_list/user_list/current_user/业务缓存保持；示例账户邮箱仅保护旧档案，不绕过后台认证"
+    },
+    {
+      "id": "registration-web-data",
+      "medium": "WKWebsiteDataStore.nonPersistent",
+      "rule": "与 B 默认持久 WebView data store 区分；不能把临时活体会话恢复当已认证"
+    },
+    {
+      "id": "registration-resource-cache",
+      "medium": "Caches/registrationWelcome + .archive.plist",
+      "content": "PNG 的 SHA-256、还原文件的 SHA-256 与相对路径",
+      "rule": "可重建缓存；包或文件变化/缺失/损坏后重新后台还原，不能清理账号和订单"
+    },
+    {
+      "id": "a-resources",
+      "medium": "Caches/yearlyGrowthMosaic",
+      "content": "原 growthPortrait.png 还原 A 内容",
+      "rule": "参考实现与旧 A 内容耦合；目标原生 A 不必复制 Yalovy A 包"
+    }
+  ],
+  "iapActualOrder": [
+    "匹配原网页订单与苹果交易，先保存交易号和收据快照",
+    "调用后台验单",
+    "成功后原子持久化 confirmed，并清除收据快照",
+    "finishTransaction 完成对应苹果交易",
+    "回传原通道；保留轻量终态防重"
+  ],
+  "iapRetry": {
+    "startup": true,
+    "foregroundResume": true,
+    "foregroundRetrySeconds": 30,
+    "silent": true,
+    "repurchase": false,
+    "appleDialog": false,
+    "loading": false,
+    "sameOrder": "只重复验单，不再次扣款",
+    "otherOrders": "已归属旧订单不占无关新订单前台购买锁",
+    "unknownAppleTransactions": "不能按相同 SKU 猜测网页订单归属；保留队列待处理",
+    "background": "App 被关闭后不运行定时器；下次启动/前台继续"
+  },
+  "foregroundPurchase": {
+    "loading": "用户本次主动购买显示，首次验单结束收起",
+    "successAlert": false,
+    "cancellation": "收起 loading，提示已取消，取消订单不补验",
+    "appleNoCallbackTimeoutSeconds": 20,
+    "timeoutMeaning": "仅结束界面等待并回传 pending；保留请求处理迟到的苹果回调，不当作失败/取消"
+  },
+  "notImplementedAsCurrent": "当前实现不是同事提议的“保存凭据后立即 finish 再验单”；迁移文档必须按源码如实说明，不能以旧聊天提议替代实际行为"
+}

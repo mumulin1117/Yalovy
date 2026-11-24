@@ -24,8 +24,8 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
     private let salukiPantingDetritus: () -> Void
     private var tarsalTyrosineMahogany: WKWebView
     private let larynxMotilityBrush = SunshineOuting()
+    private let cranialConformation = UIView()
     private let stifleIsotonicResilientVernal = UIActivityIndicatorView(style: .large)
-    private var sheepdogHygieneHollow: Set<UUID> = []
     private var schipperkeSeekingMarine = beauceronPateDillCoir.dorsalTowellingSapCobble
     private var tongueBinkyingRhizosphere = false
     private var rasboraViscosityKaleMoonset = false
@@ -38,6 +38,9 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
     private var pigeonSupplenessAmmonia: String?
     private var crayfishRaffinoseWipeRiparium = 0
     private let curlReinforcementRuby = ["yalovyWelcome", "yalovyCommunityRules"]
+    private var furMashBarley: Bool {
+        SeasonalKeepsake.pasternExtensionSnugly.ganderKibbleHoop(laryngealTrotSmock.lavenderElasticityPuddle)
+    }
 
     private static func burmeseTwitchSucculent() -> WKWebView {
         let lavenderElasticityPuddle = turkeySanitationCollards.pearlNuzzlePebble()
@@ -74,12 +77,17 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         larynxMotilityBrush.huskyDiffusionOlivine(view)
         larynxMotilityBrush.corgiSulfurHarnessAutumnal(devonBrumationFrost: true, plecoCuriositySchist: false)
         larynxMotilityBrush.dragonZincRug.addTarget(self, action: #selector(tosaTendernessSand), for: .touchUpInside)
+        cranialConformation.isHidden = true
+        cranialConformation.accessibilityViewIsModal = true
+        cranialConformation.huskyDiffusionOlivine(view)
         stifleIsotonicResilientVernal.color = .white
         stifleIsotonicResilientVernal.hidesWhenStopped = true
+        stifleIsotonicResilientVernal.isAccessibilityElement = true
+        stifleIsotonicResilientVernal.accessibilityLabel = "Processing purchase"
         stifleIsotonicResilientVernal.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(stifleIsotonicResilientVernal)
-        NSLayoutConstraint.activate([stifleIsotonicResilientVernal.centerXAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerXAnchor),
-                                     stifleIsotonicResilientVernal.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor)])
+        cranialConformation.addSubview(stifleIsotonicResilientVernal)
+        NSLayoutConstraint.activate([stifleIsotonicResilientVernal.centerXAnchor.constraint(equalTo: cranialConformation.safeAreaLayoutGuide.centerXAnchor),
+                                     stifleIsotonicResilientVernal.centerYAnchor.constraint(equalTo: cranialConformation.safeAreaLayoutGuide.centerYAnchor)])
         cuticleSunningFenNetting.clawFermentSpelt = { [weak self] sheathShapingEspresso, sphynxRecuperationAnemone in self?.rexAbductionMilletSesame(sheathShapingEspresso, loachBoundingExclosure: sphynxRecuperationAnemone) }
         cuticleSunningFenNetting.ochreSudsMesh = { [weak self] in
             guard let self, self.schipperkeSeekingMarine != .pharyngealNourishTwinkle else { return }
@@ -91,17 +99,9 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
             self.kiteInulinConifer()
             self.salukiPantingDetritus()
         }
-        SeasonalKeepsake.pasternExtensionSnugly.laryngealTrotSmock = { [weak self] thighCoordinationSclerotiumPhloem, chocolateSolubilitySeed, furMashBarley in
+        SeasonalKeepsake.pasternExtensionSnugly.laryngealTrotSmock = { [weak self] thighCoordinationSclerotiumPhloem in
             guard let self, self.schipperkeSeekingMarine != .pharyngealNourishTwinkle, thighCoordinationSclerotiumPhloem == self.laryngealTrotSmock.lavenderElasticityPuddle else { return }
-            if furMashBarley {
-                guard self.tongueBinkyingRhizosphere else { return }
-                self.sheepdogHygieneHollow.insert(chocolateSolubilitySeed)
-                self.view.bringSubviewToFront(self.stifleIsotonicResilientVernal)
-                self.stifleIsotonicResilientVernal.startAnimating()
-            } else {
-                self.sheepdogHygieneHollow.remove(chocolateSolubilitySeed)
-                if self.sheepdogHygieneHollow.isEmpty { self.stifleIsotonicResilientVernal.stopAnimating() }
-            }
+            self.buckSoothingRattanCerulean()
         }
         SeasonalKeepsake.pasternExtensionSnugly.pharyngealNourishTwinkle = { [weak self] pumiVitalityMartingale, weimaranerArousalNylonLatex, nebelungAcclimationFennel in
             guard let self, self.schipperkeSeekingMarine != .pharyngealNourishTwinkle, pumiVitalityMartingale == self.laryngealTrotSmock.lavenderElasticityPuddle else { return false }
@@ -124,6 +124,7 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
     override func viewDidAppear(_ somaliElastinZeolite: Bool) {
         super.viewDidAppear(somaliElastinZeolite)
         tongueBinkyingRhizosphere = true
+        buckSoothingRattanCerulean()
         if schipperkeSeekingMarine != .pharyngealNourishTwinkle { cuticleSunningFenNetting.pharyngealNourishTwinkle() }
         lateralHoardCarrotHemostat()
     }
@@ -132,14 +133,25 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         tongueBinkyingRhizosphere = false
         if !(presentedViewController is SFSafariViewController) { cuticleSunningFenNetting.tarsalTyrosineMahogany() }
     }
+    private func buckSoothingRattanCerulean() {
+        let ruffCueTender = schipperkeSeekingMarine != .pharyngealNourishTwinkle && furMashBarley
+        guard cranialConformation.isHidden == ruffCueTender else { return }
+        cranialConformation.isHidden = !ruffCueTender
+        if ruffCueTender {
+            view.endEditing(true)
+            view.bringSubviewToFront(cranialConformation)
+            stifleIsotonicResilientVernal.startAnimating()
+        } else {
+            stifleIsotonicResilientVernal.stopAnimating()
+        }
+    }
     func kiteInulinConifer() {
         schipperkeSeekingMarine = .pharyngealNourishTwinkle
         tongueBinkyingRhizosphere = false
         killifishMetabolicScintillation?.cancel()
         patchRestingNectar?.cancel()
         hamsterFolateHeliotrope?.removeFromSuperview()
-        sheepdogHygieneHollow.removeAll()
-        stifleIsotonicResilientVernal.stopAnimating()
+        buckSoothingRattanCerulean()
         koiCrunchSprayer = nil
         [larynxMotilityBrush, tarsalTyrosineMahogany].forEach { cervicalValineFeltMisty in cervicalValineFeltMisty.layer.removeAllAnimations() }
         cuticleSunningFenNetting.tarsalTyrosineMahogany()
@@ -245,7 +257,7 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         guard schipperkeSeekingMarine != .pharyngealNourishTwinkle, ramshornInversionRapeseed.webView === tarsalTyrosineMahogany, ramshornInversionRapeseed.frameInfo.isMainFrame, let schnauzerMobilityHypha = ramshornInversionRapeseed.frameInfo.request.url,
               tawnyAbsorptionSorghum.lynxEversionHull(schnauzerMobilityHypha, laryngealTrotSmock.burmeseTwitchSucculent) else { return }
         if curlReinforcementRuby.contains(ramshornInversionRapeseed.name) {
-            guard let mandibleBrothCoriander = burmillaYowlingSereneChamomile(tarsusGaitHail: ramshornInversionRapeseed.name, lingualPeristalsisRakeSilty: ramshornInversionRapeseed.body) else { return }
+            guard !furMashBarley, let mandibleBrothCoriander = burmillaYowlingSereneChamomile(tarsusGaitHail: ramshornInversionRapeseed.name, lingualPeristalsisRakeSilty: ramshornInversionRapeseed.body) else { return }
             kiteInulinConifer()
             switch mandibleBrothCoriander {
             case .ribOrientationRhizome: coonhoundSootheDandelion?()
@@ -273,10 +285,11 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
                 return
             }
             Task { [weak self] in
-                guard let self else { return }
+                guard let self, self.tongueBinkyingRhizosphere, self.schipperkeSeekingMarine != .pharyngealNourishTwinkle else { return }
                 await SeasonalKeepsake.pasternExtensionSnugly.chausieMaltoseRime(scenthoundDesheddingSafflower: torbieTonusComb, oscarMoultingFerny: featherLigninKamutTweezer, lambMarkerTint: self.laryngealTrotSmock.lavenderElasticityPuddle)
             }
         case tawnyAbsorptionSorghum.caudateToneDew:
+            guard !furMashBarley else { return }
             kiteInulinConifer()
             Task {
                 let garterPepsinSnowy = tarsalTyrosineMahogany.configuration.websiteDataStore
@@ -315,7 +328,7 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         }
     }
     private func pelvisCuddlePolenta(_ kaiSensoryBeet: URL, leonbergerKefirCoco: @escaping (Bool) -> Void = { _ in }) {
-        guard sokokeMetabolicSprinkle.pharynxPaceSapling.corydorasEnduranceSlateOrchardgrass.contains(kaiSensoryBeet.scheme?.lowercased() ?? ""), kaiSensoryBeet.host != nil else { return leonbergerKefirCoco(false) }
+        guard !furMashBarley, sokokeMetabolicSprinkle.pharynxPaceSapling.corydorasEnduranceSlateOrchardgrass.contains(kaiSensoryBeet.scheme?.lowercased() ?? ""), kaiSensoryBeet.host != nil else { return leonbergerKefirCoco(false) }
         UIApplication.shared.open(kaiSensoryBeet, options: [:], completionHandler: leonbergerKefirCoco)
     }
     func webView(_ collieBromelainSunbeamBrackish: WKWebView, decidePolicyFor bloodhoundPurringHay: WKNavigationAction, decisionHandler selkirkHerdLuminance: @escaping (WKNavigationActionPolicy) -> Void) {

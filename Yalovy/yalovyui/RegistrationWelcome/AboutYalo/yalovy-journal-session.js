@@ -63,8 +63,16 @@
         const supplied = identity && typeof identity === 'object' ? identity : {};
         const candidate = emailOf(supplied.email);
         const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(candidate) ? candidate : '';
+        const registrationNickname = typeof supplied.registrationNickname === 'string'
+          ? supplied.registrationNickname.trim() : '';
         let account;
-        if (email) {
+        if (registrationNickname && registrationNickname.length <= 128) {
+          account = store.auth_account_list.find(value => value.registration_nickname === registrationNickname);
+          if (!account) {
+            account = createDisplayAccount('', registrationNickname);
+            account.registration_nickname = registrationNickname;
+          }
+        } else if (email) {
           const deleted = store.deleted_account_email_list.some(value => emailOf(value) === email);
           if (!deleted) {
             account = store.auth_account_list.find(value => emailOf(value.email) === email);

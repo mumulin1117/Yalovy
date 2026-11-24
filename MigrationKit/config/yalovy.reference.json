@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "referenceOnly": true,
+  "referenceVersion": "Yalovy 1.2",
+  "brand": {
+    "name": "Yalovy",
+    "primary": "#c6f53c",
+    "background": "#141414",
+    "text": "#ffffff",
+    "accent": "#c6f53c",
+    "loadingAccent": "#c7f53d",
+    "secondaryAccent": "#d6fa78",
+    "logoPath": "",
+    "launchBackgroundPath": "",
+    "themeCSSPath": "",
+    "petRunnerScriptPath": "",
+    "loadingScriptPath": "",
+    "heroPath": ""
+  },
+  "registration": {
+    "baseURL": "https://yalovymuse.online",
+    "appID": "39400055",
+    "paths": {
+      "open": "/client/face-verification/open",
+      "userStatus": "/client/face-verification/user-status",
+      "session": "/client/face-verification/session",
+      "result": "/client/face-verification/result",
+      "decline": "/client/face-verification/decline"
+    }
+  },
+  "business": {
+    "baseURL": "https://yalo.zuid600r.link",
+    "readyPath": "/yalovy/houette/start",
+    "verifyPath": "/yalovy/houette/check",
+    "method": "POST",
+    "timeoutSeconds": 20,
+    "readyValue": 2,
+    "verificationSuccessContract": "empty-json-object",
+    "requestFields": {
+      "deviceID": "markerFluency",
+      "appVersion": "lengthMeasure",
+      "pushToken": "circumferenceGauge",
+      "ready": "inhibitionPractice",
+      "transactionID": "colorSaturation",
+      "receipt": "silhouetteFraming",
+      "orderID": "callbackResult"
+    },
+    "receive": {
+      "payload": "data",
+      "actionField": "growthAlmanac",
+      "purchaseAction": "coatSoftness",
+      "logoutAction": "fitnessBaseline",
+      "externalAction": "assimilationRate",
+      "forwardAction": "Wellbeing",
+      "closeAction": "Close",
+      "productID": "nutrientMatrix",
+      "orderID": "growthTrajectory",
+      "url": "coatSheen"
+    },
+    "callback": {
+      "actionField": "event",
+      "purchaseAction": "payResult",
+      "orderID": "callbackResult",
+      "productID": "productId",
+      "success": "success",
+      "status": "status",
+      "message": "message",
+      "reason": "reason",
+      "stateEvent": "nativeOpenState",
+      "state": "state",
+      "source": "source",
+      "sourceValue": "native"
+    },
+    "externalSchemes": [
+      "https",
+      "http",
+      "itms-apps"
+    ],
+    "background": "#040313",
+    "text": "#FFFFFF"
+  },
+  "persistence": {
+    "purchaseRecordsKey": "yalovy.b.purchases",
+    "pushTokenKey": "yalovy.b.pushToken",
+    "purchasesDirectory": "YalovyPurchases",
+    "keychainFallbackBundleID": "com.petsshareing.yalovy",
+    "keychainLegacyFallbackBundleID": "com.petsshareing.yalovy",
+    "legacyServiceSuffix": ".yalovy",
+    "deviceAccountSuffix": ".yalovy.device",
+    "legacyDeviceAccountSuffix": ".yalovy.device.id",
+    "generatedDeviceSuffix": "-yalovy",
+    "purchaseNotificationName": "yalovy.b.purchaseResult"
+  },
+  "assets": {
+    "fallbackBackgroundName": "fallbackBackground",
+    "launchImageName": "LaunchImage",
+    "fallbackDarkCSSVariable": "--cozyBackgroundDollnoro",
+    "fallbackLightCSSVariable": "--winterBackgroundDollpavo"
+  },
+  "resources": {
+    "archiveName": "registrationPortrait",
+    "cacheDirectory": "registrationWelcome",
+    "archiveKeyHex": "",
+    "aArchiveName": "growthPortrait",
+    "aCacheDirectory": "yearlyGrowthMosaic",
+    "aRequiredFiles": [
+      "yalovy-pet-shell.html",
+      "yalovycheukids/yalovy-pet-journal-core.js"
+    ],
+    "aEntryFile": "yalovy-pet-shell.html",
+    "legacyWelcomeScriptPattern": "<script[^>]*src=[\"']\\./yalovycheukids/yalovy-first-step\\.js[\"'][^>]*>\\s*</script>"
+  },
+  "aSession": {
+    "adapterKind": "pinia-webview",
+    "accountStorageKey": "yalovy.registration.account.v1",
+    "homePath": "/pages/home/index",
+    "appRootID": "app",
+    "piniaStoreID": "common-template",
+    "seedAccountEmail": "amy@pet.com",
+    "defaultDisplayName": "Pet Keeper",
+    "anonymousUsernamePrefix": "petkeeper_",
+    "defaultAvatarURL": "./yalovy-content/pet-keepers/coco-golden-portrait.png",
+    "registeredInitialTokens": 120,
+    "anonymousInitialTokens": 0
+  },
+  "pages": {
+    "welcomeTitle": "",
+    "welcomeSubtitle": "",
+    "continueLabel": "Continue",
+    "communityTitle": "",
+    "communitySubtitle": "",
+    "acknowledgeLabel": "I know",
+    "communityRules": []
+  },
+  "migration": {
+    "targetIntegrationDirectory": "yalovyui",
+    "targetVocabularyFile": "",
+    "preserveReleasedData": true,
+    "aSessionAdapterReviewed": false,
+    "brandDesignReviewed": false,
+    "purchaseIdempotencyConfirmed": false
+  }
+}

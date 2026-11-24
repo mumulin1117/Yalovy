@@ -1,16 +1,16 @@
 # Yalovy H5 登录注册接入
 
-当前版本以 2026-11-13 的新版 dist 2 为基线，保留仅活体流程。启动、登录注册与 B 协议统一读取 `AnniversaryMemoir` 的唯一正式配置，保留新版 v2 契约。参考照片上传和修改编译模块的接入方式不再使用。
+当前注册模块使用 `New_login_dist` 的 Face5 仅活体流程。启动、登录注册与 B 协议继续读取 `AnniversaryMemoir` 的正式配置。五个注册 API 的路径和字段沿用 H5 原始格式。
 
 新项目的配置入口、复用范围与迁移步骤见 `ProjectIntegration.md`。项目专属展示常量集中在 `AboutYalo/yalovy-project.js`，接口环境仍以 `AnniversaryMemoir` 为唯一来源。
 
 ## 资源与边界
 
-本次环境适配只更新 App 的 `Yalovy/yalovyui/RegistrationWelcome/AboutYalo`，不改外部 `dist 2` 原始交付物。`index.html` 在原配置之后、编译模块之前引用 `AboutYalo/yalovy-api.js` 和 `AboutYalo/yalovy-native.js`。
+App 内的 `index.html` 来自 Face5。在 face-config 之后、编译模块之前加载 `yalovy-api.js` 和 `yalovy-native.js`，并加载 Yalovy 主题。
 
-新版注册编译模块、AWS runtime JS/CSS 均以迁移前的个性化新版包为基线，保持逐字节一致。Yalovy 文案、协议、配色、App Logo 和邮箱图标主题保留；旧 upload 资源和独立 legal 数据脚本已退休，新版协议正文保留在其原有编译数据对象中。
+AWS runtime JS/CSS 与 Face5 交付物逐字节一致。由于附件只有构建产物，本次在副本中将年龄说明和隐私／服务条款替换为项目现有文案。注册业务和新版页内导航逻辑保持 Face5 原样。
 
-AboutYalo 的加载、宠物动画、状态页和启动图保持原样。展示会话脚本仅将项目常量改为读取 `yalovy-project.js`；默认资料、账户选择、恢复和退出流程保留。原 A 业务、Amy 档案及余额、宠物内容、钱包、支付、长连接和 Keychain 设备记录不改写。
+继续使用 Yalovy 原配色、Logo、启动图、状态页和底部宠物转场。A 面的邮箱登录沿用原资料匹配，昵称注册使用单独的本地资料键。
 
 ## 网络协议
 
@@ -19,7 +19,7 @@ AboutYalo 的加载、宠物动画、状态页和启动图保持原样。展示�
 H5 与原生 HTTP 使用下面五个原始路径：
 
 - Open：`POST /client/face-verification/open`
-- 邮箱检查：`POST /client/face-verification/user-status`
+- 新老用户检查：`POST /client/face-verification/user-status`
 - Session：`POST /client/face-verification/session`
 - Result：`POST /client/face-verification/result`
 - Decline：`POST /client/face-verification/decline`
@@ -32,9 +32,9 @@ H5 与原生 HTTP 使用下面五个原始路径：
 
 1. 原 Host 加载 `AboutYalo/bootstrap.html`，使用同一持久化设备 Query 调用 Open，按返回 `h5Url` 交接，不以 isNewUser 分流。
 2. 服务器欢迎页发送原有 `yalovyWelcome` v1 消息后，进入新版登录注册首页。
-3. 登录及注册保留新版全部步骤、校验、邮箱已有账号提示、导航、错误和重试策略；不再修改编译函数或移除 isNewUser 分支。
+3. 注册从昵称开始，将昵称原样放在 `email` 字段查询新老用户。老用户使用 Open 返回的地址。新用户继续生日、年龄说明和活体认证。独立登录页继续使用邮箱和密码。
 4. Got it 后才请求 Session；明确 consent 和完整有效服务响应才授权相机。认证失败及取消沿用新版 UI，不交接 `openUrl`。Decline 的 `42216` 响应保持原样。
-5. 成功 Open/Result 的准确服务器地址由 `openUrl` 交接；展示资料通过同一请求 UUID 的 `handoff` 绑定，不携带密码、token 或验证状态。
+5. 正常认证成功后按 Face5 规则补调一次无密码 Open，最多等约一秒，使用 Result 的地址。原生将其 URL、longtoken 和展示身份绑定到同一请求，补调 Open 的响应不参与交接。已认证的 Session 则使用随后 Open 的地址。
 6. 服务器社区准则消息、A 展示会话注入、原数据恢复、延迟旧 splash 路由拦截、退出和成功删除监听继续使用原实现。
 
 启动 H5 及没有可见 H5 的原生后台 Open 保留每次独立超时、失败间隔 1.5 秒、成功或离页/取消即停止的重试。该规则不替换新版登录注册内部的请求或轮询策略。
@@ -59,4 +59,4 @@ bash Yalovy/yalovyui/Verification/RunEnvironmentChecks.sh
 
 检查覆盖原始字段和字节、user-status、缺少/重复/不一致身份 Header、取消及晚回调、启动重试、UUID 展示交接、加载/牵引、Amy/业务数据、会话恢复、退出和删除。另用隔离的真实 UIKit/WKWebView 容器与 URLProtocol 模拟响应验证新版资源和实际原生桥，并编译完整 App。
 
-当前配置只包含正式环境；离线检查与编译结果记录在 `RegistrationIntegration.json` 的 `verification`。本次清理不请求真实后台、不创建活体会话、不发起支付，也不安装真机。
+校验记录见 `RegistrationIntegration.json`。离线流程使用模拟服务响应和模拟采集结果，正式环境的活体认证需要真机与有效签名。

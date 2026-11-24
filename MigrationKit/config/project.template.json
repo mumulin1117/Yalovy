@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "referenceOnly": false,
+  "brand": {
+    "name": "",
+    "primary": "",
+    "background": "",
+    "text": "",
+    "accent": "",
+    "loadingAccent": "",
+    "secondaryAccent": "",
+    "logoPath": "",
+    "launchBackgroundPath": "",
+    "themeCSSPath": "",
+    "petRunnerScriptPath": "",
+    "loadingScriptPath": "",
+    "heroPath": ""
+  },
+  "registration": {
+    "baseURL": "",
+    "appID": "",
+    "paths": {
+      "open": "/client/face-verification/open",
+      "userStatus": "/client/face-verification/user-status",
+      "session": "/client/face-verification/session",
+      "result": "/client/face-verification/result",
+      "decline": "/client/face-verification/decline"
+    }
+  },
+  "business": {
+    "baseURL": "",
+    "readyPath": "",
+    "verifyPath": "",
+    "method": "POST",
+    "timeoutSeconds": 20,
+    "readyValue": 2,
+    "verificationSuccessContract": "empty-json-object",
+    "requestFields": {
+      "deviceID": "",
+      "appVersion": "",
+      "pushToken": "",
+      "ready": "",
+      "transactionID": "",
+      "receipt": "",
+      "orderID": ""
+    },
+    "receive": {
+      "payload": "",
+      "actionField": "",
+      "purchaseAction": "",
+      "logoutAction": "",
+      "externalAction": "",
+      "forwardAction": "",
+      "closeAction": "",
+      "productID": "",
+      "orderID": "",
+      "url": ""
+    },
+    "callback": {
+      "actionField": "",
+      "purchaseAction": "",
+      "orderID": "",
+      "productID": "",
+      "success": "",
+      "status": "",
+      "message": "",
+      "reason": "",
+      "stateEvent": "",
+      "state": "",
+      "source": "",
+      "sourceValue": ""
+    },
+    "externalSchemes": [
+      "https",
+      "http",
+      "itms-apps"
+    ],
+    "background": "",
+    "text": ""
+  },
+  "persistence": {
+    "purchaseRecordsKey": "",
+    "pushTokenKey": "",
+    "purchasesDirectory": "",
+    "keychainFallbackBundleID": "",
+    "keychainLegacyFallbackBundleID": "",
+    "legacyServiceSuffix": "",
+    "deviceAccountSuffix": "",
+    "legacyDeviceAccountSuffix": "",
+    "generatedDeviceSuffix": "",
+    "purchaseNotificationName": ""
+  },
+  "assets": {
+    "fallbackBackgroundName": "",
+    "launchImageName": "",
+    "fallbackDarkCSSVariable": "",
+    "fallbackLightCSSVariable": ""
+  },
+  "resources": {
+    "archiveName": "registrationPortrait",
+    "cacheDirectory": "registrationWelcome",
+    "archiveKeyHex": "",
+    "aArchiveName": "",
+    "aCacheDirectory": "",
+    "aRequiredFiles": [],
+    "aEntryFile": "",
+    "legacyWelcomeScriptPattern": ""
+  },
+  "aSession": {
+    "adapterKind": "custom",
+    "accountStorageKey": "",
+    "homePath": "",
+    "appRootID": "",
+    "piniaStoreID": "",
+    "seedAccountEmail": "",
+    "defaultDisplayName": "",
+    "anonymousUsernamePrefix": "",
+    "defaultAvatarURL": "",
+    "registeredInitialTokens": 0,
+    "anonymousInitialTokens": 0
+  },
+  "pages": {
+    "welcomeTitle": "",
+    "welcomeSubtitle": "",
+    "continueLabel": "Continue",
+    "communityTitle": "",
+    "communitySubtitle": "",
+    "acknowledgeLabel": "I know",
+    "communityRules": []
+  },
+  "migration": {
+    "targetIntegrationDirectory": "yalovyui",
+    "targetVocabularyFile": "",
+    "preserveReleasedData": true,
+    "aSessionAdapterReviewed": false,
+    "brandDesignReviewed": false,
+    "purchaseIdempotencyConfirmed": false
+  }
+}

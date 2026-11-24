@@ -1,0 +1,435 @@
+{
+  "files": {
+    ".gitignore": {
+      "sha256": "53f0c100a33a56ebada040287b3d0f5dbab21c6ec6b66209fec5515c508f1144",
+      "bytes": 29
+    },
+    "H5/checks/PagesChecks.cjs": {
+      "sha256": "4ee508a3d8a2845a27174121cd515ec2ea2926068e83ec9f29adfa8acf27a920",
+      "bytes": 3615
+    },
+    "H5/checks/check_h5.py": {
+      "sha256": "dad14591beb5036d209e5d7fa115bb0195cf0c05518901cf83bc96e6a5af8bce",
+      "bytes": 5900
+    },
+    "H5/overlay/AboutYalo/bootstrap.html": {
+      "sha256": "fc0007d9eb7776c05716d4001cad3e3682440d26cfc9ae8c337bf6d345076ee4",
+      "bytes": 1428
+    },
+    "H5/overlay/AboutYalo/bootstrap.js": {
+      "sha256": "5b4a1d368bd9f1a4e107c7d07e7dfd3e1063697862c888750b50ad3bb5785788",
+      "bytes": 1096
+    },
+    "H5/overlay/AboutYalo/launch-background.png": {
+      "sha256": "de8505e2f92936a8dd516b2c072903840d84aa970a8794a6e69ed0c66c99c82a",
+      "bytes": 1159774
+    },
+    "H5/overlay/AboutYalo/loading.js": {
+      "sha256": "be0aabb8890dc10c3e05f4f60b2fad5f8f954caf69583adf18a96956423dfd45",
+      "bytes": 14259
+    },
+    "H5/overlay/AboutYalo/pet-runner.js": {
+      "sha256": "f303956177f697987bdfc23f3e9783ff722322dbff4de7c4ca0535834bb90daf",
+      "bytes": 13081
+    },
+    "H5/overlay/AboutYalo/status.css": {
+      "sha256": "a1db73618ffd6d844dd99d9f0a315475f07eb9c82cad3ba37bcf3e074d268a40",
+      "bytes": 2953
+    },
+    "H5/overlay/AboutYalo/status.html": {
+      "sha256": "7c913ccc43ee1d3828887c18e4e00b0be4adf577c80c58a5ee94dd355816ca46",
+      "bytes": 1253
+    },
+    "H5/overlay/AboutYalo/status.js": {
+      "sha256": "c7bb3aef5b7eb39ca8463855cda7646aba8ba20c653d1c8d1dabec3056e26bb6",
+      "bytes": 765
+    },
+    "H5/overlay/AboutYalo/yalovy-api.js": {
+      "sha256": "f55d03e6bd6e5bfc6b8b6fb5df6f655f1581608c219f699c86e7c230ecf1d45a",
+      "bytes": 6856
+    },
+    "H5/overlay/AboutYalo/yalovy-journal-session.js": {
+      "sha256": "4cbf4d15b13918db55ca78caa4d735868f08285536480f3c9199d2ee6a6cfe58",
+      "bytes": 8549
+    },
+    "H5/overlay/AboutYalo/yalovy-native.js": {
+      "sha256": "581766c3e4540c3dea4f31444c4b8b2fd8f7362e6091181c2f2dbaff44154310",
+      "bytes": 5393
+    },
+    "H5/overlay/AboutYalo/yalovy-project.js": {
+      "sha256": "514dea116ac3cef0cbfd9118ddc521e92b1142643c27d4f93f58a89ef7a3d4f4",
+      "bytes": 1264
+    },
+    "H5/pages/reference/community-rules.html": {
+      "sha256": "b0b64323e2a6413018340b6eca8fe1e3608601e38b9a2902a27d1cd9139a90fc",
+      "bytes": 25014
+    },
+    "H5/pages/reference/welcome.html": {
+      "sha256": "40f8477fbe4a7bd5e2b2104455548db1fe1d8afd30d6132d70573d6b09868775",
+      "bytes": 711793
+    },
+    "H5/reference/RegistrationWelcome/AboutYalo/bootstrap.html": {
+      "sha256": "fc0007d9eb7776c05716d4001cad3e3682440d26cfc9ae8c337bf6d345076ee4",
+      "bytes": 1428
+    },
+    "H5/reference/RegistrationWelcome/AboutYalo/bootstrap.js": {
+      "sha256": "5b4a1d368bd9f1a4e107c7d07e7dfd3e1063697862c888750b50ad3bb5785788",
+      "bytes": 1096
+    },
+    "H5/reference/RegistrationWelcome/AboutYalo/launch-background.png": {
+      "sha256": "de8505e2f92936a8dd516b2c072903840d84aa970a8794a6e69ed0c66c99c82a",
+      "bytes": 1159774
+    },
+    "H5/reference/RegistrationWelcome/AboutYalo/loading.js": {
+      "sha256": "be0aabb8890dc10c3e05f4f60b2fad5f8f954caf69583adf18a96956423dfd45",
+      "bytes": 14259
+    },
+    "H5/reference/RegistrationWelcome/AboutYalo/pet-runner.js": {
+      "sha256": "f303956177f697987bdfc23f3e9783ff722322dbff4de7c4ca0535834bb90daf",
+      "bytes": 13081
+    },
+    "H5/reference/RegistrationWelcome/AboutYalo/status.css": {
+      "sha256": "a1db73618ffd6d844dd99d9f0a315475f07eb9c82cad3ba37bcf3e074d268a40",
+      "bytes": 2953
+    },
+    "H5/reference/RegistrationWelcome/AboutYalo/status.html": {
+      "sha256": "7c913ccc43ee1d3828887c18e4e00b0be4adf577c80c58a5ee94dd355816ca46",
+      "bytes": 1253
+    },
+    "H5/reference/RegistrationWelcome/AboutYalo/status.js": {
+      "sha256": "c7bb3aef5b7eb39ca8463855cda7646aba8ba20c653d1c8d1dabec3056e26bb6",
+      "bytes": 765
+    },
+    "H5/reference/RegistrationWelcome/AboutYalo/yalovy-api.js": {
+      "sha256": "f55d03e6bd6e5bfc6b8b6fb5df6f655f1581608c219f699c86e7c230ecf1d45a",
+      "bytes": 6856
+    },
+    "H5/reference/RegistrationWelcome/AboutYalo/yalovy-journal-session.js": {
+      "sha256": "4cbf4d15b13918db55ca78caa4d735868f08285536480f3c9199d2ee6a6cfe58",
+      "bytes": 8549
+    },
+    "H5/reference/RegistrationWelcome/AboutYalo/yalovy-native.js": {
+      "sha256": "581766c3e4540c3dea4f31444c4b8b2fd8f7362e6091181c2f2dbaff44154310",
+      "bytes": 5393
+    },
+    "H5/reference/RegistrationWelcome/AboutYalo/yalovy-project.js": {
+      "sha256": "514dea116ac3cef0cbfd9118ddc521e92b1142643c27d4f93f58a89ef7a3d4f4",
+      "bytes": 1264
+    },
+    "H5/reference/RegistrationWelcome/assets/common/login_notice_icon.png": {
+      "sha256": "6aff87902364b3cf3508c9f833be9094a7bf6521753cca143c14ef40b8e38e95",
+      "bytes": 2124
+    },
+    "H5/reference/RegistrationWelcome/assets/common/register_notice_icon.png": {
+      "sha256": "a8e0edd583785c8af3fe2c697b4bd2d245b5d5d667ab25d414ec571ba6c47cfe",
+      "bytes": 805
+    },
+    "H5/reference/RegistrationWelcome/assets/common/registration-logo.png": {
+      "sha256": "d26c1aeb4d657065709ba4eb4e1a7339b943ed5bc11451b22160ecc5bb5fc272",
+      "bytes": 10195
+    },
+    "H5/reference/RegistrationWelcome/assets/common/tips_icon.png": {
+      "sha256": "b2503b5cb91c08f9c0d1107099c61101bfde010f656b6f6448ab1c44e4a148bf",
+      "bytes": 1411
+    },
+    "H5/reference/RegistrationWelcome/assets/common/verified.png": {
+      "sha256": "87bcd3fb4666771d8dbdd4bf6a90624d949ed20edbfb512991a60a6a43fd5cb3",
+      "bytes": 69630
+    },
+    "H5/reference/RegistrationWelcome/assets/common/verifiy_icon.png": {
+      "sha256": "52f49a9e706485dd7f39ea09486f38475c3b0401193e5c063b24b1b1e8226c1f",
+      "bytes": 11223
+    },
+    "H5/reference/RegistrationWelcome/assets/face-runtime.css": {
+      "sha256": "3d6e8b7ba05dbe37f1caeed27ff194c09a7b4b0e8483bc89edb3de6e33052e19",
+      "bytes": 335440
+    },
+    "H5/reference/RegistrationWelcome/assets/face-runtime.js": {
+      "sha256": "73ff8b22a1e4abd51a632ebed971f1ce58b24482368107938c18810ef07da44f",
+      "bytes": 1424549
+    },
+    "H5/reference/RegistrationWelcome/assets/input-icon/ nickname.png": {
+      "sha256": "12a81c1590afa7b22b00beada93aee3ab1fc06bff931a048fe4f76b209017852",
+      "bytes": 15703
+    },
+    "H5/reference/RegistrationWelcome/assets/input-icon/birthday.png": {
+      "sha256": "4eb2134c556919adc64a8d78224645d40ef56503a74f9b800a0d09ad872d65f5",
+      "bytes": 16202
+    },
+    "H5/reference/RegistrationWelcome/assets/input-icon/login.png": {
+      "sha256": "034039360bacc29626e2481b666e5825a1bc6354bab0da760cc5c6a97c15ee4d",
+      "bytes": 23265
+    },
+    "H5/reference/RegistrationWelcome/assets/notification/error@2x.png": {
+      "sha256": "30ee6c142d69bc72d234403b3e735733bb1b0bdd03928dd36bfbf3fbe50fad66",
+      "bytes": 3756
+    },
+    "H5/reference/RegistrationWelcome/assets/notification/info@2x.png": {
+      "sha256": "4e8cabb0fa78d31e5b4ac6414249572f4e282ced4920a79250b722bdc19bd630",
+      "bytes": 3676
+    },
+    "H5/reference/RegistrationWelcome/assets/vant-icons-BWRnbqhj.woff": {
+      "sha256": "e6b9bb74ba56dc80d7ba30880bb26071805e4ab420babe5aa7dbccea970a2f0c",
+      "bytes": 32168
+    },
+    "H5/reference/RegistrationWelcome/assets/verify/down-1.png": {
+      "sha256": "60f038181378df4ebe59c55f8c4136c7b4ac3b5a3dd07940b5cfbb830f5451b9",
+      "bytes": 72702
+    },
+    "H5/reference/RegistrationWelcome/assets/verify/down-2.png": {
+      "sha256": "d3079b288188a832f6fae28f6ae2d59437c5e3fdf0597e1da09953c1c20048aa",
+      "bytes": 68867
+    },
+    "H5/reference/RegistrationWelcome/assets/verify/down-3.png": {
+      "sha256": "f78be429e6fa96c8ef0e7ad4170132544eca8550b5127acc6172f7f0f6bc3bca",
+      "bytes": 70243
+    },
+    "H5/reference/RegistrationWelcome/assets/verify/down-4.png": {
+      "sha256": "8e3d40df95b34213ca1d5bd76fe3b332cfdda202aeb6e3d6b54da3759c2da81a",
+      "bytes": 75589
+    },
+    "H5/reference/RegistrationWelcome/assets/verify/down-5.png": {
+      "sha256": "80a2894ea4963576e26dbcc39a11e8ec093a5ae3da677597d725a579bcabee38",
+      "bytes": 74708
+    },
+    "H5/reference/RegistrationWelcome/assets/verify/up-1.png": {
+      "sha256": "80a2894ea4963576e26dbcc39a11e8ec093a5ae3da677597d725a579bcabee38",
+      "bytes": 74708
+    },
+    "H5/reference/RegistrationWelcome/assets/verify/up-2.png": {
+      "sha256": "8b0db166ecd9d3a4c3244facf736d8382b4ad718e1fc659fdb16c73680fe354c",
+      "bytes": 54935
+    },
+    "H5/reference/RegistrationWelcome/assets/verify/up-3.png": {
+      "sha256": "33d9594ff418d6644cb2ca6acf7dc914a1d528f14fd30947dae0ef12cfe68db1",
+      "bytes": 79189
+    },
+    "H5/reference/RegistrationWelcome/assets/verify/up-4.png": {
+      "sha256": "bef217d11d1538d20f59935bb20e340f83533561185239d0da3fecd53ed0ce0d",
+      "bytes": 70606
+    },
+    "H5/reference/RegistrationWelcome/assets/verify/up-5.png": {
+      "sha256": "311fbf23ae8b4e5184baaa93f28af5d6aed947e1c72948f81e088d5297f6af23",
+      "bytes": 73205
+    },
+    "H5/reference/RegistrationWelcome/assets/yalovy-theme.css": {
+      "sha256": "78424251cc2445401b759e680cd3552bbd4ee9d81a983f69a00966162ab9ed80",
+      "bytes": 4571
+    },
+    "H5/reference/RegistrationWelcome/config/face-config.js": {
+      "sha256": "cf2b38192ee49b47c314a2a6e64e58647589ff793ac664b2ed08f39f799ed956",
+      "bytes": 421
+    },
+    "H5/reference/RegistrationWelcome/index.html": {
+      "sha256": "8aa1231da3af5afd3f713b6d48149bd1f004f60003b280ed85837c37dafbd0f2",
+      "bytes": 289789
+    },
+    "H5/reference-manifest.json": {
+      "sha256": "9ffc9c25f696c1066e9051e64937b00310f24fd60535c09830deebfe5af8869b",
+      "bytes": 8639
+    },
+    "H5/templates/AboutYalo/community-rules.html": {
+      "sha256": "3f8befc030af2bb86f81a363d79a49d7d1dcebdfcd58de10e273bfa3d723e57b",
+      "bytes": 832
+    },
+    "H5/templates/AboutYalo/page-behavior.js": {
+      "sha256": "048a05429f03010f46390364a1db43f965b95d35c6c874e24af8e8e6a81418c2",
+      "bytes": 2930
+    },
+    "H5/templates/AboutYalo/pages.css": {
+      "sha256": "88cd571ca7584a7dcd7dc3f1f0e2b595ed1c2241f60c28dfc7c741c77ec38bf7",
+      "bytes": 3154
+    },
+    "H5/templates/AboutYalo/project-theme.css": {
+      "sha256": "110a33830c702da952ccea0424afa2e248a121e9b44a3e83f33f67eb6b89fe52",
+      "bytes": 1824
+    },
+    "H5/templates/AboutYalo/welcome.html": {
+      "sha256": "b6f4b561a19cde27b9896a4f9566f220a23708d547b653a7d7793587d006d407",
+      "bytes": 848
+    },
+    "H5/tools/generate_h5.py": {
+      "sha256": "af0c82f72d4e097a627423a0e907c074477740a3acf6efc6631610565a56fb69",
+      "bytes": 15209
+    },
+    "Native/adapters/AppDelegate.fragment.txt": {
+      "sha256": "a174b2a62edfa8a5c21051dfecbfa0105e2f663de6e480c1e33fe6634b1fe5c2",
+      "bytes": 1053
+    },
+    "Native/adapters/INTEGRATION_REQUIRED.md": {
+      "sha256": "e545d4a27b993532a5971463099b47040f5301b82a580adba10620d3214635b4",
+      "bytes": 1295
+    },
+    "Native/reference/AnniversaryMemoir.swift": {
+      "sha256": "02af783d82effbc9d6ae481524321e39f3de9d0e30fc8b9d7b184c348c188720",
+      "bytes": 4125
+    },
+    "Native/reference/BirthdayKeepsake.swift": {
+      "sha256": "3bb8133c8fc0351b9326b853cfb1ff00c47cc2a9dca9519039a8ff9dda882e01",
+      "bytes": 36400
+    },
+    "Native/reference/CoatPortrait.swift": {
+      "sha256": "8b286d3bd635bfb87ae9d813503bab83308982e5fee61d971065c00c4523612f",
+      "bytes": 1568
+    },
+    "Native/reference/GardenForaging.swift": {
+      "sha256": "f28bef7f91d110c943ab3ab73059e478b89f6cab41e904059e9c8ac5d8983103",
+      "bytes": 5283
+    },
+    "Native/reference/MonthlyPlanner.swift": {
+      "sha256": "6c5d2703027db2db52298e261133421439eafe42e4266aa92eb75cf898d0867a",
+      "bytes": 10728
+    },
+    "Native/reference/PetAlmanac.swift": {
+      "sha256": "864d3ade82711dae8ce30a005c19a34d39110e4da0929bc9222a80de3a9d4d23",
+      "bytes": 2399
+    },
+    "Native/reference/PuppyPlayfulness.swift": {
+      "sha256": "5829ba38cf1f2f473fed2750319a5edbb88b8bdd32d8084f72d7168251585420",
+      "bytes": 4041
+    },
+    "Native/reference/SeasonalKeepsake.swift": {
+      "sha256": "bd7d8512477346400ab10e16e990e41a34fbec170a338e0e1620722bc1779bde",
+      "bytes": 42113
+    },
+    "Native/reference/SunshineOuting.swift": {
+      "sha256": "b7f88d3368dc5590d6b8ae3c39de301ef668e3942d123d8550a181e96658a647",
+      "bytes": 4363
+    },
+    "Native/reference/WellnessPlanner.swift": {
+      "sha256": "ee2b6c972c1623a0505f92003f34fe1507b255edf3b18a8e4e870c45c34b599f",
+      "bytes": 996
+    },
+    "Native/reference/YalovydoveReflexPeaty.swift": {
+      "sha256": "baea632e982b2cc2f6850b9c0c1681b3180879ec9aeb05f95e68cc9b18f7c3aa",
+      "bytes": 6353
+    },
+    "Native/reference/YalovymerlinAssimilationController.swift": {
+      "sha256": "cacd3e947c7e2d9c6ce455c5812c0aabadfe8f84871b7dee77392ad16b2be872",
+      "bytes": 35690
+    },
+    "Native/reference/YalovymerlinAssimilationSuberin.swift": {
+      "sha256": "984f553947e8f1b030c56f971fe61a2848872be326af882b229cb8839ce7a992",
+      "bytes": 30273
+    },
+    "Native/reference/YalovyplumeIodineQuinoa.swift": {
+      "sha256": "950bb692477a3cb4a690d9b326a7eecbfb54374b895e4ab34848f8909693053f",
+      "bytes": 7132
+    },
+    "Native/reference/YalovysiameseLigninController.swift": {
+      "sha256": "9520023a95338f79cbc00995b3962727be051e313fa01765fa617e553f9c86e3",
+      "bytes": 18226
+    },
+    "Native/reference/YearlyGrowthMosaic.swift": {
+      "sha256": "20d9dbb1e970d8ab7fc713600dd4a9fdb9804050240fb134fc9f8bc3043373cc",
+      "bytes": 8805
+    },
+    "README.md": {
+      "sha256": "334107c239e8ffcf93bfc6765490126b6dd33517522c6d9b832a85112e42d17e",
+      "bytes": 5974
+    },
+    "Resources/reference/manifest.json": {
+      "sha256": "afa59efe0124eaa447bbdfa2c87b3c0058f716005382149ef99d09d60eb870bc",
+      "bytes": 398
+    },
+    "Resources/reference/registrationPortrait.png": {
+      "sha256": "712c1540f5e9facf279f0a1a7027ea2524efeec5a7d932a4c95b856a9fd001cf",
+      "bytes": 4846270
+    },
+    "config/project.template.json": {
+      "sha256": "ca3db67a806b129b784875c2af8b60e9ab5a21b3a5cec0e8b0003e248d4c6298",
+      "bytes": 3351
+    },
+    "config/yalovy.reference.json": {
+      "sha256": "b40912d8425d696bb1ffcf07e98ad69b2d90e2412322909fdd75c150e1082598",
+      "bytes": 4492
+    },
+    "contracts/api-contracts.json": {
+      "sha256": "95e0e8c1e5722e1a24367b1f7919da73c8479877608e20712c3f70e32cb73585",
+      "bytes": 7991
+    },
+    "contracts/bridges.json": {
+      "sha256": "0e6b2be1fb64b1f86794e2904e5bf72192b8dd46cf502ee27b33f42c3a94cbbb",
+      "bytes": 7860
+    },
+    "contracts/persistence.json": {
+      "sha256": "b49127be2b70fa26a82307aaddc481042535e37cf5bbbb2f0d16f7005e2ac5c5",
+      "bytes": 7702
+    },
+    "contracts/route-pages.json": {
+      "sha256": "9f7cb238a19e4d50ddbb3c6664f370f1073d21b24edb79785f9b4149247d89dd",
+      "bytes": 5647
+    },
+    "docs/H5接入.md": {
+      "sha256": "a2df5ae351646e79a884027e9dd582392c346ee3eef9e23ab919ce682597bc43",
+      "bytes": 10150
+    },
+    "docs/原生接入边界.md": {
+      "sha256": "0b0f32757256d75c8e8ae19cb3dfc8d1f8b9437817b317f998d375c01e6a254d",
+      "bytes": 11778
+    },
+    "docs/命名与交付.md": {
+      "sha256": "3d85591a454916b903b46ace05d76f389c50a80f806e1d963e9c38c6a44cb3a6",
+      "bytes": 5419
+    },
+    "docs/复用提示词.md": {
+      "sha256": "7d2e6265a8b19d6837e7642093e234a8d4fe305ef23c36cf648a0827c3f93c0f",
+      "bytes": 5310
+    },
+    "docs/迁移流程.md": {
+      "sha256": "cd464e76714f7db4066f9ad395952c8f48795464cbd5401c80ea14aaaf08a914",
+      "bytes": 14165
+    },
+    "docs/配置说明.md": {
+      "sha256": "aa6fe79494b764dcff3426612bd61bae99b453240ddbc36013de7d2b75f86a0f",
+      "bytes": 5949
+    },
+    "docs/验收清单.md": {
+      "sha256": "19a8bb1334310fdf89409a124c43a85459e7fbbac63b74bd2cb4dafd839490bf",
+      "bytes": 9398
+    },
+    "evidence/plain-string-conversion.json": {
+      "sha256": "8ae891fd0df59dc3cdb1abcddf67381fd9396a43c46cfcedaae7623eb43f86e6",
+      "bytes": 1221
+    },
+    "evidence/provenance.json": {
+      "sha256": "56edd980a6e5e341158d32354992376f16187337912a39510d02296cbfa8dcc5",
+      "bytes": 2898
+    },
+    "evidence/verification.json": {
+      "sha256": "b6b24849b199347a650a251d9ecd92f09b4bd7c22d6bdde171ec5ca9d2d81b2a",
+      "bytes": 1673
+    },
+    "scripts/PackResources.swift": {
+      "sha256": "f1c4acb57e741cc1c053c4c0a0ed13f4791235b52af2d5788174c2845606e86d",
+      "bytes": 4741
+    },
+    "scripts/PlainStrings.swift": {
+      "sha256": "ecb77e2a10b4742837a1aa174e6355abb95b851818e84e1071bfafbbe1fb1267",
+      "bytes": 2554
+    },
+    "scripts/VerifyArchive.swift": {
+      "sha256": "faae80860915db4c595ad46171edcb41cc21108b51f6abf9423567c4f982f35e",
+      "bytes": 1962
+    },
+    "scripts/create_project.py": {
+      "sha256": "86e945413c8b0dcc0ece82d5d148788a93bed3ae6d9d633143f7a3426bec03f5",
+      "bytes": 10379
+    },
+    "scripts/pack_resources.py": {
+      "sha256": "9c9a7295bab191cf59d1b18d8447d6cdfb0a24ef44dc65e389e891dd0d0f6ad6",
+      "bytes": 2192
+    },
+    "scripts/profile.py": {
+      "sha256": "760b9da4c2c1cfee44d8e6f1c79c10b66a3088aaca99d5ba07c14c12bfde1926",
+      "bytes": 13094
+    },
+    "scripts/verify_kit.py": {
+      "sha256": "445d42244dc1c6b577cf6884c0369f841c7ca6ef8a0209e2853dc1e47412faf6",
+      "bytes": 8176
+    }
+  },
+  "appIntegrationAutomatic": false,
+  "version": "Yalovy-1.2-migration-kit",
+  "sourceCommit": "fcad527efa6cb143c48376a1d42a0d443435edf3"
+}

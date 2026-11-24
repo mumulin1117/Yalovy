@@ -1,0 +1,36 @@
+:root {
+  --color-bg: var(--project-background);
+  --color-text: var(--project-text);
+  --color-accent: var(--project-primary);
+  --color-action-bg: var(--project-primary);
+  --color-on-accent: var(--project-on-primary);
+  --color-muted: var(--project-muted);
+  --color-surface: var(--project-surface);
+  --color-nav-button: var(--project-surface);
+  --color-border: var(--project-border);
+  --color-login-notice-action: var(--project-primary);
+  --color-age-badge: var(--project-primary);
+  --color-face-surface: var(--project-surface);
+  --color-face-border: var(--project-border);
+  --color-face-muted: var(--project-muted);
+  --color-face-paper: var(--project-background);
+  --color-face-ink: var(--project-text);
+  --color-face-placeholder: var(--project-surface);
+  --accent: var(--project-primary);
+  --van-primary-color: var(--project-primary);
+}
+html.project-status, html.project-status body {
+  color: var(--project-text);
+  background-color: var(--project-background);
+}
+html.project-status.native-startup,
+html.project-status.native-startup body.startup { background: transparent; }
+html.project-status p, html.project-status button.secondary { color: var(--project-muted); }
+html.project-status button { background: var(--project-primary); color: var(--project-on-primary); }
+html.project-status button.secondary { background: transparent; }
+.app-button.app-button:not(:disabled):not(.app-button--secondary),
+.face-runtime .liveness-detector .amplify-button.amplify-button--primary,
+.face-tips .app-button.face-tips__confirm { background: var(--project-primary); color: var(--project-on-primary); }
+.login-notice .login-notice__icon { filter: var(--project-icon-filter, none); }
+.face-tips .face-tips__list svg { color: var(--project-primary); }
+.app-page .legal-links button { color: var(--project-primary); }

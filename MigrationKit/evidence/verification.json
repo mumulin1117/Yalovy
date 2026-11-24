@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-16",
+  "sourceCommit": "fcad527efa6cb143c48376a1d42a0d443435edf3",
+  "result": "passed",
+  "checks": {
+    "plaintextLiteralConversions": 440,
+    "nativeReferenceFiles": 16,
+    "differentProjectConfigurationGenerated": true,
+    "registrationCompiledModuleBytesPreserved": true,
+    "registrationBusinessAssetsPreserved": true,
+    "invalidConfigurationCasesRejected": 11,
+    "nativeSimulatorTypecheck": "passed",
+    "nativeSimulatorDebugLibraryCompilation": "passed",
+    "nativeSimulatorReleaseLibraryCompilation": "passed",
+    "generatedPNGDecodedByActualNativeDecoder": "passed: all file bytes equal",
+    "referencePNGDecodedByActualNativeDecoder": "passed: all 39 runtime files equal",
+    "webkitPageInteractionAssertions": 50,
+    "existingOutputNotOverwritten": true,
+    "originalDistNotModified": true,
+    "markdownLinksValid": true
+  },
+  "nativeCompilationScope": "16 template integration source files, iOS simulator 15.6 deployment target, Swift language version 5, installed SDK 26.5; not a complete target App build",
+  "runtimeTestsNotPerformed": [
+    "target App lifecycle/A-session integration",
+    "physical device camera/liveness",
+    "Ably backend session",
+    "StoreKit purchase and server validation"
+  ],
+  "realAPIRequests": 0,
+  "physicalDeviceInstalls": 0,
+  "ordersModified": 0,
+  "appSourceChangedByThisTask": 0,
+  "reproduce": "PLAYWRIGHT_MODULE=<installed-playwright-package> python3 scripts/verify_kit.py",
+  "plainStringCheck": "SwiftSyntax replacement reconstructs and checks each literal value using Swift Character semantics; 440 conversions. Current app remains on its existing string implementation."
+}

@@ -155,13 +155,12 @@ function attach(store, storage = accountStorage, presentation, failRoute = false
   return { session: journalWindow.__YalovyPetJournalSession, events, journalWindow, listeners, guards, navigation, renderedRoutes, router };
 }
 (async () => {
-  const suppliedIndex = fs.readFileSync(path.join(root, 'dist 2/index.html'), 'utf8');
   const bundledIndex = fs.readFileSync(path.join(folder, '../index.html'), 'utf8');
-  assert.equal(bundledIndex, suppliedIndex, 'App resources match the current dist 2 exactly.');
   const compiled = bundledIndex.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
   const contract = JSON.parse(fs.readFileSync(path.join(__dirname, '../RegistrationIntegration.json'), 'utf8'));
   const sha256 = bytes => require('node:crypto').createHash('sha256').update(bytes).digest('hex');
-  assert.equal(sha256(compiled), contract.bundle.compiledModuleSha256, 'The supplied v2 compiled module stays byte identical.');
+  assert.equal(sha256(compiled), contract.bundle.compiledModuleSha256, 'The approved Face5 module with Yalovy copy is unchanged.');
+  assert.doesNotMatch(compiled, /AppName/);
   for (const [name, digest] of Object.entries(contract.bundle.protectedRuntimeSha256)) {
     assert.equal(sha256(fs.readFileSync(path.join(folder, '..', name))), digest, 'The supplied AWS runtime stays byte identical: ' + name);
   }
@@ -195,6 +194,24 @@ function attach(store, storage = accountStorage, presentation, failRoute = false
   assert.deepEqual(JSON.parse(JSON.stringify(handoffOnly().identity)), { email: 'fixture@example.com', nickname: 'Fixture Keeper', birthday: '1995-01-01' });
   assert.equal(handoffOnly().id, requestOnly().id, 'Display identity is bound to the exact terminal request UUID.');
   assert.equal('password' in handoffOnly().identity, false);
+  window.location.hash = '#/register/face';
+  const resultLink = 'https://fixture.example.com/result';
+  const openLink = 'https://fixture.example.com/open';
+  const facePayload = { verificationId: 'fixture-verification', email: 'Fern Keeper', nickname: 'Fern Keeper', birthday: '1995-01-01' };
+  responder = value => Promise.resolve(value.operation !== 'request' ? null : {
+    status: 200,
+    handoff: value.route !== 'open',
+    body: { code: 0, h5Url: value.route === 'result' ? resultLink : openLink }
+  });
+  const faceResult = await window.fetch(apiURL('result'), { method: 'POST', headers, body: JSON.stringify(facePayload) });
+  assert.equal((await faceResult.json()).h5Url, resultLink);
+  const verifiedHandoff = handoffOnly();
+  assert.deepEqual(JSON.parse(JSON.stringify(verifiedHandoff.identity)), {
+    nickname: 'Fern Keeper', birthday: '1995-01-01', registrationNickname: 'Fern Keeper'
+  });
+  const followUp = await window.fetch(apiURL('open'), { method: 'POST', headers, body: '{"email":"Fern Keeper"}' });
+  assert.equal((await followUp.json()).h5Url, openLink);
+  assert.equal(handoffOnly(), verifiedHandoff, 'A supplemental Open must not send a new presentation identity.');
   let completeDelayed;
   responder = value => value.operation === 'request' ? new Promise(resolve => { completeDelayed = resolve; }) : Promise.resolve(null);
   const delayed = window.fetch(apiURL('open'), { method: 'POST', headers, body: '{"email":"original@example.com","password":"secret"}' });
@@ -318,6 +335,17 @@ function attach(store, storage = accountStorage, presentation, failRoute = false
   assert.equal(autoFixture.store.current_user.token_total, 760);
   autoFixture.store.sign_out();
   assert.deepEqual(automatic.events, ['entered', 'logout']);
+  const nicknameStore = makeStore().store;
+  const nicknameSession = attach(nicknameStore, new Map());
+  assert.equal(await nicknameSession.session.enter({ registrationNickname: 'Fern Keeper' }), true);
+  const nicknameUser = nicknameStore.current_user.user_id;
+  assert.equal(nicknameStore.current_user.display_name, 'Fern Keeper');
+  assert.notEqual(nicknameUser, 'user_amy');
+  nicknameStore.sign_out();
+  const repeatedNickname = attach(nicknameStore, new Map());
+  assert.equal(await repeatedNickname.session.enter({ registrationNickname: 'Fern Keeper' }), true);
+  assert.equal(nicknameStore.current_user.user_id, nicknameUser);
+  assert.equal(nicknameStore.auth_account_list.length, 2);
   const autoFailure = attach(makeStore().store, new Map(), { email: 'amy@pet.com' }, true);
   await new Promise(resolve => setImmediate(resolve));
   assert.deepEqual(autoFailure.events, ['failed']);
@@ -601,5 +629,5 @@ function attach(store, storage = accountStorage, presentation, failRoute = false
   assert.equal(alternateFixture.store.current_user.token_total, alternateProject.anonymousInitialTokens);
   assert.equal(JSON.stringify(alternateFixture.store.auth_account_list[0]), alternateAmy);
   assert.equal(JSON.stringify(Object.fromEntries(alternateFixture.businessKeys.map(key => [key, alternateFixture.store[key]]))), alternateBusiness);
-  console.log('PASS: unchanged v2 registration module, startup Open/retry, shared H5 status actions, original JSON byte transport, request-bound identity handoff/account reset, SDK metadata-only logs, cancellation, original splash timer/router readiness/home render handoff, automatic A entry/failure/logout, unchanged Amy/business data, original Settings logout/deletion with delayed native handoff, retired-auth route guard and portable project display configuration. No live APIs used.');
+  console.log('PASS: Face5 module and runtime checksums, supplemental Open handoff isolation, nickname profile matching, startup Open/retry, shared H5 status actions, original JSON byte transport, request-bound identity handoff/account reset, SDK metadata-only logs, cancellation, original splash timer/router readiness/home render handoff, automatic A entry/failure/logout, unchanged Amy/business data, original Settings logout/deletion with delayed native handoff, retired-auth route guard and portable project display configuration. No live APIs used.');
 })().catch(error => { console.error(error.stack); process.exitCode = 1; });

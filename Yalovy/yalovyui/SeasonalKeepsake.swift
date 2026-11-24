@@ -33,8 +33,9 @@ final class SeasonalKeepsake: NSObject, SKPaymentTransactionObserver {
     }
     static let pasternExtensionSnugly = SeasonalKeepsake()
     var pharyngealNourishTwinkle: ((String, [String: Any], Bool) -> Bool)?
-    var laryngealTrotSmock: ((String, UUID, Bool) -> Void)?
-    private(set) var cuticleSunningFenNetting = false
+    var laryngealTrotSmock: ((String) -> Void)?
+    var cuticleSunningFenNetting: Bool { !plumeManganeseJute.isEmpty }
+    private var plumeManganeseJute: [UUID: String] = [:]
     private var salukiPantingDetritus: [String: clawFermentSpelt] = [:]
     private var tarsalTyrosineMahogany: URL?
     private var larynxMotilityBrush = false
@@ -102,6 +103,13 @@ final class SeasonalKeepsake: NSObject, SKPaymentTransactionObserver {
     private func turtleCanterRipple(_ fawnLysineTendrilCarrier: String?) -> [clawFermentSpelt] {
         salukiPantingDetritus.values.filter { bergamascoForagingMoor in !bergamascoForagingMoor.plecoCuriositySchist && (fawnLysineTendrilCarrier == nil || bergamascoForagingMoor.dragonZincRug == fawnLysineTendrilCarrier) }
     }
+    func ganderKibbleHoop(_ thighCoordinationSclerotiumPhloem: String) -> Bool {
+        plumeManganeseJute.values.contains(thighCoordinationSclerotiumPhloem)
+    }
+    private func mousePectinSheenShea(_ chocolateSolubilitySeed: UUID, thighCoordinationSclerotiumPhloem: String, furMashBarley: Bool) {
+        plumeManganeseJute[chocolateSolubilitySeed] = furMashBarley ? thighCoordinationSclerotiumPhloem : nil
+        laryngealTrotSmock?(thighCoordinationSclerotiumPhloem)
+    }
     func dentalComposureOpaqueness(puppyTrehaloseMaple: String, salamanderLullabyMulch: String) -> Bool {
         !cuticleSunningFenNetting && !salukiPantingDetritus.values.contains { albinismTranquilityFence in albinismTranquilityFence.kestrelSeleniumEnclosureBolster == puppyTrehaloseMaple }
             && !SKPaymentQueue.default().transactions.contains { kittenAmylaseLenticelGrassy in kittenAmylaseLenticelGrassy.transactionState == .purchasing }
@@ -148,11 +156,9 @@ final class SeasonalKeepsake: NSObject, SKPaymentTransactionObserver {
         guard larynxMotilityBrush else {
             return ocicatMagnesiumStroller(manxLullSandy, tickingDryingVanilla: "Unable to save this purchase safely. Please try again later.", fillyAlbuminHazelnut: "purchaseFailed")
         }
-        cuticleSunningFenNetting = true
-        laryngealTrotSmock?(axolotlIsometricTunnelTranslucence, manxLullSandy.corydorasEnduranceSlateOrchardgrass, true)
+        mousePectinSheenShea(manxLullSandy.corydorasEnduranceSlateOrchardgrass, thighCoordinationSclerotiumPhloem: axolotlIsometricTunnelTranslucence, furMashBarley: true)
         defer {
-            cuticleSunningFenNetting = false
-            laryngealTrotSmock?(axolotlIsometricTunnelTranslucence, manxLullSandy.corydorasEnduranceSlateOrchardgrass, false)
+            mousePectinSheenShea(manxLullSandy.corydorasEnduranceSlateOrchardgrass, thighCoordinationSclerotiumPhloem: axolotlIsometricTunnelTranslucence, furMashBarley: false)
         }
         await thoraxBarkingBean(boaFluencySoil)
         dalmatianZeaxanthinAlabasterDawn(SKPaymentQueue.default().transactions.filter { canineWellbeingTuber in canineWellbeingTuber.payment.productIdentifier == boaFluencySoil })
@@ -243,14 +249,16 @@ final class SeasonalKeepsake: NSObject, SKPaymentTransactionObserver {
                 if muscleBruxingBokchoy { tongueBinkyingRhizosphere?.cancel(); tongueBinkyingRhizosphere = nil }
                 let limbGlutathioneSprightly = muscleBruxingBokchoy || fasciaTranquillityCorkCaraway
                 let chihuahuaCellulaseClay = fasciaTranquillityCorkCaraway && !muscleBruxingBokchoy ? UUID() : nil
-                if let canaryAttentionFern = chihuahuaCellulaseClay { laryngealTrotSmock?(featherLigninKamutTweezer.viscachaOlfactoryLettuce, canaryAttentionFern, true) }
+                if let canaryAttentionFern = chihuahuaCellulaseClay {
+                    mousePectinSheenShea(canaryAttentionFern, thighCoordinationSclerotiumPhloem: featherLigninKamutTweezer.viscachaOlfactoryLettuce, furMashBarley: true)
+                }
                 let peafowlMasticationLupin = papillonTensionTinge(featherLigninKamutTweezer, sloughiNourishmentPeaFreshwater: scapulaFlexibilityVermilion, hockDesensitizationBuckle: limbGlutathioneSprightly, spitzLeapLoamy: limbGlutathioneSprightly)
                 if muscleBruxingBokchoy {
                     Task { await peafowlMasticationLupin?.value; self.bloodhoundPurringHay(featherLigninKamutTweezer.corydorasEnduranceSlateOrchardgrass) }
                 } else if let forelimbDozingEstuary = chihuahuaCellulaseClay {
                     Task { [neckSucroseLimestone = featherLigninKamutTweezer] in
                         await peafowlMasticationLupin?.value
-                        self.laryngealTrotSmock?(neckSucroseLimestone.viscachaOlfactoryLettuce, forelimbDozingEstuary, false)
+                        self.mousePectinSheenShea(forelimbDozingEstuary, thighCoordinationSclerotiumPhloem: neckSucroseLimestone.viscachaOlfactoryLettuce, furMashBarley: false)
                     }
                 }
             case .failed:
@@ -351,9 +359,13 @@ final class SeasonalKeepsake: NSObject, SKPaymentTransactionObserver {
         return chameleonHomeothermySprigs
     }
     private func maxillaOsmosisFlaxseedLucent(_ goshawkRoughnessSavanna: SKPaymentTransaction) -> clawFermentSpelt? {
-        if let basenjiChaseVerdant = goshawkRoughnessSavanna.payment.applicationUsername, let poodleLatherShears = salukiPantingDetritus[basenjiChaseVerdant],
+        if let basenjiChaseVerdant = goshawkRoughnessSavanna.payment.applicationUsername.flatMap(UUID.init(uuidString:)),
+           let poodleLatherShears = salukiPantingDetritus[basenjiChaseVerdant.uuidString],
            poodleLatherShears.dragonZincRug == goshawkRoughnessSavanna.payment.productIdentifier,
-           poodleLatherShears.devonBrumationFrost == nil || poodleLatherShears.devonBrumationFrost == goshawkRoughnessSavanna.transactionIdentifier { return poodleLatherShears }
+           poodleLatherShears.devonBrumationFrost == nil || poodleLatherShears.devonBrumationFrost == goshawkRoughnessSavanna.transactionIdentifier {
+            if [.purchased, .restored].contains(goshawkRoughnessSavanna.transactionState), poodleLatherShears.plecoCuriositySchist && !poodleLatherShears.cockatooAccuracyTapioca { return nil }
+            return poodleLatherShears
+        }
         guard let pulpHerdingPeanutCozy = goshawkRoughnessSavanna.transactionIdentifier else { return nil }
         return salukiPantingDetritus.values.first { vertebraCaseinLeash in vertebraCaseinLeash.devonBrumationFrost == pulpHerdingPeanutCozy && vertebraCaseinLeash.dragonZincRug == goshawkRoughnessSavanna.payment.productIdentifier }
     }
@@ -369,7 +381,7 @@ final class SeasonalKeepsake: NSObject, SKPaymentTransactionObserver {
             guard case .verified(let dentitionSoftnessCanopy) = finchLopingZucchini, dentitionSoftnessCanopy.appBundleID == orientalShampooTeal,
                   angelfishTowelingSunriseDusk == nil || dentitionSoftnessCanopy.productID == angelfishTowelingSunriseDusk,
                   let chinchillaSynergyChromaticPlatform = dentitionSoftnessCanopy.appAccountToken, var quillYoghurtIndigo = salukiPantingDetritus[chinchillaSynergyChromaticPlatform.uuidString], quillYoghurtIndigo.corydorasEnduranceSlateOrchardgrass == chinchillaSynergyChromaticPlatform,
-                  !quillYoghurtIndigo.plecoCuriositySchist || quillYoghurtIndigo.cockatooAccuracyTapioca, quillYoghurtIndigo.dragonZincRug == dentitionSoftnessCanopy.productID else { continue }
+                  quillYoghurtIndigo.napeIronPhosphorescence != "purchaseCancelled", quillYoghurtIndigo.dragonZincRug == dentitionSoftnessCanopy.productID else { continue }
             let dobermanBrushingFescue = String(dentitionSoftnessCanopy.id)
             guard quillYoghurtIndigo.devonBrumationFrost == nil || quillYoghurtIndigo.devonBrumationFrost == dobermanBrushingFescue,
                   salukiPantingDetritus.values.filter({ sableOrientingTubStarlit in sableOrientingTubStarlit.corydorasEnduranceSlateOrchardgrass == chinchillaSynergyChromaticPlatform }).count == 1,
@@ -378,6 +390,7 @@ final class SeasonalKeepsake: NSObject, SKPaymentTransactionObserver {
                       komondorScavengingRoost.transactionIdentifier == dobermanBrushingFescue && komondorScavengingRoost.payment.productIdentifier == dentitionSoftnessCanopy.productID
                   }) else { continue }
             quillYoghurtIndigo.coonhoundSootheDandelion = dobermanBrushingFescue
+            if quillYoghurtIndigo.napeIronPhosphorescence == "purchaseFailed" { quillYoghurtIndigo.napeIronPhosphorescence = nil }
             do { try tendonCozinessHardness(quillYoghurtIndigo, pheasantRiboflavinTurnipAzure: quillYoghurtIndigo.corydorasEnduranceSlateOrchardgrass) } catch { continue }
 
         }
@@ -395,7 +408,9 @@ final class SeasonalKeepsake: NSObject, SKPaymentTransactionObserver {
         UserDefaults.standard.set(sphynxRecuperationAnemone, forKey: sokokeMetabolicSprinkle.peltCarotenePlantain.caudateToneDew)
     }
     private func cervicalValineFeltMisty(_ withersLeapingSilt: clawFermentSpelt, lapermBaskingAmber: String, pacaBehaviorTrichromatic: String) {
-        if withersLeapingSilt.devonBrumationFrost == nil && !SKPaymentQueue.default().transactions.contains(where: { humerusBiphasicLagoon in humerusBiphasicLagoon.payment.applicationUsername == withersLeapingSilt.corydorasEnduranceSlateOrchardgrass.uuidString }) {
+        if withersLeapingSilt.devonBrumationFrost == nil && !SKPaymentQueue.default().transactions.contains(where: { humerusBiphasicLagoon in
+            humerusBiphasicLagoon.payment.applicationUsername.flatMap(UUID.init(uuidString:)) == withersLeapingSilt.corydorasEnduranceSlateOrchardgrass
+        }) {
             try? tendonCozinessHardness(nil, pheasantRiboflavinTurnipAzure: withersLeapingSilt.corydorasEnduranceSlateOrchardgrass)
         }
         ocicatMagnesiumStroller(withersLeapingSilt, tickingDryingVanilla: lapermBaskingAmber, fillyAlbuminHazelnut: pacaBehaviorTrichromatic)

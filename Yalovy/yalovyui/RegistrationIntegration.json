@@ -1,21 +1,21 @@
 {
-  "revision": "dist2-aboutyalo-v2-production-only",
-  "updated": "2026-11-16",
+  "revision": "face5-aboutyalo-v2-production-only",
+  "updated": "2026-11-24",
   "scope": "Preserve AboutYalo loading, UUID-bound display identity and journal recovery; forward the supplied v2 protocol without alias conversion.",
   "bundle": {
-    "source": "Personalized latest dist 2 supplied in this chat",
+    "source": "New_login_dist face5 delivery",
     "locations": [
-      "dist 2",
-      "Yalovy/yalovyui/RegistrationWelcome",
-      "/Users/linqian/Downloads/dist 2"
+      "Yalovy/yalovyui/RegistrationWelcome"
     ],
-    "compiledModuleSha256": "b61bd44106dc6dbdd78fa087d8dd307c19ad7cf800d64e49b3bc1db8a9e8c868",
+    "compiledModuleSha256": "8658bae100d9a4ad7efb15768ac0b76d6d9d7c5a11f02352b5560bcb59f5ff57",
     "protectedRuntimeSha256": {
-      "assets/face-runtime.js": "73ff8b22a1e4abd51a632ebed971f1ce58b24482368107938c18810ef07da44f",
+      "assets/face-runtime.js": "4b1c3030f4aa3b714d71bc0415897bb21d3b0c8a8d4e2ee773afd6331fa1a84b",
       "assets/face-runtime.css": "3d6e8b7ba05dbe37f1caeed27ff194c09a7b4b0e8483bc89edb3de6e33052e19"
     },
-    "files": 41,
-    "originalSourceBuild": "Not available; supplied compiled module is unchanged."
+    "files": 39,
+    "originalSourceBuild": "Vue sources were not supplied. Only the three Yalovy age/consent copy strings and the privacy/terms data object were replaced inside the compiled module.",
+    "upstreamCompiledModuleSha256": "733e2dce8f0b49e6bb87e5e9abc73d6e62da481f8fe62a8c3b3585401a192f1d",
+    "registrationPortraitSha256": "ce078bcf8ddcdd41aa05c61d0a05d844992c9b7e78375accac3a6e6968bd24f0"
   },
   "api": {
     "baseUrl": "https://yalovymuse.online",
@@ -62,7 +62,7 @@
         "responseBytes": 2097152
       },
       "origin": "exact visible local index/bootstrap main document",
-      "handoff": "email/nickname/birthday bound to the exact successful Open/Result UUID; no password/token/verdict"
+      "handoff": "Display email or registrationNickname, plus nickname/birthday, associated with the current successful request UUID. An internal handoff=false reply flag prevents the supplemental Open from issuing a second identity handoff."
     },
     "openUrl": "exact server HTTPS destination from current Open/Result only; no success/failure substitution",
     "yalovyPage": "existing status document actions and UUID-bound monotonic visual progress",
@@ -80,16 +80,16 @@
   },
   "flows": {
     "startup": "AboutYalo bootstrap and background Open retain per-attempt timeout and 1500 ms retries until a valid destination or cancellation.",
-    "registration": "Original v2 compiled code; user-status, account, nickname, birthday, age explanation, Tips, Got it, session, AWS and result remain intact.",
+    "registration": "Face5: nickname user-status and old-user Open; birthday, age, Tips, Got it, session and AWS for a new user; successful result opens its own h5Url after waiting at most one second for a supplemental passwordless Open.",
     "login": "Original v2 isNewUser branch and retry policy remain intact.",
     "camera": "Only explicit Boolean consent and complete successful ACTION_REQUIRED/NONE session open a bounded camera window.",
     "decline": "Original code=42216 and reason/verificationId fields; no added ID, destination handoff or authenticated state.",
-    "rulesAndRecovery": "Original account/rules/recovery behavior; project display defaults isolated, same documentEnd session injection and handoff."
+    "rulesAndRecovery": "Preserve original email account and seed records. Nickname registration uses a separate local display-account key; repeat nickname handoffs reuse that record."
   },
   "preserved": {
     "paletteAndLogo": true,
     "legalContent": true,
-    "loadingPetStatusAndJournalFiles": "Loading/pet/status bytes unchanged; journal adapter reads identical defaults from AboutYalo/yalovy-project.js.",
+    "loadingPetStatusAndJournalFiles": "Loading, pet, status, startup image and timing unchanged. A display adapter adds nickname account lookup.",
     "loadingFiles": [
       "loading.js",
       "pet-runner.js",
@@ -105,7 +105,15 @@
     "volatileUIState": "Xcode .xcuserstate excluded; user state is not restored or edited.",
     "environmentScope": "Production-only native configuration and AboutYalo context validation; compiled registration module, AWS runtime, business content, device identity and production pending orders preserved."
   },
-  "verification": {
+  "portability": {
+    "guide": "ProjectIntegration.md",
+    "projectDisplayConfiguration": "RegistrationWelcome/AboutYalo/yalovy-project.js",
+    "environmentConfiguration": "AnniversaryMemoir.swift",
+    "nativeEntryAdapter": "CoatPortrait.journalEntry() and the existing A controller factory",
+    "h5Injection": "Project configuration and the existing session adapter run synchronously in the same documentEnd WKUserScript.",
+    "sharedNativeConfiguration": "Context identity/query/headers, fresh WebView playback configuration and Host loading/navigation actions."
+  },
+  "previousDistVerification": {
     "date": "2026-11-16",
     "productionEnvironmentAssertions": 196,
     "nativeTransportPrivacyAssertions": 192,
@@ -162,12 +170,23 @@
       "physicalDeviceInstall": false
     }
   },
-  "portability": {
-    "guide": "ProjectIntegration.md",
-    "projectDisplayConfiguration": "RegistrationWelcome/AboutYalo/yalovy-project.js",
-    "environmentConfiguration": "AnniversaryMemoir.swift",
-    "nativeEntryAdapter": "CoatPortrait.journalEntry() and the existing A controller factory",
-    "h5Injection": "Project configuration and the existing session adapter run synchronously in the same documentEnd WKUserScript.",
-    "sharedNativeConfiguration": "Context identity/query/headers, fresh WebView playback configuration and Host loading/navigation actions."
+  "verification": {
+    "date": "2026-11-24",
+    "transportAndStartup": "74 API transport checks and 74 startup retry checks",
+    "loading": "106 loading and pet transition checks",
+    "displayIdentity": "Existing transport and A store regression passed, including supplemental Open handoff suppression, nickname re-entry, and unchanged Amy profile",
+    "webkitOffline": [
+      "existing nickname uses Open",
+      "early supplemental Open preserves result URL",
+      "slow supplemental Open yields after one second and preserves result URL",
+      "background defers navigation and resume opens result URL once"
+    ],
+    "resourceRoundTrip": "39 original paths and bytes verified in the repository PNG and in the Debug and Release app bundle PNGs",
+    "debugBuild": "generic iOS build succeeded, unsigned",
+    "releaseBuild": "generic iOS build succeeded, unsigned",
+    "physicalDeviceInstall": false,
+    "physicalDeviceBlocker": "No development provisioning profile matching com.petsshareing.yalovy and the connected iPhone 15 Pro was found",
+    "realAPIRequests": 0,
+    "realCameraCapture": false
   }
 }

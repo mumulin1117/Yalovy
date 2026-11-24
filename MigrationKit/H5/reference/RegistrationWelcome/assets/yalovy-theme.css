@@ -1,0 +1,151 @@
+/* Yalovy palette and project branding. Original v2 layout and liveness behavior are preserved. */
+:root {
+  --yalovy-background:  #141414;
+  --yalovy-surface:  #26282b;
+  --yalovy-surface-elevated:  #33363a;
+  --yalovy-border:  #3d4044;
+  --yalovy-primary:  #c6f53c;
+  --yalovy-primary-pressed:  #b0e02a;
+  --yalovy-on-primary:  #151515;
+  --yalovy-text:  #ffffff;
+  --yalovy-text-secondary:  #9aa694;
+  --yalovy-error:  #ff8b70;
+  --color-bg:  var(--yalovy-background);
+  --color-nav-button:  var(--yalovy-surface);
+  --color-text:  var(--yalovy-text);
+  --color-muted:  var(--yalovy-text-secondary);
+  --color-surface:  var(--yalovy-surface);
+  --color-border:  var(--yalovy-border);
+  --color-accent:  var(--yalovy-primary);
+  --color-action-bg:  var(--yalovy-primary);
+  --color-on-accent:  var(--yalovy-on-primary);
+  --color-accent-soft:  #263320;
+  --color-error:  var(--yalovy-error);
+  --color-scrim:  rgba(0, 0, 0, 0.72);
+  --color-scene-shade:  linear-gradient(90deg, rgba(0, 0, 0, 0.14), transparent);
+  --color-notice-surface:  var(--yalovy-surface);
+  --color-notice-detail:  #b3bcae;
+  --color-notice-shadow:  rgba(0, 0, 0, 0.36);
+  --color-login-notice-surface:  #1a1b1d;
+  --color-login-notice-border:  var(--yalovy-border);
+  --color-login-notice-muted:  #aab4a4;
+  --color-login-notice-action:  var(--yalovy-primary);
+  --color-face-surface:  var(--yalovy-surface);
+  --color-face-border:  var(--yalovy-border);
+  --color-face-muted:  #aab4a4;
+  --color-face-paper:  #1a1b1d;
+  --color-face-ink:  #f7f8f3;
+  --color-face-placeholder:  var(--yalovy-surface-elevated);
+  --color-face-secondary:  #aab4a4;
+  --color-face-alert:  #f2c94c;
+  --color-face-overlay:  rgba(0, 0, 0, 0.62);
+  --van-success-color:  #7fd08a;
+  --van-danger-color:  var(--yalovy-error);
+  --van-warning-color:  #f2c94c;
+}
+
+.app-button.app-button:not(:disabled):not(.app-button--secondary):active {
+  background: var(--yalovy-primary-pressed);
+}
+
+.app-button.app-button:disabled {
+  border-color: transparent;
+  background: #3a3d40;
+  color: #a3aba0;
+}
+
+.app-button.app-button--secondary {
+  border-color: var(--yalovy-border);
+  background: var(--yalovy-surface);
+  color: var(--yalovy-text);
+}
+
+.auth-field:not(.auth-field--invalid) .auth-field__surface:focus-within {
+  border-color: var(--yalovy-primary);
+}
+
+.auth-field .auth-field__input::placeholder {
+  color: #a2ad9b;
+}
+
+.auth-field .auth-field__input {
+  caret-color: var(--yalovy-primary);
+}
+
+.app-page .legal-links button {
+  color: var(--yalovy-primary);
+  text-decoration-color: rgba(198,245,60,0.4);
+}
+
+.legal-document .legal-list {
+  color: var(--color-muted);
+}
+
+.legal-document .legal-list li::marker {
+  color: var(--yalovy-primary);
+}
+
+.member-label {
+  color: var(--yalovy-text-secondary);
+}
+
+/* Tint the supplied envelope to the Yalovy primary color (#c6f53c).
+ * Keep the original image, alpha, dimensions and dialog behavior.
+ */
+.login-notice--existing-user .login-notice__icon {
+  filter: brightness(0) saturate(100%) invert(83.724%) sepia(89.68%)
+    saturate(419.922%) hue-rotate(17.17379deg) brightness(103.168%)
+    contrast(92.157%);
+}
+
+/* The face icon keeps its translucent background and opaque facial details. */
+.login-notice:not(.login-notice--existing-user) .login-notice__icon {
+  filter: brightness(0) saturate(100%) invert(83.724%) sepia(89.68%)
+    saturate(419.922%) hue-rotate(17.17379deg) brightness(103.168%)
+    contrast(92.157%);
+}
+
+.photo-picker .photo-target {
+  border-color: #687361;
+}
+
+.photo-picker .photo-target.has-photo {
+  border-color: var(--yalovy-primary);
+}
+
+.app-page.face-capture {
+  color-scheme: dark;
+}
+
+.face-tips .app-button.face-tips__confirm {
+  background: var(--yalovy-primary);
+  color: var(--yalovy-on-primary);
+}
+
+.face-tips .face-tips__list svg {
+  color: var(--yalovy-primary);
+}
+
+.face-runtime .liveness-detector .amplify-button.amplify-button--primary {
+  background: var(--yalovy-primary);
+  color: var(--yalovy-on-primary);
+}
+
+.face-runtime .liveness-detector .amplify-button.amplify-button--primary:hover {
+  background: var(--yalovy-primary-pressed);
+}
+
+.face-runtime .liveness-detector .amplify-button.amplify-button--primary:disabled {
+  background: #3a3d40;
+  color: #a3aba0;
+}
+
+.face-runtime .amplify-liveness-toast--primary .amplify-liveness-toast__message,.face-runtime .amplify-liveness-toast--error .amplify-liveness-toast__message {
+  color: var(--yalovy-on-primary);
+}
+
+.face-runtime .amplify-liveness-start-screen-camera-select .amplify-select {
+  color-scheme: dark;
+  background: var(--yalovy-surface);
+  color: var(--yalovy-text);
+}

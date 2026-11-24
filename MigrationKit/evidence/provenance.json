@@ -1,0 +1,43 @@
+{
+  "referenceProject": "Yalovy",
+  "referenceVersion": "1.2",
+  "sourceCommit": "fcad527efa6cb143c48376a1d42a0d443435edf3",
+  "created": "2026-11-16",
+  "protectedAppFilesCompared": 221,
+  "unchangedDuringPreparation": 219,
+  "appFilesModifiedByKitWork": 0,
+  "externalCommitPreserved": {
+    "from": "dbd89281b24ded82ce8e1d55bd3836277e167977",
+    "to": "fcad527efa6cb143c48376a1d42a0d443435edf3",
+    "paths": [
+      "Yalovy/yalovyui/PetAlmanac.swift",
+      "Yalovy.xcodeproj/project.pbxproj"
+    ],
+    "meaning": "build2 increments build number and removes the fixed device-ID early return"
+  },
+  "sourceSha256": {
+    "Yalovy/yalovyui/SunshineOuting.swift": "d949bae1e16d16730d550ab4afb5fa3ab3c802f86af2d94a419880712199108b",
+    "Yalovy/yalovyui/PuppyPlayfulness.swift": "5829ba38cf1f2f473fed2750319a5edbb88b8bdd32d8084f72d7168251585420",
+    "Yalovy/yalovyui/YalovyplumeIodineQuinoa.swift": "950bb692477a3cb4a690d9b326a7eecbfb54374b895e4ab34848f8909693053f",
+    "Yalovy/yalovyui/WellnessPlanner.swift": "ee2b6c972c1623a0505f92003f34fe1507b255edf3b18a8e4e870c45c34b599f",
+    "Yalovy/yalovyui/PetAlmanac.swift": "864d3ade82711dae8ce30a005c19a34d39110e4da0929bc9222a80de3a9d4d23",
+    "Yalovy/yalovyui/MonthlyPlanner.swift": "8dccd894a5de24669c69d808d795832768c23cc11cd62ce5a33682b9696f5662",
+    "Yalovy/yalovyui/YalovymerlinAssimilationController.swift": "5161073ec055560d0daaa85ea442910ced39c9cf34a375625239593e07d098e1",
+    "Yalovy/yalovyui/YalovydoveReflexPeaty.swift": "a7fe7f3fb844c1dbd9d5e28be22769c64f0b1fb4e412074f87e3105e0c6baac1",
+    "Yalovy/yalovyui/YalovysiameseLigninController.swift": "9520023a95338f79cbc00995b3962727be051e313fa01765fa617e553f9c86e3",
+    "Yalovy/yalovyui/SeasonalKeepsake.swift": "bd7d8512477346400ab10e16e990e41a34fbec170a338e0e1620722bc1779bde",
+    "Yalovy/yalovyui/CoatPortrait.swift": "8b286d3bd635bfb87ae9d813503bab83308982e5fee61d971065c00c4523612f",
+    "Yalovy/yalovyui/BirthdayKeepsake.swift": "3bb8133c8fc0351b9326b853cfb1ff00c47cc2a9dca9519039a8ff9dda882e01",
+    "Yalovy/yalovyui/YalovymerlinAssimilationSuberin.swift": "c32cd52943958e96ce3bb36f89de3ab193ddf921c47beb4eed5c81a1d2d3b865",
+    "Yalovy/yalovyui/GardenForaging.swift": "f28bef7f91d110c943ab3ab73059e478b89f6cab41e904059e9c8ac5d8983103",
+    "Yalovy/yalovyui/AnniversaryMemoir.swift": "8a738409424668ba667290f2e0b2e66b524e77a830ca88f936f33449d97cc1c0",
+    "Yalovy/YearlyGrowthMosaic.swift": "20d9dbb1e970d8ab7fc713600dd4a9fdb9804050240fb134fc9f8bc3043373cc"
+  },
+  "referenceChanges": [
+    "440 literal decoder calls converted to equal plain Swift string literals using SwiftSyntax",
+    "Device-ID reference synchronized with the existing final build2 commit",
+    "AppDelegate extension moved to an uncompiled integration fragment",
+    "Original A root excluded; target app provides signed-in root and A-session adapter"
+  ],
+  "targetAppIntegrationNotPerformed": true
+}

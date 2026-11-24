@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#151715">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="description" content="A little kindness goes a long way. The community rules for Yalovy's pet-loving corner.">
+  <title>Community Rules · Yalovy</title>
+  <style>
+    :root {
+      --ink: #151715; --paper: #f8f3e7; --lime: #c6f53c; --sage: #b7d9b7;
+      --muted: #a6afa0; --line: #30362d;
+      font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--paper); background: var(--ink); -webkit-text-size-adjust: 100%;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; background: var(--ink); }
+    body { overflow: hidden; overscroll-behavior: none; }
+    button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
+    button:disabled { cursor: wait; }
+    [hidden] { display: none !important; }
+    svg { display: block; }
+    .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .shell {
+      width: 100%; max-width: 1240px; margin: 0 auto;
+      height: 100vh; height: 100svh; height: 100dvh;
+      display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+      padding: max(22px, env(safe-area-inset-top, 0px), var(--host-safe-area-top, 0px))
+        max(24px, env(safe-area-inset-right, 0px))
+        max(18px, env(safe-area-inset-bottom, 0px), var(--host-safe-area-bottom, 0px))
+        max(24px, env(safe-area-inset-left, 0px));
+    }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 38px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; }
+    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; background: #252d1c; border-radius: 12px; color: var(--lime); transform: rotate(-7deg); }
+    .brand-mark svg { width: 24px; height: 24px; transform: rotate(7deg); }
+    .brand-name { font-size: 24px; font-weight: 800; letter-spacing: -.9px; }
+    .corner { display: flex; align-items: center; gap: 7px; color: #9da893; font-size: 9px; font-weight: 650; letter-spacing: 1.7px; }
+    .corner svg { width: 13px; height: 13px; color: var(--sage); }
+    .scroll-region { min-width: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #4b5541 transparent; }
+    .scroll-region::-webkit-scrollbar { width: 3px; }
+    .scroll-region::-webkit-scrollbar-thumb { background: #4b5541; border-radius: 8px; }
+    .rules-layout { padding: 26px 0 14px; }
+    .intro { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 90px; gap: 4px; align-items: center; }
+    .eyebrow { margin: 0 0 11px; color: var(--lime); font-size: 9px; line-height: 1.4; letter-spacing: 2px; font-weight: 750; }
+    h1 { margin: 0; font-size: clamp(34px, 9.7vw, 42px); line-height: 1.06; font-weight: 800; letter-spacing: -1.9px; }
+    h1 span { display: block; }
+    h1 em { font-style: normal; color: var(--lime); }
+    .intro-description { margin: 13px 0 0; max-width: 290px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .kindness-seal { position: relative; width: 98px; height: 128px; justify-self: end; margin: 8px -2px 0 0; transform: rotate(8deg); }
+    .kindness-seal .seal-art { width: 100%; height: 100%; }
+    .seal-caption { display: none; }
+    .rule-list { list-style: none; margin: 23px 0 0; padding: 0; counter-reset: rule; }
+    .rule { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 13px; padding: 15px 0; border-top: 1px solid var(--line); counter-increment: rule; }
+    .rule-icon { width: 40px; height: 40px; border: 1px solid #36422d; border-radius: 14px; background: #222a1d; color: var(--lime); display: grid; place-items: center; }
+    .rule-icon svg { width: 22px; height: 22px; }
+    .rule:nth-child(2) .rule-icon { color: #d5c3ea; background: #29232e; border-color: #403347; }
+    .rule:nth-child(3) .rule-icon { color: #b7d9b7; background: #202b23; border-color: #34483a; }
+    .rule:nth-child(4) .rule-icon { color: #edc08b; background: #30271e; border-color: #4b3927; }
+    .rule:nth-child(5) .rule-icon { color: #a9cde2; background: #202a30; border-color: #32434e; }
+    .rule-title { display: flex; align-items: baseline; gap: 10px; justify-content: space-between; }
+    .rule h2 { margin: 0; font-size: 14.5px; font-weight: 750; line-height: 1.3; letter-spacing: -.15px; }
+    .rule-title::after { content: "0" counter(rule); color: #707b66; font-size: 9px; font-weight: 650; letter-spacing: 1px; flex-shrink: 0; }
+    .rule p { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .care-note { margin: 4px 0 2px; padding: 13px 15px; display: flex; align-items: flex-start; gap: 10px; background: #20261b; border-radius: 13px; border: 1px solid #323d25; }
+    .care-note svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--lime); margin-top: 1px; }
+    .care-note p { margin: 0; font-size: 11px; line-height: 1.5; color: #b0bda3; }
+    .care-note strong { color: #d1ddc7; font-weight: 650; }
+    .footer { padding-top: 13px; border-top: 1px solid var(--line); position: relative; z-index: 2; background: var(--ink); }
+    .footer-copy { margin: 0 0 12px; display: flex; align-items: center; justify-content: center; gap: 7px; color: #9ca68f; font-size: 10px; line-height: 1.45; }
+    .footer-copy svg { width: 11px; height: 11px; color: var(--sage); }
+    .primary { width: 100%; height: 54px; border: 0; border-radius: 17px; padding: 0 19px; background: var(--lime); color: #202c10; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; position: relative; transition: background .2s, transform .2s, opacity .2s; }
+    .primary svg { width: 22px; height: 22px; position: absolute; right: 19px; transition: transform .2s; }
+    .primary:hover { background: #d4ff5d; }
+    .primary:hover svg { transform: translateX(3px); }
+    .primary:active { transform: scale(.985); }
+    .primary:disabled { opacity: .75; }
+    .footer-caption { margin: 10px 0 0; color: #738068; font-size: 8px; text-align: center; letter-spacing: 1.65px; font-weight: 650; }
+    .success { min-height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 30px 0; }
+    .success-art { width: 180px; height: 180px; position: relative; margin: 0 0 25px; }
+    .success-art::before { content: ""; position: absolute; inset: 5px; border: 1px dashed #56683a; border-radius: 50%; transform: rotate(-12deg); }
+    .success-art .roundel { position: absolute; inset: 22px; border-radius: 42px; background: var(--sage); display: grid; place-items: center; color: #264c30; transform: rotate(-9deg); box-shadow: 10px 13px 0 #263120; }
+    .roundel svg { width: 75px; height: 75px; transform: rotate(9deg); }
+    .success-tick { position: absolute; display: grid; place-items: center; bottom: 15px; right: 5px; width: 51px; height: 51px; border-radius: 50%; background: var(--lime); border: 5px solid var(--ink); color: #304311; transform: rotate(8deg); }
+    .success-tick svg { width: 25px; height: 25px; }
+    .success h1 { font-size: 36px; letter-spacing: -1.6px; }
+    .success p { max-width: 285px; color: var(--muted); font-size: 14px; line-height: 1.65; margin: 16px 0 0; }
+    .status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .error-message { font-size: 12px; line-height: 1.4; color: #edc08b; margin: 0 0 10px; text-align: center; }
+    .rules-layout { animation: arrive .55s ease both; }
+    .success:not([hidden]) { animation: arrive .4s ease both; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @media (min-width: 600px) and (max-width: 899px) {
+      .shell { max-width: 640px; padding-left: 36px; padding-right: 36px; }
+      .rules-layout { padding-top: 36px; }
+      .intro { grid-template-columns: minmax(0, 1fr) 140px; }
+      h1 { font-size: 48px; }
+      .intro-description { font-size: 15px; max-width: 340px; }
+      .kindness-seal { width: 130px; height: 165px; }
+      .rule { padding: 19px 0; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; }
+      .rule-icon { width: 44px; height: 44px; }
+      .rule h2 { font-size: 16px; }
+      .rule p { font-size: 13px; }
+    }
+    @media (min-width: 900px) {
+      .shell { padding: max(34px, env(safe-area-inset-top, 0px), var(--host-safe-area-top, 0px)) 48px max(27px, env(safe-area-inset-bottom, 0px), var(--host-safe-area-bottom, 0px)); }
+      .brand-name { font-size: 27px; }
+      .corner { font-size: 10px; }
+      .rules-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: clamp(40px, 6vw, 100px); padding: 40px 0 24px; align-items: start; }
+      .intro { display: block; padding-top: 20px; }
+      .eyebrow { font-size: 10px; letter-spacing: 2.6px; margin-bottom: 17px; }
+      h1 { font-size: clamp(48px, 5.2vw, 68px); letter-spacing: -3.2px; line-height: 1.02; }
+      .intro-description { font-size: 15px; line-height: 1.65; max-width: 290px; margin-top: 21px; }
+      .kindness-seal { width: 145px; height: 184px; margin: 24px 0 0 14px; }
+      .seal-caption { display: block; position: absolute; left: 165px; top: 83px; width: 130px; transform: rotate(-8deg); font: italic 16px/1.4 Georgia, serif; color: #9faf8f; }
+      .rule-list { margin: 0; }
+      .rule { padding: 18px 0; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; }
+      .rule-icon { width: 44px; height: 44px; }
+      .rule h2 { font-size: 16px; }
+      .rule p { font-size: 13px; line-height: 1.6; }
+      .care-note { grid-column: 2; margin-top: 7px; }
+      .care-note p { font-size: 11.5px; }
+      .footer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: clamp(40px, 6vw, 100px); padding-top: 19px; align-items: center; }
+      .footer-copy { justify-content: flex-start; margin: 0; font-size: 12px; }
+      .primary { height: 57px; }
+      .footer-caption { grid-column: 2; margin-top: 12px; }
+      .error-message { grid-column: 1 / -1; }
+      .success { max-width: 600px; margin: 0 auto; }
+      .success h1 { font-size: 49px; }
+      .success p { max-width: 360px; font-size: 16px; }
+    }
+    @media (max-width: 359px) {
+      .shell { padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+      .corner { font-size: 8px; letter-spacing: .8px; gap: 4px; }
+      .intro { grid-template-columns: minmax(0, 1fr) 73px; }
+      h1 { font-size: 33px; letter-spacing: -1.7px; }
+      .kindness-seal { width: 80px; height: 105px; }
+      .rule { gap: 10px; }
+      .rule h2 { font-size: 13px; }
+      .rule p { font-size: 12px; }
+      .footer-caption { font-size: 7px; letter-spacing: 1.3px; }
+    }
+    @media (max-height: 699px) {
+      .shell { padding-top: max(15px, env(safe-area-inset-top, 0px), var(--host-safe-area-top, 0px)); padding-bottom: max(12px, env(safe-area-inset-bottom, 0px), var(--host-safe-area-bottom, 0px)); }
+      .rules-layout { padding-top: 21px; }
+      .footer { padding-top: 10px; }
+      .footer-copy { margin-bottom: 8px; }
+      .primary { height: 49px; }
+      .footer-caption { margin-top: 8px; }
+      .success { padding: 24px 0; }
+      .success-art { width: 135px; height: 135px; margin-bottom: 20px; }
+      .success-art .roundel { inset: 18px; border-radius: 30px; }
+      .roundel svg { width: 55px; height: 55px; }
+      .success-tick { width: 42px; height: 42px; right: 0; bottom: 6px; }
+    }
+    @media (orientation: landscape) and (max-height: 500px) {
+      .shell { padding-top: max(13px, env(safe-area-inset-top, 0px), var(--host-safe-area-top, 0px)); padding-bottom: max(10px, env(safe-area-inset-bottom, 0px), var(--host-safe-area-bottom, 0px)); }
+      .rules-layout { display: grid; grid-template-columns: .85fr 1.25fr; gap: 25px; padding-top: 20px; align-items: start; }
+      .intro { display: block; }
+      h1 { font-size: 34px; letter-spacing: -1.6px; }
+      .intro-description { font-size: 12px; }
+      .kindness-seal { width: 85px; height: 110px; margin: 8px 0 0 8px; }
+      .rule-list { margin: 0; }
+      .care-note { grid-column: 2; }
+      .footer { display: grid; grid-template-columns: .85fr 1.25fr; gap: 0 25px; }
+      .footer-copy { justify-content: flex-start; margin: 0; font-size: 10px; }
+      .footer-caption { display: none; }
+      .primary { height: 45px; }
+      .success { flex-direction: row; gap: 28px; text-align: left; padding: 18px; }
+      .success-art { width: 125px; height: 125px; flex-shrink: 0; margin: 0; }
+      .success h1 { font-size: 32px; }
+      .success p { font-size: 12px; margin-top: 10px; }
+      .success .eyebrow { font-size: 8px; margin-bottom: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+
+  <style id="yalovy-interaction-style">
+    html, body { touch-action: pan-y; }
+    *, *::before, *::after {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-drag: none;
+    }
+  </style>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="paw" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="5" cy="9" rx="2.25" ry="2.8" transform="rotate(-25 5 9)"/><ellipse cx="9.2" cy="5.5" rx="2.25" ry="2.8" transform="rotate(-8 9.2 5.5)"/><ellipse cx="14.8" cy="5.5" rx="2.25" ry="2.8" transform="rotate(8 14.8 5.5)"/><ellipse cx="19" cy="9" rx="2.25" ry="2.8" transform="rotate(25 19 9)"/><path d="M12 10.8c-2.3 0-3 2-4.6 3.5-1 1-2 2-2 3.6 0 1.9 1.7 3.2 3.4 3.2 1.3 0 2.1-.7 3.2-.7s1.9.7 3.2.7c1.7 0 3.4-1.3 3.4-3.2 0-1.6-1-2.6-2-3.6-1.6-1.5-2.3-3.5-4.6-3.5Z"/></g></symbol>
+      <symbol id="heart" viewBox="0 0 24 24"><path d="M20.8 4.8a5.6 5.6 0 0 0-7.9 0l-.9.9-.9-.9a5.6 5.6 0 0 0-7.9 7.9L12 21l8.8-8.3a5.6 5.6 0 0 0 0-7.9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3.5v6.2c0 4.2-3.5 7.8-8 10.3-4.5-2.5-8-6.1-8-10.3V5.5L12 2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.5 11.9 2.3 2.3 4.8-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4m0 0c5-5 9 5 14 0v10c-5 5-9-5-14 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+  <div class="shell" id="shell">
+    <header class="topbar">
+      <div class="brand" aria-label="Yalovy"><span class="brand-mark"><svg aria-hidden="true"><use href="#paw"/></svg></span><span class="brand-name">Yalovy</span></div>
+      <span class="corner"><svg aria-hidden="true"><use href="#shield"/></svg>OUR LITTLE CORNER</span>
+    </header>
+    <main class="scroll-region" id="scroll-region" tabindex="0" aria-label="Community rules">
+      <div class="rules-layout" id="rules-view">
+        <section class="intro" aria-labelledby="rules-title">
+          <div class="intro-copy">
+            <p class="eyebrow">COMMUNITY RULES</p>
+            <h1 id="rules-title"><span>Good paws.</span><span><em>Kind hearts.</em></span></h1>
+            <p class="intro-description">A happy place for little pet stories.<br>A few ways we keep it that way.</p>
+          </div>
+          <div class="kindness-seal" aria-hidden="true">
+            <svg class="seal-art" viewBox="0 0 120 156" fill="none">
+              <path d="M17 16c24 4 49 3 76-4l7 66c2 22-11 44-35 62-27-13-44-32-46-54l-2-70Z" fill="#b7d9b7"/>
+              <path d="M26 27c20 3 41 2 60-3l6 53c1 20-9 38-28 52-22-12-35-27-37-46l-1-56Z" stroke="#47764e" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <g color="#315e3b"><use href="#paw" x="39" y="46" width="42" height="42"/></g>
+              <path d="m50 103 7 6 12-13" stroke="#315e3b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M102 22c-1-7 1-11 5-15-1 6 1 11 7 14-6-1-10 1-12 7v-6ZM7 105c-1-5 0-9 3-12 0 5 2 8 6 10-5 0-7 2-8 6l-1-4Z" fill="#c6f53c"/>
+            </svg>
+            <span class="seal-caption">a little kindness<br>goes a long way</span>
+          </div>
+        </section>
+        <ol class="rule-list" aria-label="Five community rules">
+          <li class="rule"><span class="rule-icon"><svg aria-hidden="true"><use href="#paw"/></svg></span><div><div class="rule-title"><h2>Let pets be the stars</h2></div><p>Share their daily adventures, tiny habits and growing-up moments. Keep it pet-focused.</p></div></li>
+          <li class="rule"><span class="rule-icon"><svg aria-hidden="true"><use href="#heart"/></svg></span><div><div class="rule-title"><h2>Be kind to every human, too</h2></div><p>Celebrate each other's stories. Bullying, hate, threats and harassment have no place here.</p></div></li>
+          <li class="rule"><span class="rule-icon"><svg aria-hidden="true"><use href="#shield"/></svg></span><div><div class="rule-title"><h2>Their wellbeing comes first</h2></div><p>Never share animal cruelty, exploitation or dangerous challenges. A good moment is a safe one.</p></div></li>
+          <li class="rule"><span class="rule-icon"><svg aria-hidden="true"><use href="#lock"/></svg></span><div><div class="rule-title"><h2>Respect privacy &amp; original work</h2></div><p>Share content you own or have permission to use. Keep everyone's personal information private.</p></div></li>
+          <li class="rule"><span class="rule-icon"><svg aria-hidden="true"><use href="#flag"/></svg></span><div><div class="rule-title"><h2>Help keep our corner safe</h2></div><p>No spam, scams or sexual content. Report harmful posts and block unwanted interactions.</p></div></li>
+        </ol>
+        <aside class="care-note"><svg aria-hidden="true"><use href="#shield"/></svg><p><strong>Your comfort matters.</strong> Reporting and blocking tools are there whenever you need them.</p></aside>
+      </div>
+      <section class="success" id="success-view" aria-labelledby="success-title" hidden>
+        <div class="success-art" aria-hidden="true"><div class="roundel"><svg><use href="#paw"/></svg></div><span class="success-tick"><svg><use href="#check"/></svg></span></div>
+        <div><p class="eyebrow">A LITTLE KINDNESS. A LOT OF LOVE.</p><h1 id="success-title" tabindex="-1"><span>Good things grow</span><span>with <em>kindness.</em></span></h1><p>Thanks for helping keep Yalovy a caring place for pets and the people who love them.</p></div>
+      </section>
+    </main>
+    <footer class="footer">
+      <p class="error-message" id="error-message" role="alert" hidden>That didn't go through. Please try again.</p>
+      <p class="footer-copy"><svg aria-hidden="true"><use href="#heart"/></svg>Kind to pets. Kind to each other.</p>
+      <button class="primary" id="acknowledge-button" type="button"><span>I know</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button class="primary" id="back-button" type="button" hidden><span>Back to rules</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <p class="footer-caption">LITTLE STORIES. A SHARED RESPONSIBILITY.</p>
+    </footer>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </div>
+  <script>
+    (() => {
+      'use strict';
+      const rules = document.getElementById('rules-view');
+      const success = document.getElementById('success-view');
+      const acknowledgeButton = document.getElementById('acknowledge-button');
+      const backButton = document.getElementById('back-button');
+      const scrollRegion = document.getElementById('scroll-region');
+      const status = document.getElementById('status');
+      const error = document.getElementById('error-message');
+      let busy = false;
+      function reset() {
+        rules.hidden = false;
+        success.hidden = true;
+        acknowledgeButton.hidden = false;
+        backButton.hidden = true;
+        error.hidden = true;
+        status.textContent = '';
+        scrollRegion.scrollTop = 0;
+        acknowledgeButton.focus({ preventScroll: true });
+      }
+      function showConfirmation() {
+        rules.hidden = true;
+        success.hidden = false;
+        acknowledgeButton.hidden = true;
+        backButton.hidden = false;
+        scrollRegion.scrollTop = 0;
+        status.textContent = 'Thank you for helping keep our community kind.';
+        document.getElementById('success-title').focus({ preventScroll: true });
+      }
+      async function acknowledge() {
+        if (busy || !success.hidden) return 'ignored';
+        busy = true;
+        acknowledgeButton.disabled = true;
+        error.hidden = true;
+        const detail = { action: 'acknowledge', source: 'yalovy-community-rules', version: 1 };
+        try {
+          const event = new CustomEvent('yalovy:rules:continue', { detail, cancelable: true });
+          if (!window.dispatchEvent(event)) return 'event';
+          const config = window.YalovyCommunityRulesConfig || {};
+          if (typeof config.onContinue === 'function') {
+            await config.onContinue(detail);
+            return 'callback';
+          }
+          const bridge = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.yalovyCommunityRules;
+          if (bridge && typeof bridge.postMessage === 'function') {
+            bridge.postMessage(detail);
+            return 'native';
+          }
+          if (config.nextUrl) {
+            const destination = new URL(config.nextUrl, window.location.href);
+            const allowed = ['https:', 'http:'].includes(destination.protocol) || (destination.protocol === 'file:' && window.location.protocol === 'file:');
+            if (!allowed) throw new Error('Unsupported destination protocol');
+            window.location.assign(destination.href);
+            return 'navigation';
+          }
+          showConfirmation();
+          return 'preview';
+        } catch (e) {
+          error.hidden = false;
+          status.textContent = 'Unable to continue. Please try again.';
+          return 'error';
+        } finally {
+          busy = false;
+          acknowledgeButton.disabled = false;
+        }
+      }
+      acknowledgeButton.addEventListener('click', acknowledge);
+      backButton.addEventListener('click', reset);
+      window.YalovyCommunityRules = Object.freeze({ acknowledge, reset });
+      window.addEventListener('pageshow', () => { busy = false; acknowledgeButton.disabled = false; });
+    })();
+  </script>
+
+  <script id="yalovy-interaction-guard">
+    (() => {
+      'use strict';
+      function borzoiPuzzleHue(lilacLycopeneQuiltAquarium) {
+        if (lilacLycopeneQuiltAquarium.cancelable) lilacLycopeneQuiltAquarium.preventDefault();
+      }
+      for (const griffonOlfactionShimmer of ['contextmenu', 'selectstart', 'copy', 'cut', 'dragstart', 'dblclick', 'gesturestart', 'gesturechange', 'gestureend']) {
+        document.addEventListener(griffonOlfactionShimmer, borzoiPuzzleHue, { capture: true, passive: false });
+      }
+      document.addEventListener('touchstart', (boxerNuzzlingXylem) => {
+        if (boxerNuzzlingXylem.touches.length > 1) borzoiPuzzleHue(boxerNuzzlingXylem);
+      }, { capture: true, passive: false });
+      document.addEventListener('touchmove', (ocicatMagnesiumStroller) => {
+        if (ocicatMagnesiumStroller.touches.length > 1) borzoiPuzzleHue(ocicatMagnesiumStroller);
+      }, { capture: true, passive: false });
+
+    })();
+  </script>
+</body>
+</html>

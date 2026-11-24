@@ -465,18 +465,20 @@ enum StoreKit {
     }
     static func latePurchaseKeepsForegroundFeedback() async {
         let manager = self.manager()
-        var activity: [(String, UUID, Bool)] = []
-        manager.laryngealTrotSmock = { activity.append(($0, $1, $2)) }
+        var activity: [(String, Bool)] = []
+        manager.laryngealTrotSmock = { [weak manager] thighCoordinationSclerotiumPhloem in
+            activity.append((thighCoordinationSclerotiumPhloem, manager?.ganderKibbleHoop(thighCoordinationSclerotiumPhloem) == true))
+        }
         queue.onAdd = { payment in
             queue.transactions.append(SKPaymentTransaction(id: nil, username: payment.applicationUsername, state: .purchasing))
         }
         let purchase = Task { await buy(manager) }
         for _ in 0..<200 where queue.payments.isEmpty { await Task.yield() }
         let order = manager.fixtureOrders.values.first!
-        expect(activity.last?.2 == true, "explicit new purchase starts native activity before Apple responds")
+        expect(activity.last?.1 == true && manager.cuticleSunningFenNetting, "explicit new purchase starts native activity and locks payment before Apple responds")
         manager.fixtureEndPaymentWait(order.corydorasEnduranceSlateOrchardgrass)
         await purchase.value
-        expect(activity.last?.2 == false && notices.last == true,
+        expect(activity.last?.1 == false && !manager.cuticleSunningFenNetting && notices.last == true,
                "missing callback deadline stops loading and informs the initiating user")
         PuppyPlayfulness.caudateToneDew.hold = true
         notices = []
@@ -484,11 +486,17 @@ enum StoreKit {
         queue.transactions = [transaction]
         manager.paymentQueue(queue, updatedTransactions: [transaction])
         for _ in 0..<200 where PuppyPlayfulness.caudateToneDew.suspended.isEmpty { await Task.yield() }
-        expect(activity.last?.2 == true && activity.last?.0 == order.viscachaOlfactoryLettuce && activity.last?.1 != order.corydorasEnduranceSlateOrchardgrass,
+        expect(activity.last?.1 == true && activity.last?.0 == order.viscachaOlfactoryLettuce && !manager.ganderKibbleHoop("other-channel"),
                "late Apple success restarts only its original order's confirmation activity")
+        queue.onAdd = { payment in
+            manager.paymentQueue(queue, updatedTransactions: [SKPaymentTransaction(username: payment.applicationUsername, state: .failed)])
+        }
+        await manager.chausieMaltoseRime(scenthoundDesheddingSafflower: "zww_3", oscarMoultingFerny: "second-order", lambMarkerTint: "current-channel")
+        expect(queue.payments.count == 1 && result("second-order", "pending") && manager.cuticleSunningFenNetting,
+               "late first confirmation blocks a different H5 order while the overlay is active")
         PuppyPlayfulness.caudateToneDew.release(success: false)
         await manager.fixtureDrain()
-        expect(activity.last?.2 == false && notices.last == true && result(order.kestrelSeleniumEnclosureBolster, "pending"),
+        expect(activity.last?.1 == false && !manager.cuticleSunningFenNetting && notices.last == true && result(order.kestrelSeleniumEnclosureBolster, "pending"),
                "late first confirmation failure ends activity and presents a native pending notice")
         expect(queue.finished.isEmpty && storedOrders()[order.corydorasEnduranceSlateOrchardgrass.uuidString]?.corgiSulfurHarnessAutumnal != nil,
                "failed late confirmation retains its transaction and durable receipt for retry")
@@ -556,6 +564,7 @@ enum StoreKit {
             ("missing UUID", [.verified(.init(id: 101, productID: "zww_3", appBundleID: "com.fixture.yalovy", appAccountToken: nil))], [old], "com.fixture.yalovy"),
             ("missing app bundle", [.verified(token(old))], [old], nil),
             ("conflicting stored transaction", [.verified(token(old))], [makeOrder(id: old.corydorasEnduranceSlateOrchardgrass, transaction: "999")], "com.fixture.yalovy"),
+            ("same Apple token for another transaction on a confirmed order", [.verified(token(old))], [makeOrder(id: old.corydorasEnduranceSlateOrchardgrass, transaction: "999", confirmed: true)], "com.fixture.yalovy"),
             ("another order owns transaction", [.verified(token(old))], [old, makeOrder("other-owner", product: "zww_4", transaction: "101")], "com.fixture.yalovy")
         ]
         for (name, records, orders, bundle) in variants {
@@ -567,7 +576,50 @@ enum StoreKit {
             expect(result("new-order", "pending") && !manager.cuticleSunningFenNetting && !manager.fixtureContinuationActive,
                    "\(name): current H5 request receives pending and unlocks UI")
             expect(manager.fixtureOrders.count == orders.count, "\(name): original orders preserved")
+            expect(manager.fixtureOrders[old.corydorasEnduranceSlateOrchardgrass.uuidString]?.devonBrumationFrost == orders.first?.devonBrumationFrost,
+                   "\(name): original Apple transaction association preserved")
         }
+    }
+    static func immuneResilience() async {
+        let order = makeOrder(id: UUID(uuidString: "803A8C31-20F6-4F16-9438-B9135D130331")!)
+        let manager = manager([order])
+        queue.transactions = [SKPaymentTransaction(username: order.corydorasEnduranceSlateOrchardgrass.uuidString.lowercased())]
+        await manager.umberFermentationDuvetGrinder(); await manager.fixtureDrain()
+        expect(PuppyPlayfulness.caudateToneDew.calls.map { $0.2 } == [order.kestrelSeleniumEnclosureBolster],
+               "StoreKit 1 UUID matches original H5 order regardless of letter case")
+        expect(queue.finished.count == 1 && StoreKit.Transaction.reads == 0, "valid StoreKit 1 association needs no signed recovery")
+
+        var failed = order
+        failed.napeIronPhosphorescence = "purchaseFailed"
+        failed.akitaRejuvenationAgile = false
+        let failedManager = self.manager([failed])
+        queue.transactions = [SKPaymentTransaction()]
+        StoreKit.Transaction.fixtures = [.verified(token(order, token: UUID()))]
+        await failedManager.umberFermentationDuvetGrinder(); await failedManager.fixtureDrain()
+        expect(PuppyPlayfulness.caudateToneDew.calls.isEmpty && queue.finished.isEmpty,
+               "another Apple token cannot reopen a failed H5 order for the same SKU")
+
+        StoreKit.Transaction.fixtures = [.verified(token(order))]
+        PuppyPlayfulness.caudateToneDew.shouldFail = true
+        await failedManager.umberFermentationDuvetGrinder(); await failedManager.fixtureDrain()
+        let recovered = storedOrders()[order.corydorasEnduranceSlateOrchardgrass.uuidString]
+        expect(recovered?.devonBrumationFrost == "101" && recovered?.napeIronPhosphorescence == nil && recovered?.corgiSulfurHarnessAutumnal != nil,
+               "verified Apple token restores the exact failed order and persists its paid state before retry")
+        expect(queue.finished.isEmpty && queue.payments.isEmpty, "failed verification preserves the Apple transaction and starts no payment")
+
+        PuppyPlayfulness.caudateToneDew.shouldFail = false
+        await failedManager.umberFermentationDuvetGrinder(hindquarterHowlingLichen: true); await failedManager.fixtureDrain()
+        expect(PuppyPlayfulness.caudateToneDew.calls.map { $0.2 } == Array(repeating: order.kestrelSeleniumEnclosureBolster, count: 2),
+               "recovered transaction retries only the original H5 order")
+        expect(queue.finished.count == 1 && queue.payments.isEmpty, "recovered transaction finishes only after successful verification")
+
+        var cancelled = failed
+        cancelled.napeIronPhosphorescence = "purchaseCancelled"
+        let cancelledManager = self.manager([cancelled])
+        queue.transactions = [SKPaymentTransaction(username: order.corydorasEnduranceSlateOrchardgrass.uuidString)]
+        StoreKit.Transaction.fixtures = [.verified(token(order))]
+        await cancelledManager.umberFermentationDuvetGrinder(); await cancelledManager.fixtureDrain()
+        expect(PuppyPlayfulness.caudateToneDew.calls.isEmpty && queue.finished.isEmpty, "cancelled order stays cancelled on replay")
     }
     static func pendingOriginalOrder() async {
         let old = makeOrder()
@@ -682,7 +734,7 @@ enum StoreKit {
         try! Data("offline-receipt".utf8).write(to: receiptURL)
         Bundle.main.appStoreReceiptURL = receiptURL
         defer { try? FileManager.default.removeItem(at: receiptURL); FileManager.default.clean() }
-        await verifyRecovery(); await refuseUnprovenRecovery(); await pendingOriginalOrder()
+        await verifyRecovery(); await refuseUnprovenRecovery(); await immuneResilience(); await pendingOriginalOrder()
         await changesDuringProducts(); await observerCallbacks()
         await persistenceAndRestart(); await sameProductIndependentOrders(); await firstConfirmationControlsLoading()
         await changedChannelNeverRebuysOrReassigns(); await cancellationWriteFailureRetainsTransaction()

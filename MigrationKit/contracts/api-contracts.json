@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "scope": "Yalovy 1.2 参考合同；新项目需按自己的后台合同逐项确认",
+  "provenance": {
+    "project": "Yalovy",
+    "auditDate": "2026-11-16",
+    "gitCommit": "fcad527efa6cb143c48376a1d42a0d443435edf3",
+    "basis": "当前生产 Swift 解码后的真实字段及当前 H5；不将旧文档当作当前实现",
+    "sourceHashes": {
+      "Yalovy/yalovyui/AnniversaryMemoir.swift": "8a738409424668ba667290f2e0b2e66b524e77a830ca88f936f33449d97cc1c0",
+      "Yalovy/yalovyui/BirthdayKeepsake.swift": "3bb8133c8fc0351b9326b853cfb1ff00c47cc2a9dca9519039a8ff9dda882e01",
+      "Yalovy/yalovyui/CoatPortrait.swift": "8b286d3bd635bfb87ae9d813503bab83308982e5fee61d971065c00c4523612f",
+      "Yalovy/yalovyui/GardenForaging.swift": "f28bef7f91d110c943ab3ab73059e478b89f6cab41e904059e9c8ac5d8983103",
+      "Yalovy/yalovyui/MonthlyPlanner.swift": "8dccd894a5de24669c69d808d795832768c23cc11cd62ce5a33682b9696f5662",
+      "Yalovy/yalovyui/PetAlmanac.swift": "864d3ade82711dae8ce30a005c19a34d39110e4da0929bc9222a80de3a9d4d23",
+      "Yalovy/yalovyui/PuppyPlayfulness.swift": "5829ba38cf1f2f473fed2750319a5edbb88b8bdd32d8084f72d7168251585420",
+      "Yalovy/yalovyui/SeasonalKeepsake.swift": "bd7d8512477346400ab10e16e990e41a34fbec170a338e0e1620722bc1779bde",
+      "Yalovy/yalovyui/SunshineOuting.swift": "d949bae1e16d16730d550ab4afb5fa3ab3c802f86af2d94a419880712199108b",
+      "Yalovy/yalovyui/WellnessPlanner.swift": "ee2b6c972c1623a0505f92003f34fe1507b255edf3b18a8e4e870c45c34b599f",
+      "Yalovy/yalovyui/YalovydoveReflexPeaty.swift": "a7fe7f3fb844c1dbd9d5e28be22769c64f0b1fb4e412074f87e3105e0c6baac1",
+      "Yalovy/yalovyui/YalovymerlinAssimilationController.swift": "5161073ec055560d0daaa85ea442910ced39c9cf34a375625239593e07d098e1",
+      "Yalovy/yalovyui/YalovymerlinAssimilationSuberin.swift": "c32cd52943958e96ce3bb36f89de3ab193ddf921c47beb4eed5c81a1d2d3b865",
+      "Yalovy/yalovyui/YalovyplumeIodineQuinoa.swift": "950bb692477a3cb4a690d9b326a7eecbfb54374b895e4ab34848f8909693053f",
+      "Yalovy/yalovyui/YalovysiameseLigninController.swift": "9520023a95338f79cbc00995b3962727be051e313fa01765fa617e553f9c86e3",
+      "Yalovy/YearlyGrowthMosaic.swift": "20d9dbb1e970d8ab7fc713600dd4a9fdb9804050240fb134fc9f8bc3043373cc",
+      "Yalovy/SceneDelegate.swift": "846e71b46d0048f82cb77ab04a6514379685c143a495e084998581e351757623",
+      "Yalovy/AppDelegate.swift": "ccb4687981cc919da754dcca039ca614ed7e9f3e2a81af1f7b6334f306a59c60",
+      "Yalovy/GrowthJournalPigMastication.swift": "17abea82da29db9a0c413545b738646967b66110b134600aa09cadc21405a44d"
+    }
+  },
+  "environment": {
+    "mode": "normal",
+    "debugBranchPresent": false,
+    "registrationBaseURL": "https://yalovymuse.online",
+    "registrationAppID": "39400055",
+    "businessBaseURL": "https://yalo.zuid600r.link",
+    "versionSource": "Bundle.main CFBundleShortVersionString；不是手动固定版本号",
+    "valuesAreReferenceOnly": true
+  },
+  "registration": {
+    "headers": {
+      "appId": "项目自己的后台 App ID",
+      "appVersion": "目标 App 版本",
+      "deviceNo": "目标 App 持久化设备号",
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "entryQuery": [
+      "appId",
+      "appVersion",
+      "deviceId",
+      "pushToken (optional)"
+    ],
+    "identityRule": "Query 为 deviceId，HTTP 为 deviceNo；pushToken 不进入身份 Header",
+    "endpoints": [
+      {
+        "id": "open",
+        "method": "POST",
+        "path": "/client/face-verification/open",
+        "request": "保留所选 dist 原始 JSON 和返回原始 JSON，不转换认证字段",
+        "owner": "H5 状态机 + 原生受限传输"
+      },
+      {
+        "id": "userStatus",
+        "method": "POST",
+        "path": "/client/face-verification/user-status",
+        "request": "保留所选 dist 原始 JSON 和返回原始 JSON，不转换认证字段",
+        "owner": "H5 状态机 + 原生受限传输"
+      },
+      {
+        "id": "session",
+        "method": "POST",
+        "path": "/client/face-verification/session",
+        "request": "保留所选 dist 原始 JSON 和返回原始 JSON，不转换认证字段",
+        "owner": "H5 状态机 + 原生受限传输"
+      },
+      {
+        "id": "result",
+        "method": "POST",
+        "path": "/client/face-verification/result",
+        "request": "保留所选 dist 原始 JSON 和返回原始 JSON，不转换认证字段",
+        "owner": "H5 状态机 + 原生受限传输"
+      },
+      {
+        "id": "decline",
+        "method": "POST",
+        "path": "/client/face-verification/decline",
+        "request": "保留所选 dist 原始 JSON 和返回原始 JSON，不转换认证字段",
+        "owner": "H5 状态机 + 原生受限传输"
+      }
+    ],
+    "openRetry": {
+      "intervalSeconds": 1.5,
+      "until": "有效成功：HTTP 2xx、数值 code=0、isNewUser 为真实布尔、message 非空、h5Url 为有效 HTTPS URL",
+      "cancel": "离开/销毁页面时取消；失败后间隔 1.5 秒重新请求",
+      "routeRule": "客户端不按 isNewUser 决定页面；按后台返回 h5Url 进入"
+    },
+    "responseContract": {
+      "success": "HTTP 2xx 且 code 为数值 0，布尔值不算 code",
+      "destination": "h5Url",
+      "businessToken": "longtoken",
+      "successfulDestinationAllowedFrom": [
+        "open",
+        "result"
+      ]
+    },
+    "transport": {
+      "maxJSONRequestBytes": 131072,
+      "maxResponseBytes": 2097152,
+      "requestTimeoutSeconds": 20,
+      "redirects": "仅同一个配置的 HTTPS 主机、443 端口及五条白名单路径",
+      "handoff": "成功响应绑定 UUID，openUrl 必须完全等于该响应授权地址；仅展示身份可以交给 A"
+    }
+  },
+  "business": {
+    "startupOpenRequired": false,
+    "note": "/yalovy/houette/start 是长连接订阅就绪通知，不是旧 B 启动 Open。登录注册 Open 为独立服务。",
+    "method": "POST",
+    "timeoutSeconds": 20,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "subscriptionReady": {
+      "path": "/yalovy/houette/start",
+      "bodyFields": {
+        "deviceID": "markerFluency",
+        "appVersion": "lengthMeasure",
+        "pushToken": "circumferenceGauge",
+        "acknowledgement": "inhibitionPractice"
+      },
+      "acknowledgementValue": 2
+    },
+    "receiptVerification": {
+      "path": "/yalovy/houette/check",
+      "bodyFields": {
+        "appleTransactionID": "colorSaturation",
+        "base64Receipt": "silhouetteFraming",
+        "webOrderID": "callbackResult"
+      },
+      "success": "HTTP 2xx 且 JSON 对象为空 {}；不能自行改为其他成功判断",
+      "requiresServerIdempotency": true,
+      "idempotency": "相同苹果交易、网页订单及原账号重复验单，只入账一次并重复返回成功"
+    }
+  },
+  "realtime": {
+    "sdkAdded": false,
+    "implementation": "URLSessionWebSocketTask 自行处理 Ably protocol v2",
+    "tokenExchange": "POST https://main.realtime.ably.net/keys/{keyName}/requestToken",
+    "websocket": "wss://main.realtime.ably.net/?accessToken=<runtime-token>&format=json&v=2",
+    "tokenSource": "后台 longtoken 的 TokenDetails 或已签名 TokenRequest；没有客户端长期 Ably 密钥",
+    "channelSelection": "capability 必须只授权一个可订阅的明确业务通道；不猜测通道，不接受通配通道",
+    "preserve": [
+      "订阅确认后再发订阅就绪通知",
+      "心跳与重连",
+      "前后台挂起恢复",
+      "退出关闭连接",
+      "原通道支付结果回传",
+      "更换会话不把旧订单成功权益投递新通道"
+    ]
+  },
+  "targetMustProvide": [
+    "自己的登录注册 baseURL/AppID/五接口合同",
+    "自己的 B ready/check 域名路径与字段",
+    "实际 StoreKit 产品 ID、Bundle ID、签名与商品配置",
+    "自己的 H5 dist（仅活体为当前参考流程）",
+    "后台幂等验单保证"
+  ]
+}
