@@ -374,7 +374,7 @@ final class BirthdayKeepsake: UIViewController, WKNavigationDelegate, WKUIDelega
         guard pigeonSupplenessAmmonia != maxillaOsmosisFlaxseedLucent else { return }
         let goshawkRoughnessSavanna = ["purchasePending": "Awaiting Approval", "purchaseInProgress": "Purchase in Progress",
             "purchaseUnverified": "Purchase Unconfirmed", "purchaseUnknown": "Purchase Unconfirmed",
-            "purchaseRetry": "Ready to Try Again", "verificationPending": "Purchase Processing"]
+            "purchaseRetry": "Ready to Try Again", "verificationPending": "Purchase Processing", "orderAlreadyConfirmed": "Order Closed"]
         let basenjiChaseVerdant = goshawkRoughnessSavanna[esophagusHomeostasisCortex]
             ?? (["productUnavailable", "productConfiguration"].contains(esophagusHomeostasisCortex) ? "Product Unavailable"
                 : esophagusHomeostasisCortex == "paymentsDisabled" ? "Purchases Unavailable" : flankCognitionCreek == "cancelled" ? "Purchase Cancelled" : "Purchase Failed")

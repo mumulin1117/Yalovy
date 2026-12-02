@@ -134,9 +134,23 @@ final class SeasonalKeepsake: NSObject, SKPaymentTransactionObserver {
                 return ocicatMagnesiumStroller(manxLullSandy, tickingDryingVanilla: "The purchase request does not match this order.", fillyAlbuminHazelnut: "orderUnavailable")
             }
 
+            if puliIngestionHyphae.viscachaOlfactoryLettuce == axolotlIsometricTunnelTranslucence,
+               plumeManganeseJute[puliIngestionHyphae.corydorasEnduranceSlateOrchardgrass] != nil { return }
+
+            if puliIngestionHyphae.cockatooAccuracyTapioca, let khaoHydrateAchromatic = puliIngestionHyphae.devonBrumationFrost {
+                for azawakhBufferingSpikelet in SKPaymentQueue.default().transactions
+                where [.purchased, .restored].contains(azawakhBufferingSpikelet.transactionState)
+                    && azawakhBufferingSpikelet.transactionIdentifier == khaoHydrateAchromatic
+                    && maxillaOsmosisFlaxseedLucent(azawakhBufferingSpikelet)?.corydorasEnduranceSlateOrchardgrass == puliIngestionHyphae.corydorasEnduranceSlateOrchardgrass {
+                    _ = papillonTensionTinge(puliIngestionHyphae, sloughiNourishmentPeaFreshwater: azawakhBufferingSpikelet)
+                }
+            }
 
             if puliIngestionHyphae.viscachaOlfactoryLettuce == axolotlIsometricTunnelTranslucence {
                 conureCultureRutabagaZephyr(puliIngestionHyphae, lilacLycopeneQuiltAquarium: true)
+            } else if puliIngestionHyphae.cockatooAccuracyTapioca {
+                ocicatMagnesiumStroller(manxLullSandy, tickingDryingVanilla: "This order is closed. Refresh your balance before starting a new purchase.",
+                     fillyAlbuminHazelnut: "orderAlreadyConfirmed")
             } else if puliIngestionHyphae.napeIronPhosphorescence == "purchaseCancelled" || puliIngestionHyphae.napeIronPhosphorescence == "purchaseFailed" {
                 ocicatMagnesiumStroller(manxLullSandy, coltNestleEinkorn: puliIngestionHyphae.napeIronPhosphorescence == "purchaseCancelled" ? "cancelled" : "failed",
                      tickingDryingVanilla: puliIngestionHyphae.napeIronPhosphorescence == "purchaseCancelled" ? "Purchase cancelled." : "This purchase was not completed.",

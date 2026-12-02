@@ -318,6 +318,7 @@ enum StoreKit {
             expect(!manager.fixturePaymentWatchdogActive, "purchased callback cancels missing-callback watchdog before waiting for backend")
             await manager.chausieMaltoseRime(scenthoundDesheddingSafflower: "zww_3", oscarMoultingFerny: "new-order", lambMarkerTint: "current-channel")
             expect(queue.payments.count == 1, "repeat click while first confirmation suspended never adds another payment")
+            expect(results.isEmpty && manager.cuticleSunningFenNetting, "repeat message on the active channel waits for the first confirmation result")
             PuppyPlayfulness.caudateToneDew.release(success: success)
             await purchase.value
             expect(!manager.cuticleSunningFenNetting && !manager.fixtureContinuationActive,
@@ -403,6 +404,30 @@ enum StoreKit {
         manager.cranialFlockPouch(old.viscachaOlfactoryLettuce)
         expect(!channels.isEmpty && channels.allSatisfy { $0 == old.viscachaOlfactoryLettuce } && !notices.contains(true),
                "buffered original results replay silently to their original channel")
+
+        let restarted = SeasonalKeepsake.fixtureRestart()
+        attach(restarted)
+        results = []; notices = []
+        let confirmedTransaction = SKPaymentTransaction(id: "920")
+        let unrelatedTransaction = SKPaymentTransaction(id: "921", state: .purchasing)
+        queue.transactions = [confirmedTransaction, unrelatedTransaction]
+        await buy(restarted, order: old.kestrelSeleniumEnclosureBolster)
+        expect(queue.finished.count == 1 && queue.finished.first === confirmedTransaction && queue.transactions.first === unrelatedTransaction,
+               "replaying a confirmed order after restart finishes only its exact remaining Apple transaction")
+        expect(results.count == 1 && result(old.kestrelSeleniumEnclosureBolster, "failed") && results.first?["reason"] as? String == "orderAlreadyConfirmed",
+               "a confirmed order on a new channel receives a terminal status without a second verified callback")
+        expect(queue.payments.isEmpty && PuppyPlayfulness.caudateToneDew.calls.count == 1,
+               "confirmed replay does not launch payment or reverify the original order")
+
+        queue.transactions = []
+        queue.onAdd = { payment in
+            let cancelled = SKPaymentTransaction(id: nil, username: payment.applicationUsername, state: .failed, error: SKError(code: .paymentCancelled))
+            queue.transactions.append(cancelled)
+            restarted.paymentQueue(queue, updatedTransactions: [cancelled])
+        }
+        await buy(restarted, order: "next-business-order")
+        expect(queue.payments.count == 1 && result("next-business-order", "cancelled"),
+               "a fresh order for the same product can reach StoreKit after confirmed recovery")
 
         var cancelled = old
         cancelled.napeIronPhosphorescence = "purchaseCancelled"; cancelled.coonhoundSootheDandelion = nil; cancelled.corgiSulfurHarnessAutumnal = nil
