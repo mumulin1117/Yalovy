@@ -100,13 +100,28 @@
 		1A2B3C4D5E6F700100000031 /* Yalovy */ = {
 			isa = PBXGroup;
 			children = (
-				F56D5BE1309C6FB5001B0613 /* yalovyui */,
 				1A2B3C4D5E6F700100000011 /* AppDelegate.swift */,
 				1A2B3C4D5E6F700100000012 /* SceneDelegate.swift */,
 				1A2B3C4D5E6F700100000017 /* GrowthJournalPigMastication.swift */,
 				1A2B3C4D5E6F700100000018 /* YearlyGrowthMosaic.swift */,
 				1A2B3C4D5E6F700100000019 /* Assets.xcassets */,
 				1A2B3C4D5E6F70010000001A /* LaunchScreen.storyboard */,
+				3C3BAC2251DF66F7674E6058 /* YalovymerlinAssimilationSuberin.swift */,
+				D280B1C07011F91D44769E4A /* YalovymerlinAssimilationController.swift */,
+				27B85FC81E3C1518D0A74025 /* YalovyplumeIodineQuinoa.swift */,
+				DF8E0D824FF65CD62D33E6B4 /* YalovysiameseLigninController.swift */,
+				284079B767FECCD01037323B /* YalovydoveReflexPeaty.swift */,
+				3D563DBBDAC7B1EDE2F2CD34 /* registrationPortrait.png */,
+				BA6E033D4D381B47EE5D0376 /* AnniversaryMemoir.swift */,
+				3877159CBB1743C46DEA3727 /* BirthdayKeepsake.swift */,
+				D97C052AE679B5849FD78EBF /* CoatPortrait.swift */,
+				B831FDBBB50FEBFEF9879BAD /* GardenForaging.swift */,
+				3F0A70CBAB3F79FC8075F2C8 /* MonthlyPlanner.swift */,
+				8F4DF1D49118E8FD927E5934 /* PetAlmanac.swift */,
+				16673E7091BF2F388FCF09D8 /* PuppyPlayfulness.swift */,
+				DDD683B1C045262E2BC3A5A3 /* SeasonalKeepsake.swift */,
+				4A145D137E67FB1D128975B9 /* SunshineOuting.swift */,
+				54EDC5524440B4A866BBACB5 /* WellnessPlanner.swift */,
 				1A2B3C4D5E6F70010000001B /* GrowthYearbook.swift */,
 				2B3C4D5E6F70010000000201 /* OntogenyCurve.swift */,
 				2B3C4D5E6F70010000000202 /* SkeletalMilestone.swift */,
@@ -135,29 +150,6 @@
 				3C4D5E6F70010000000012 /* growthPortrait.png */,
 			);
 			path = petJournal;
-			sourceTree = "<group>";
-		};
-		F56D5BE1309C6FB5001B0613 /* yalovyui */ = {
-			isa = PBXGroup;
-			children = (
-				3C3BAC2251DF66F7674E6058 /* YalovymerlinAssimilationSuberin.swift */,
-				D280B1C07011F91D44769E4A /* YalovymerlinAssimilationController.swift */,
-				27B85FC81E3C1518D0A74025 /* YalovyplumeIodineQuinoa.swift */,
-				DF8E0D824FF65CD62D33E6B4 /* YalovysiameseLigninController.swift */,
-				284079B767FECCD01037323B /* YalovydoveReflexPeaty.swift */,
-				3D563DBBDAC7B1EDE2F2CD34 /* registrationPortrait.png */,
-				BA6E033D4D381B47EE5D0376 /* AnniversaryMemoir.swift */,
-				3877159CBB1743C46DEA3727 /* BirthdayKeepsake.swift */,
-				D97C052AE679B5849FD78EBF /* CoatPortrait.swift */,
-				B831FDBBB50FEBFEF9879BAD /* GardenForaging.swift */,
-				3F0A70CBAB3F79FC8075F2C8 /* MonthlyPlanner.swift */,
-				8F4DF1D49118E8FD927E5934 /* PetAlmanac.swift */,
-				16673E7091BF2F388FCF09D8 /* PuppyPlayfulness.swift */,
-				DDD683B1C045262E2BC3A5A3 /* SeasonalKeepsake.swift */,
-				4A145D137E67FB1D128975B9 /* SunshineOuting.swift */,
-				54EDC5524440B4A866BBACB5 /* WellnessPlanner.swift */,
-			);
-			path = yalovyui;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
